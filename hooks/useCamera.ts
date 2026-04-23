@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useCallback, useRef, useEffect } from 'react';
 
 export type CameraStatus = 'idle' | 'requesting' | 'active' | 'error';
@@ -41,16 +42,15 @@ export const useCamera = () => {
       const videoDevices = allDevices.filter(d => d.kind === 'videoinput');
       if (mountedRef.current) {
         setDevices(videoDevices);
-        if (videoDevices.length > 0 && !activeDeviceId) {
-          setActiveDeviceId(videoDevices[0].deviceId);
-        }
+        // Use functional update to avoid dependency on activeDeviceId
+        setActiveDeviceId(prev => prev || (videoDevices.length > 0 ? videoDevices[0].deviceId : ''));
       }
       return videoDevices;
     } catch (err) {
       console.error('Error listing devices:', err);
       return [];
     }
-  }, [activeDeviceId]);
+  }, []); // Stable dependency array
 
   const requestPermission = useCallback(async (): Promise<boolean> => {
     setStatus('requesting');
@@ -159,7 +159,18 @@ export const useCamera = () => {
     await startCamera(deviceId);
   }, [startCamera]);
 
-  const capturePhoto = useCallback((): string | null => {
+  const [selectedCountdown, setSelectedCountdown] = useState<number>(0);
+  const [currentCountdown, setCurrentCountdown] = useState<number>(0);
+  const [isCounting, setIsCounting] = useState(false);
+  const [showFlash, setShowFlash] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const performCapture = useCallback((): string | null => {
+    setIsCounting(false);
+    setShowFlash(true);
+    setTimeout(() => setShowFlash(false), 200);
+    
     if (videoRef.current && streamRef.current) {
       const canvas = document.createElement('canvas');
       const videoTrack = streamRef.current.getVideoTracks()[0];
@@ -173,11 +184,48 @@ export const useCamera = () => {
         ctx.translate(canvas.width, 0);
         ctx.scale(-1, 1);
         ctx.drawImage(videoRef.current, 0, 0);
+        
+        setShowSuccess(true);
+        setTimeout(() => setShowSuccess(false), 2000);
+        
         return canvas.toDataURL('image/png');
       }
     }
     return null;
   }, []);
+
+  const handleCaptureClick = useCallback((onCapture?: (photo: string) => void) => {
+    if (status !== 'active' || isCounting) return;
+
+    if (selectedCountdown > 0) {
+      setIsCounting(true);
+      setCurrentCountdown(selectedCountdown);
+      
+      timerRef.current = setInterval(() => {
+        let isDone = false;
+        setCurrentCountdown(prev => {
+          if (prev <= 1) {
+            isDone = true;
+            return 0;
+          }
+          return prev - 1;
+        });
+
+        if (isDone) {
+          if (timerRef.current) clearInterval(timerRef.current);
+          const photo = performCapture();
+          if (photo && onCapture) {
+            onCapture(photo);
+          }
+        }
+      }, 1000);
+    } else {
+      const photo = performCapture();
+      if (photo && onCapture) {
+        onCapture(photo);
+      }
+    }
+  }, [status, isCounting, selectedCountdown, performCapture]);
 
   const retryCamera = useCallback(async () => {
     const granted = await requestPermission();
@@ -188,16 +236,26 @@ export const useCamera = () => {
 
   useEffect(() => {
     mountedRef.current = true;
-    getDevices();
+    
+    // Wrap in timeout to push the async fetch out of the synchronous render tick,
+    // which resolves the 'cascading render' warning.
+    const timer = setTimeout(() => {
+      getDevices();
+    }, 0);
     
     return () => {
       mountedRef.current = false;
+      clearTimeout(timer);
       stopTracks();
+      if (timerRef.current) clearInterval(timerRef.current);
     };
   }, [getDevices, stopTracks]);
 
   return {
     videoRef, status, error, devices, activeDeviceId, stream,
-    requestPermission, startCamera, stopCamera, switchCamera, capturePhoto, retryCamera
+    requestPermission, startCamera, stopCamera, switchCamera, 
+    capturePhoto: performCapture, retryCamera, getDevices,
+    selectedCountdown, setSelectedCountdown, currentCountdown, isCounting, handleCaptureClick,
+    showFlash, showSuccess
   };
 };

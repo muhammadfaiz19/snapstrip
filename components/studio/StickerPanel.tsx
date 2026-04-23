@@ -1,6 +1,6 @@
 import React from 'react';
 import { useEditorStore } from '@/store/useEditorStore';
-import { FiSmile, FiTrash2 } from 'react-icons/fi';
+import { FiTrash2 } from 'react-icons/fi';
 
 const STICKERS = [
   '🌟', '⭐', '💖', '🎉', '🎂', '🦋', '🌸', '✨', '🌈', '🔥', 
