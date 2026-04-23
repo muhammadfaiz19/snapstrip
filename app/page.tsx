@@ -24,7 +24,7 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       {/* Navbar Minimalist */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-8 pointer-events-none">
+      <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4 pointer-events-none">
         <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-4 rounded-[24px] bg-white/70 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.05)] pointer-events-auto transition-all">
           <div className="flex items-center gap-3">
             <Image 

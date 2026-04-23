@@ -8,7 +8,7 @@ import { HiSparkles } from 'react-icons/hi2';
 
 export const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-20 px-6">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-36 pb-20 px-6">
       {/* Dynamic Background */}
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(124,58,237,0.05),transparent_50%)]" />
       <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-neutral-100 to-transparent" />
