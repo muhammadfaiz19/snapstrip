@@ -14,6 +14,7 @@ import { PhotoStripCanvas } from '@/components/studio/PhotoStripCanvas';
 import { useEditorStore } from '@/store/useEditorStore';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
+import Image from 'next/image';
 
 type Tab = 'upload' | 'camera' | 'filter' | 'frame' | 'layout' | 'text' | 'sticker';
 
@@ -36,8 +37,15 @@ export default function StudioPage() {
       {/* Sidebar (Desktop Only) */}
       <aside className="hidden lg:flex w-80 bg-white border-r border-neutral-200 flex-col z-20 shadow-none">
         <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
-          <Link href="/" className="text-xl font-bold font-outfit text-primary">
-            SnapStrip<span className="text-accent">.</span> Studio
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold font-outfit text-primary">
+            <Image 
+              src="/logo.webp" 
+              alt="SnapStrip Logo" 
+              width={24} 
+              height={24} 
+              className="rounded-md"
+            />
+            <span>SnapStrip<span className="text-accent">.</span> Studio</span>
           </Link>
         </div>
 
@@ -90,8 +98,15 @@ export default function StudioPage() {
 
       {/* Mobile Header */}
       <header className="lg:hidden fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between px-6 py-4">
-        <Link href="/" className="text-lg font-bold font-outfit text-primary">
-          SnapStrip<span className="text-accent">.</span>
+        <Link href="/" className="flex items-center gap-2 text-lg font-bold font-outfit text-primary">
+          <Image 
+            src="/logo.webp" 
+            alt="SnapStrip Logo" 
+            width={24} 
+            height={24} 
+            className="rounded-md"
+          />
+          <span>SnapStrip<span className="text-accent">.</span></span>
         </Link>
         <Link href="/result">
           <Button size="sm" className="rounded-xl px-4 py-2" disabled={selectedImages.length === 0}>

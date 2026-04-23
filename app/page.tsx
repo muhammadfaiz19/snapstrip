@@ -7,6 +7,7 @@ import { HowItWorks } from '@/components/landing/HowItWorks';
 import { CTASection } from '@/components/landing/CTASection';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
+import Image from 'next/image';
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,8 +22,17 @@ export default function Home() {
       {/* Navbar Minimalist */}
       <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between glass px-6 py-3 rounded-2xl">
-          <div className="text-2xl font-bold font-outfit text-primary tracking-tight">
-            SnapStrip<span className="text-accent">.</span>
+          <div className="flex items-center gap-2">
+            <Image 
+              src="/logo.webp" 
+              alt="SnapStrip Logo" 
+              width={32} 
+              height={32} 
+              className="rounded-lg shadow-sm"
+            />
+            <div className="text-2xl font-bold font-outfit text-primary tracking-tight">
+              SnapStrip<span className="text-accent">.</span>
+            </div>
           </div>
           
           {/* Desktop Nav */}
@@ -72,8 +82,17 @@ export default function Home() {
               className="fixed right-0 top-0 bottom-0 z-50 w-[280px] bg-white shadow-2xl p-8 md:hidden"
             >
               <div className="flex items-center justify-between mb-12">
-                <div className="text-xl font-bold font-outfit text-primary">
-                  SnapStrip<span className="text-accent">.</span>
+                <div className="flex items-center gap-2">
+                  <Image 
+                    src="/logo.webp" 
+                    alt="SnapStrip Logo" 
+                    width={32} 
+                    height={32} 
+                    className="rounded-lg shadow-sm"
+                  />
+                  <div className="text-xl font-bold font-outfit text-primary">
+                    SnapStrip<span className="text-accent">.</span>
+                  </div>
                 </div>
                 <button onClick={() => setIsMenuOpen(false)} className="p-2 text-neutral-400">
                   <FiX className="w-6 h-6" />
@@ -116,8 +135,17 @@ export default function Home() {
       <CTASection />
 
       <footer className="py-12 border-t border-neutral-100 text-center">
-        <div className="text-2xl font-bold font-outfit text-primary tracking-tight mb-4">
-           SnapStrip<span className="text-accent">.</span>
+        <div className="flex items-center justify-center gap-2 mb-4">
+          <Image 
+            src="/logo.webp" 
+            alt="SnapStrip Logo" 
+            width={28} 
+            height={28} 
+            className="opacity-80"
+          />
+          <div className="text-2xl font-bold font-outfit text-primary tracking-tight">
+             SnapStrip<span className="text-accent">.</span>
+          </div>
         </div>
         <p className="text-neutral-400 text-sm">
           Made with 💜 for Gen Z. © {new Date().getFullYear()} SnapStrip.

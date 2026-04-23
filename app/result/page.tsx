@@ -7,6 +7,7 @@ import { FiDownload, FiShare2, FiEdit2, FiHome } from 'react-icons/fi';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ResultPreview } from '@/components/result/ResultPreview';
+import Image from 'next/image';
 
 export default function ResultPage() {
   const { finalImage, selectedImages } = useEditorStore();
@@ -46,8 +47,15 @@ export default function ResultPage() {
     <div className="min-h-screen bg-neutral-900 text-white flex flex-col py-6 sm:py-10 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto w-full flex-1 flex flex-col">
           <header className="flex items-center justify-between mb-8 sm:mb-12">
-             <Link href="/" className="text-xl font-bold font-outfit text-primary">
-                SnapStrip<span className="text-accent">.</span>
+             <Link href="/" className="flex items-center gap-2 text-xl font-bold font-outfit text-primary">
+                <Image 
+                  src="/logo.webp" 
+                  alt="SnapStrip Logo" 
+                  width={24} 
+                  height={24} 
+                  className="rounded-md"
+                />
+                <span>SnapStrip<span className="text-accent">.</span></span>
              </Link>
              <Link href="/">
                <Button variant="ghost" className="text-white hover:bg-white/10 h-10 px-4 rounded-xl">

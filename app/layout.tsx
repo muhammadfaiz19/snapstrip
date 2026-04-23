@@ -15,6 +15,11 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: "SnapStrip | Snap It. Style It. Strip It.",
   description: "Web app untuk membuat photostrip aesthetic langsung dari browser",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({

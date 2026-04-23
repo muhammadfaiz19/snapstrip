@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export const HeroSection = () => {
   return (
@@ -64,7 +65,16 @@ export const HeroSection = () => {
                   <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
                   <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
                </div>
-               <div className="text-[10px] font-medium text-neutral-400 uppercase tracking-widest">SnapStrip Studio</div>
+               <div className="flex items-center gap-1.5 text-[10px] font-bold text-primary uppercase tracking-widest">
+                  <Image 
+                    src="/logo.webp" 
+                    alt="Logo" 
+                    width={14} 
+                    height={14} 
+                    className="rounded-sm"
+                  />
+                  SnapStrip Studio
+               </div>
                <div className="w-10 h-2 bg-neutral-100 rounded-full" />
             </div>
           </div>
