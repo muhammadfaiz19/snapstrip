@@ -47,7 +47,7 @@ export default function ResultPage() {
     <div className="min-h-screen bg-neutral-900 text-white flex flex-col py-6 sm:py-10 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto w-full flex-1 flex flex-col">
           <header className="flex items-center justify-between mb-8 sm:mb-12">
-             <Link href="/" className="flex items-center gap-2 text-xl font-bold font-outfit text-primary">
+             <Link href="/" className="flex items-center gap-2 text-xl font-bold font-jakarta text-primary">
                 <Image 
                   src="/logo.webp" 
                   alt="SnapStrip Logo" 
@@ -71,7 +71,7 @@ export default function ResultPage() {
 
              {/* Actions */}
              <div className="w-full lg:w-80 space-y-4">
-                <div className="mb-8 text-center lg:text-left font-outfit">
+                <div className="mb-8 text-center lg:text-left font-jakarta">
                    <motion.h1 
                      initial={{ opacity: 0, y: 10 }}
                      animate={{ opacity: 1, y: 0 }}

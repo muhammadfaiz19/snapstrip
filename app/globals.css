@@ -15,6 +15,8 @@
   
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
+
+  --font-jakarta: var(--font-jakarta);
 }
 
 :root {
@@ -25,7 +27,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-jakarta), 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

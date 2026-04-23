@@ -30,7 +30,7 @@ export default function Home() {
               height={32} 
               className="rounded-lg shadow-sm"
             />
-            <div className="text-2xl font-bold font-outfit text-primary tracking-tight">
+            <div className="text-2xl font-bold font-jakarta text-primary tracking-tight">
               SnapStrip<span className="text-accent">.</span>
             </div>
           </div>
@@ -90,7 +90,7 @@ export default function Home() {
                     height={32} 
                     className="rounded-lg shadow-sm"
                   />
-                  <div className="text-xl font-bold font-outfit text-primary">
+                  <div className="text-xl font-bold font-jakarta text-primary">
                     SnapStrip<span className="text-accent">.</span>
                   </div>
                 </div>
@@ -143,7 +143,7 @@ export default function Home() {
             height={28} 
             className="opacity-80"
           />
-          <div className="text-2xl font-bold font-outfit text-primary tracking-tight">
+          <div className="text-2xl font-bold font-jakarta text-primary tracking-tight">
              SnapStrip<span className="text-accent">.</span>
           </div>
         </div>

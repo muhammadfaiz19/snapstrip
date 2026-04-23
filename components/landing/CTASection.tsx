@@ -28,7 +28,7 @@ export const CTASection = () => {
              />
           </div>
 
-          <div className="relative z-10 font-outfit">
+          <div className="relative z-10 font-jakarta">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">Create Your SnapStrip Now</h2>
             <p className="text-base sm:text-lg md:text-xl text-white/80 mb-10 max-w-xl mx-auto">
               Siap membuat photostrip-mu sendiri? Mulai sekarang gratis langsung dari browsermu.

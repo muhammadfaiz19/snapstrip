@@ -37,7 +37,7 @@ export default function StudioPage() {
       {/* Sidebar (Desktop Only) */}
       <aside className="hidden lg:flex w-80 bg-white border-r border-neutral-200 flex-col z-20 shadow-none">
         <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold font-outfit text-primary">
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold font-jakarta text-primary">
             <Image 
               src="/logo.webp" 
               alt="SnapStrip Logo" 
@@ -98,7 +98,7 @@ export default function StudioPage() {
 
       {/* Mobile Header */}
       <header className="lg:hidden fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center gap-2 text-lg font-bold font-outfit text-primary">
+        <Link href="/" className="flex items-center gap-2 text-lg font-bold font-jakarta text-primary">
           <Image 
             src="/logo.webp" 
             alt="SnapStrip Logo" 
