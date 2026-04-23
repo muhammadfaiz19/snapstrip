@@ -13,41 +13,30 @@ export const FILTERS: { name: FilterName; label: string; filter: string }[] = [
 ];
 
 export const FRAMES: FrameItem[] = [
-  {
-    id: 'minimal-white',
-    name: 'Minimal White',
-    category: 'minimal',
-    src: '/frames/minimal-white.png',
-    thumbnail: 'bg-white border-neutral-200'
-  },
-  {
-    id: 'minimal-black',
-    name: 'Minimal Black',
-    category: 'minimal',
-    src: '/frames/minimal-black.png',
-    thumbnail: 'bg-neutral-900'
-  },
-  {
-    id: 'cute-pink',
-    name: 'Cute Pink',
-    category: 'cute',
-    src: '/frames/cute-pink.png',
-    thumbnail: 'bg-pink-100'
-  },
-  {
-    id: 'vintage-paper',
-    name: 'Vintage Paper',
-    category: 'vintage',
-    src: '/frames/vintage-paper.png',
-    thumbnail: 'bg-orange-50'
-  },
-  {
-    id: 'polaroid',
-    name: 'Classic Polaroid',
-    category: 'polaroid',
-    src: '/frames/polaroid.png',
-    thumbnail: 'bg-white shadow-md'
-  }
+  // Minimal
+  { id: 'minimal-white', name: 'Original White', category: 'minimal', src: '', thumbnail: 'bg-white border-neutral-200' },
+  { id: 'minimal-black', name: 'Deep Black', category: 'minimal', src: '', thumbnail: 'bg-neutral-900 border-black' },
+  { id: 'soft-gray', name: 'Soft Gray', category: 'minimal', src: '', thumbnail: 'bg-neutral-100 border-neutral-300' },
+
+  // Cute / Kawaii
+  { id: 'cute-pink', name: 'Sakura Pink', category: 'cute', src: '', thumbnail: 'bg-pink-100 border-pink-200' },
+  { id: 'pastel-blue', name: 'Sky Blue', category: 'cute', src: '', thumbnail: 'bg-blue-100 border-blue-200' },
+  { id: 'lavender', name: 'Lavender', category: 'cute', src: '', thumbnail: 'bg-purple-100 border-purple-200' },
+  { id: 'mint-green', name: 'Mint Dream', category: 'cute', src: '', thumbnail: 'bg-emerald-100 border-emerald-200' },
+
+  // Gradients
+  { id: 'sunset-blur', name: 'Sunset Glow', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-orange-300 to-rose-400' },
+  { id: 'ocean-deep', name: 'Oceanic', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-cyan-400 to-blue-600' },
+  { id: 'midnight-neon', name: 'Neon City', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-indigo-900 to-purple-600' },
+  { id: 'matcha-latte', name: 'Matcha Latte', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-lime-200 to-emerald-400' },
+
+  // Retro / Vintage
+  { id: 'vintage-paper', name: 'Old Paper', category: 'vintage', src: '', thumbnail: 'bg-[#fffaf0] border-[#efe5d1]' },
+  { id: 'sepia-board', name: 'Sepia Card', category: 'vintage', src: '', thumbnail: 'bg-[#dcd0c0] border-[#c19a6b]' },
+  { id: 'retro-grid', name: '80s Grid', category: 'retro', src: '', thumbnail: 'bg-[#ff00ff]/10 border-[#ff00ff]' },
+
+  // Modern
+  { id: 'polaroid', name: 'Classic Polaroid', category: 'polaroid', src: '', thumbnail: 'bg-white shadow-inner flex items-center justify-center after:content-[""] after:w-4 after:h-4 after:bg-neutral-100' },
 ];
 
 export const LAYOUTS = [

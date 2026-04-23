@@ -1,6 +1,7 @@
 import React from 'react';
 import { useEditorStore } from '@/store/useEditorStore';
 import { FRAMES } from '@/lib/constants';
+import { motion } from 'framer-motion';
 
 export const FrameSelector = () => {
   const { selectedFrame, setSelectedFrame } = useEditorStore();
@@ -8,35 +9,49 @@ export const FrameSelector = () => {
   const categories = Array.from(new Set(FRAMES.map(f => f.category)));
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <h2 className="text-base sm:text-lg font-bold">Select Frame</h2>
+    <div className="space-y-4 sm:space-y-6 pb-20">
+      <div className="space-y-1">
+        <h2 className="text-base sm:text-lg font-bold">Pick a Frame</h2>
+        <p className="text-xs text-neutral-400">Personalize your memory strip theme</p>
+      </div>
 
-      <div className="flex flex-col gap-6 sm:gap-8">
+      <div className="space-y-8">
         {categories.map((category) => (
-          <div key={category} className="space-y-2 sm:space-y-3">
-            <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-neutral-400">
+          <div key={category} className="space-y-3">
+            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">
               {category}
             </h3>
-            <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
               {FRAMES.filter(f => f.category === category).map((frame) => (
-                <button
+                <motion.button
                   key={frame.id}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => setSelectedFrame(frame)}
-                  className={`relative aspect-3/4 rounded-xl overflow-hidden border-2 transition-all p-2 ${
+                  className={`relative group aspect-[4/5] rounded-3xl overflow-hidden border-2 transition-all p-3 ${
                     selectedFrame?.id === frame.id
-                      ? 'border-primary bg-primary/5 shadow-lg shadow-primary/10'
+                      ? 'border-primary bg-primary/5 ring-4 ring-primary/5'
                       : 'border-neutral-100 bg-white hover:border-neutral-200'
                   }`}
                 >
-                  <div className={`w-full h-full rounded-md border border-neutral-100 ${frame.thumbnail}`} />
-                  <div className="absolute inset-x-0 bottom-0 p-2 bg-white/90 backdrop-blur-sm">
-                    <span className={`text-[10px] font-bold block truncate ${
-                      selectedFrame?.id === frame.id ? 'text-primary' : 'text-neutral-500'
+                  <div className={`w-full h-full rounded-2xl border border-neutral-100 shadow-inner group-hover:scale-[1.02] transition-transform ${frame.thumbnail}`} />
+                  
+                  <div className={`absolute inset-x-0 bottom-0 p-3 pt-6 bg-gradient-to-t from-white via-white/80 to-transparent transition-opacity ${
+                    selectedFrame?.id === frame.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                  }`}>
+                    <span className={`text-[10px] font-black uppercase tracking-wider block truncate text-center ${
+                      selectedFrame?.id === frame.id ? 'text-primary' : 'text-neutral-900'
                     }`}>
                       {frame.name}
                     </span>
                   </div>
-                </button>
+
+                  {selectedFrame?.id === frame.id && (
+                    <motion.div 
+                      layoutId="frame-active"
+                      className="absolute top-4 right-4 w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_rgba(255,100,100,0.5)]" 
+                    />
+                  )}
+                </motion.button>
               ))}
             </div>
           </div>

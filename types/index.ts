@@ -37,9 +37,10 @@ export type FrameCategory =
   | 'minimal'
   | 'cute'
   | 'vintage'
-  | 'birthday'
-  | 'wedding'
-  | 'kawaii'
+  | 'modern'
+  | 'retro'
+  | 'seasonal'
+  | 'gradient'
   | 'polaroid';
 
 export type FilterName =

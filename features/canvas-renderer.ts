@@ -53,16 +53,45 @@ export const renderPhotoStrip = async (
   ctx.fillRect(0, 0, dims.width, dims.height);
 
   // 1. Draw Background / Frame base
-  if (frame?.id === 'minimal-black') {
-      ctx.fillStyle = '#171717';
-      ctx.fillRect(0, 0, dims.width, dims.height);
-  } else if (frame?.id === 'cute-pink') {
-      ctx.fillStyle = '#fdf2f8';
-      ctx.fillRect(0, 0, dims.width, dims.height);
-  } else if (frame?.id === 'vintage-paper') {
-      ctx.fillStyle = '#fffaf0';
-      ctx.fillRect(0, 0, dims.width, dims.height);
-  }
+  const drawFrameBG = () => {
+    switch(frame?.id) {
+      case 'minimal-black': ctx.fillStyle = '#171717'; break;
+      case 'soft-gray': ctx.fillStyle = '#f5f5f5'; break;
+      case 'cute-pink': ctx.fillStyle = '#fdf2f8'; break;
+      case 'pastel-blue': ctx.fillStyle = '#eff6ff'; break;
+      case 'lavender': ctx.fillStyle = '#f5f3ff'; break;
+      case 'mint-green': ctx.fillStyle = '#ecfdf5'; break;
+      case 'vintage-paper': ctx.fillStyle = '#fffaf0'; break;
+      case 'sepia-board': ctx.fillStyle = '#dcd0c0'; break;
+      case 'sunset-blur': {
+        const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
+        g.addColorStop(0, '#fdba74'); g.addColorStop(1, '#fb7185');
+        ctx.fillStyle = g;
+        break;
+      }
+      case 'ocean-deep': {
+        const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
+        g.addColorStop(0, '#22d3ee'); g.addColorStop(1, '#2563eb');
+        ctx.fillStyle = g;
+        break;
+      }
+      case 'midnight-neon': {
+        const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
+        g.addColorStop(0, '#312e81'); g.addColorStop(1, '#9333ea');
+        ctx.fillStyle = g;
+        break;
+      }
+      case 'matcha-latte': {
+        const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
+        g.addColorStop(0, '#d9f99d'); g.addColorStop(1, '#34d399');
+        ctx.fillStyle = g;
+        break;
+      }
+      default: ctx.fillStyle = '#ffffff';
+    }
+    ctx.fillRect(0, 0, dims.width, dims.height);
+  };
+  drawFrameBG();
 
   // 2. Draw Images
   const filterString = FILTERS.find(f => f.name === filterName)?.filter || 'none';
@@ -75,7 +104,7 @@ export const renderPhotoStrip = async (
     const y = dims.paddingTop + (row * (dims.slotHeight + dims.slotGap));
     
     // Draw slots background (placeholders)
-    ctx.fillStyle = '#f0f0f0';
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
     ctx.fillRect(x, y, dims.slotWidth, dims.slotHeight);
 
     // If image exists for this slot
