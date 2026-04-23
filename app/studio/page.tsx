@@ -179,11 +179,12 @@ function StudioContent() {
       <header className="lg:hidden fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold font-jakarta text-primary">
           <Image 
-            src="/logo.webp" 
+            src="/logo.png" 
             alt="SnapStrip Logo" 
             width={24} 
             height={24} 
             className="rounded-md"
+            unoptimized
           />
           <span>SnapStrip<span className="text-accent">.</span></span>
         </Link>
