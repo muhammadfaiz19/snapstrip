@@ -1,0 +1,96 @@
+import { create } from 'zustand';
+import { ImageItem, TextItem, StickerItem, FrameItem, LayoutType } from '@/types';
+
+interface EditorState {
+  // Images
+  images: ImageItem[];
+  selectedImages: string[];
+  addImage: (image: ImageItem) => void;
+  removeImage: (id: string) => void;
+  reorderImages: (fromIndex: number, toIndex: number) => void;
+  setSelectedImages: (ids: string[]) => void;
+
+  // Filter
+  selectedFilter: string;
+  setSelectedFilter: (filter: string) => void;
+
+  // Frame
+  selectedFrame: FrameItem | null;
+  setSelectedFrame: (frame: FrameItem | null) => void;
+
+  // Layout
+  layoutType: LayoutType;
+  setLayoutType: (layout: LayoutType) => void;
+
+  // Text
+  texts: TextItem[];
+  addText: (text: TextItem) => void;
+  updateText: (id: string, updates: Partial<TextItem>) => void;
+  removeText: (id: string) => void;
+
+  // Stickers
+  stickers: StickerItem[];
+  addSticker: (sticker: StickerItem) => void;
+  updateSticker: (id: string, updates: Partial<StickerItem>) => void;
+  removeSticker: (id: string) => void;
+
+  // Final Image
+  finalImage: string | null;
+  setFinalImage: (dataURL: string | null) => void;
+
+  // Reset
+  resetEditor: () => void;
+}
+
+export const useEditorStore = create<EditorState>((set) => ({
+  images: [],
+  selectedImages: [],
+  selectedFilter: 'none',
+  selectedFrame: null,
+  layoutType: '4-photo',
+  texts: [],
+  stickers: [],
+  finalImage: null,
+
+  addImage: (image) => set((state) => ({ images: [...state.images, image] })),
+  removeImage: (id) => set((state) => ({ 
+    images: state.images.filter((img) => img.id !== id),
+    selectedImages: state.selectedImages.filter((sid) => sid !== id)
+  })),
+  reorderImages: (fromIndex, toIndex) => set((state) => {
+    const newImages = [...state.images];
+    const [movedItem] = newImages.splice(fromIndex, 1);
+    newImages.splice(toIndex, 0, movedItem);
+    return { images: newImages };
+  }),
+  setSelectedImages: (ids) => set({ selectedImages: ids }),
+
+  setSelectedFilter: (filter) => set({ selectedFilter: filter }),
+  setSelectedFrame: (frame) => set({ selectedFrame: frame }),
+  setLayoutType: (layout) => set({ layoutType: layout }),
+
+  addText: (text) => set((state) => ({ texts: [...state.texts, text] })),
+  updateText: (id, updates) => set((state) => ({
+    texts: state.texts.map((t) => (t.id === id ? { ...t, ...updates } : t))
+  })),
+  removeText: (id) => set((state) => ({ texts: state.texts.filter((t) => t.id !== id) })),
+
+  addSticker: (sticker) => set((state) => ({ stickers: [...state.stickers, sticker] })),
+  updateSticker: (id, updates) => set((state) => ({
+    stickers: state.stickers.map((s) => (s.id === id ? { ...s, ...updates } : s))
+  })),
+  removeSticker: (id) => set((state) => ({ stickers: state.stickers.filter((s) => s.id !== id) })),
+
+  setFinalImage: (dataURL) => set({ finalImage: dataURL }),
+
+  resetEditor: () => set({
+    images: [],
+    selectedImages: [],
+    selectedFilter: 'none',
+    selectedFrame: null,
+    layoutType: '4-photo',
+    texts: [],
+    stickers: [],
+    finalImage: null,
+  }),
+}));
