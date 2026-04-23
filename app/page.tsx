@@ -155,7 +155,7 @@ export default function Home() {
               </div>
             </div>
             <p className="text-neutral-400 text-sm font-medium text-center md:text-left max-w-xs">
-              Membangun memori estetik, satu strip dalam satu waktu. Dibuat dengan 💜 oleh Muhammad Faiz.
+              Platform bikin photostrip aesthetic paling gampang. Built by Muhammad Faiz.
             </p>
           </div>
 
