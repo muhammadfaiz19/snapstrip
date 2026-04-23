@@ -73,7 +73,7 @@ export const ImageUploader = () => {
               axis="x" 
               values={selectedImages} 
               onReorder={setSelectedImages}
-              className="flex gap-3 overflow-x-auto pb-4 no-scrollbar touch-pan-x"
+              className="flex gap-3 overflow-x-auto pb-4 pt-1 px-1 -mx-1 touch-pan-x"
             >
               {selectedImages.map((id, index) => {
                 const image = images.find(img => img.id === id);
@@ -87,7 +87,7 @@ export const ImageUploader = () => {
                     exit={{ opacity: 0, scale: 0.5 }}
                     className="relative group shrink-0"
                   >
-                    <div className="relative w-16 h-24 sm:w-20 sm:h-28 rounded-xl overflow-hidden shadow-2xl cursor-grab active:cursor-grabbing ring-2 ring-primary ring-offset-2 ring-offset-white">
+                    <div className="relative w-14 h-20 sm:w-20 sm:h-28 rounded-xl overflow-hidden shadow-2xl cursor-grab active:cursor-grabbing ring-2 ring-primary ring-offset-2 ring-offset-white">
                       <Image 
                         src={image.src} 
                         alt="Selected" 
@@ -102,6 +102,7 @@ export const ImageUploader = () => {
                   </Reorder.Item>
                 );
               })}
+              <div className="w-10 shrink-0" />
             </Reorder.Group>
           ) : (
             <motion.div 
