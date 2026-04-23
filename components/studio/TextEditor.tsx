@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useEditorStore } from '@/store/useEditorStore';
 import { Button } from '@/components/ui/Button';
-import { FiPlus, FiTrash2, FiType } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiType, FiMaximize, FiMove } from 'react-icons/fi';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const FONTS = [
   'Inter', 'Outfit', 'Playfair Display', 'Dancing Script', 'Pacifico', 'Bangers', 'Roboto Mono'
@@ -20,84 +21,141 @@ export const TextEditor = () => {
       id: generateId('txt'),
       content: newText,
       fontFamily: 'Inter',
-      fontSize: 40,
+      fontSize: 60,
       color: '#000000',
       x: 50,
-      y: 50
+      y: 90 // Default to bottom for better photobooth feel
     });
     setNewText('');
   }, [newText, addText]);
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <h2 className="text-base sm:text-lg font-bold">Add Text</h2>
-      
-      <div className="flex gap-2">
-        <input
-          type="text"
-          value={newText}
-          onChange={(e) => setNewText(e.target.value)}
-          onKeyPress={(e) => e.key === 'Enter' && handleAddText()}
-          placeholder="Type something..."
-          className="flex-1 px-4 py-2 sm:py-3 bg-white border border-neutral-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm"
-        />
-        <Button onClick={handleAddText} size="sm" className="rounded-xl aspect-square p-2 sm:p-0 shrink-0 h-10 sm:h-12 w-10 sm:w-12">
-          <FiPlus className="w-5 h-5 sm:w-6 sm:h-6" />
-        </Button>
-      </div>
-
-      <div className="space-y-4">
-        {texts.map((text) => (
-          <div key={text.id} className="p-4 bg-white border border-neutral-100 rounded-2xl shadow-sm space-y-3">
-             <div className="flex items-center justify-between">
-                <span className="font-bold flex items-center gap-2">
-                   <FiType className="text-primary" /> {text.content}
-                </span>
-                <button 
-                  onClick={() => removeText(text.id)}
-                  className="text-neutral-400 hover:text-red-500 transition-colors"
-                >
-                  <FiTrash2 />
-                </button>
-             </div>
-             
-             <div className="flex flex-wrap items-center gap-3">
-               <select 
-                 value={text.fontFamily}
-                 onChange={(e) => updateText(text.id, { fontFamily: e.target.value })}
-                 className="text-xs border border-neutral-100 rounded-lg px-3 py-2 outline-none h-11 min-w-[100px] bg-neutral-50"
-               >
-                 {FONTS.map(f => <option key={f} value={f}>{f}</option>)}
-               </select>
-               
-               <input 
-                 type="color"
-                 value={text.color}
-                 onChange={(e) => updateText(text.id, { color: e.target.value })}
-                 className="w-11 h-11 border-none p-1 bg-white border border-neutral-100 rounded-lg cursor-pointer"
-               />
-               
-               <div className="flex-1 min-w-[120px]">
-                 <input 
-                   type="range"
-                   min="10"
-                   max="150"
-                   value={text.fontSize}
-                   onChange={(e) => updateText(text.id, { fontSize: parseInt(e.target.value) })}
-                   className="w-full accent-primary"
-                 />
-               </div>
-             </div>
-          </div>
-        ))}
-      </div>
-
-      {texts.length === 0 && (
-        <div className="text-center py-12 text-neutral-400">
-           <FiType className="w-12 h-12 mx-auto mb-2 opacity-20" />
-           <p className="text-sm">Click &quot;Add&quot; to put text on your strip</p>
+    <div className="flex flex-col h-full max-h-[80vh] lg:max-h-none overflow-hidden">
+      <div className="py-2 mb-4 shrink-0">
+        <h2 className="text-base sm:text-lg font-bold mb-4">Add Text</h2>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={newText}
+            onChange={(e) => setNewText(e.target.value)}
+            onKeyPress={(e) => e.key === 'Enter' && handleAddText()}
+            placeholder="Type something..."
+            className="flex-1 px-4 py-2 sm:py-3 bg-white border border-neutral-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-sm shadow-sm"
+          />
+          <Button onClick={handleAddText} className="rounded-2xl shrink-0 h-11 sm:h-12 w-11 sm:w-12 shadow-lg shadow-primary/20">
+            <FiPlus className="w-6 h-6" />
+          </Button>
         </div>
-      )}
+      </div>
+
+      <div className="flex-1 overflow-y-auto no-scrollbar pb-24 lg:pb-0">
+        <AnimatePresence mode="popLayout">
+          {texts.map((text) => (
+            <motion.div 
+              key={text.id} 
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              className="p-4 bg-white border border-neutral-100 rounded-3xl shadow-sm space-y-5 mb-4"
+            >
+               <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary">
+                       <FiType className="w-5 h-5" />
+                    </div>
+                    <span className="font-bold text-sm truncate max-w-[150px]">{text.content}</span>
+                  </div>
+                  <button 
+                    onClick={() => removeText(text.id)}
+                    className="p-2 text-red-400 bg-red-50 hover:bg-red-100 rounded-xl transition-all active:scale-90"
+                  >
+                    <FiTrash2 className="w-3.5 h-3.5" />
+                  </button>
+               </div>
+               
+               <div className="space-y-4">
+                 {/* Font & Color Row */}
+                 <div className="flex gap-3">
+                    <div className="flex-1 space-y-1">
+                       <label className="text-[9px] font-black uppercase tracking-widest text-neutral-400 ml-1">Font Family</label>
+                       <select 
+                         value={text.fontFamily}
+                         onChange={(e) => updateText(text.id, { fontFamily: e.target.value })}
+                         className="w-full text-xs font-bold border border-neutral-100 rounded-xl px-3 py-2.5 outline-none bg-neutral-50 h-11 focus:ring-2 focus:ring-primary/10 transition-all appearance-none"
+                       >
+                         {FONTS.map(f => <option key={f} value={f}>{f}</option>)}
+                       </select>
+                    </div>
+                    <div className="space-y-1">
+                       <label className="text-[9px] font-black uppercase tracking-widest text-neutral-400 ml-1">Color</label>
+                       <div className="relative w-11 h-11">
+                          <input 
+                            type="color"
+                            value={text.color}
+                            onChange={(e) => updateText(text.id, { color: e.target.value })}
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                          />
+                          <div className="w-full h-full rounded-xl border border-neutral-100 p-1" style={{ backgroundColor: text.color }}>
+                            <div className="w-full h-full rounded-lg border-2 border-white/30" />
+                          </div>
+                       </div>
+                    </div>
+                 </div>
+                 
+                 {/* Sliders */}
+                 <div className="space-y-3">
+                    <div className="space-y-2">
+                       <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
+                         <span className="flex items-center gap-1"><FiMaximize /> Size</span>
+                         <span className="text-primary font-bold">{text.fontSize}px</span>
+                       </div>
+                       <input 
+                         type="range" min="10" max="250" 
+                         value={text.fontSize} 
+                         onChange={(e) => updateText(text.id, { fontSize: parseInt(e.target.value) })}
+                         className="w-full accent-primary h-1 bg-neutral-100 rounded-lg appearance-none cursor-pointer"
+                       />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
+                          <span className="flex items-center gap-1"><FiMove /> X</span>
+                          <span className="text-primary font-bold">{text.x}%</span>
+                        </div>
+                        <input 
+                          type="range" min="0" max="100" 
+                          value={text.x} 
+                          onChange={(e) => updateText(text.id, { x: parseInt(e.target.value) })}
+                          className="w-full accent-primary h-1 bg-neutral-100 rounded-lg appearance-none cursor-pointer"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
+                          <span className="flex items-center gap-1"><FiMove /> Y</span>
+                          <span className="text-primary font-bold">{text.y}%</span>
+                        </div>
+                        <input 
+                          type="range" min="0" max="100" 
+                          value={text.y} 
+                          onChange={(e) => updateText(text.id, { y: parseInt(e.target.value) })}
+                          className="w-full accent-primary h-1 bg-neutral-100 rounded-lg appearance-none cursor-pointer"
+                        />
+                      </div>
+                    </div>
+                 </div>
+               </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+
+        {texts.length === 0 && (
+          <div className="text-center py-20 opacity-30">
+             <FiType className="w-12 h-12 mx-auto mb-3" />
+             <p className="text-[10px] font-black uppercase tracking-widest">No active texts</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
