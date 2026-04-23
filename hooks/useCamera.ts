@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 
 export type CameraStatus = 'idle' | 'requesting' | 'active' | 'error';
 
@@ -166,6 +166,18 @@ export const useCamera = () => {
   const [showSuccess, setShowSuccess] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
+  const isMirrored = useMemo(() => {
+    if (!stream) return true;
+    const track = stream.getVideoTracks()[0];
+    if (track) {
+      const settings = track.getSettings();
+      // Mirroring should only happen for front cameras (facingMode: 'user')
+      // Back cameras are explicitly 'environment'. If undefined, we default to front/mirrored for photobooth style.
+      return settings.facingMode !== 'environment';
+    }
+    return true;
+  }, [stream]);
+
   const performCapture = useCallback((): string | null => {
     setIsCounting(false);
     setShowFlash(true);
@@ -181,8 +193,10 @@ export const useCamera = () => {
       
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.translate(canvas.width, 0);
-        ctx.scale(-1, 1);
+        if (isMirrored) {
+          ctx.translate(canvas.width, 0);
+          ctx.scale(-1, 1);
+        }
         ctx.drawImage(videoRef.current, 0, 0);
         
         setShowSuccess(true);
@@ -192,7 +206,7 @@ export const useCamera = () => {
       }
     }
     return null;
-  }, []);
+  }, [isMirrored]);
 
   const handleCaptureClick = useCallback((onCapture?: (photo: string) => void) => {
     if (status !== 'active' || isCounting) return;
@@ -256,6 +270,6 @@ export const useCamera = () => {
     requestPermission, startCamera, stopCamera, switchCamera, 
     capturePhoto: performCapture, retryCamera, getDevices,
     selectedCountdown, setSelectedCountdown, currentCountdown, isCounting, handleCaptureClick,
-    showFlash, showSuccess
+    showFlash, showSuccess, isMirrored
   };
 };

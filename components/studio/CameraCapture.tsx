@@ -24,7 +24,7 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
     videoRef, status, devices, activeDeviceId, stream,
     requestPermission, startCamera, stopCamera, switchCamera, capturePhoto,
     selectedCountdown, setSelectedCountdown, currentCountdown, isCounting, handleCaptureClick,
-    showFlash, showSuccess
+    showFlash, showSuccess, isMirrored
   } = camera;
   
   const { addImage } = useEditorStore();
@@ -194,7 +194,7 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
         <video
           ref={videoElementRef}
           autoPlay playsInline muted
-          className="w-full h-full object-cover scale-x-[-1]"
+          className={`w-full h-full object-cover ${isMirrored ? 'scale-x-[-1]' : ''}`}
         />
 
         <AnimatePresence>
