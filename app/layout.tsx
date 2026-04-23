@@ -39,7 +39,10 @@ export const metadata: Metadata = {
     creator: "@empaiss_",
   },
   icons: {
-    icon: "/favicon.png",
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+      { url: "/favicon.ico", type: "image/x-icon" },
+    ],
     shortcut: "/favicon.png",
     apple: "/logo.png",
   },
