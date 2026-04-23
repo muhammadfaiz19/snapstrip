@@ -15,21 +15,29 @@ export const CameraCapture = () => {
   } = useCamera();
   
   const { addImage } = useEditorStore();
-  const [sessionCount, setSessionCount] = useState(0);
+  const [photoCount, setPhotoCount] = useState(0);
   const [showFlash, setShowFlash] = useState(false);
-  const [lastCaptured, setLastCaptured] = useState<string | null>(null);
+  const [lastPhoto, setLastPhoto] = useState<string | null>(null);
+
+  const handleStart = async () => {
+    const granted = await requestPermission();
+    if (granted) {
+      await startCamera();
+    }
+  };
 
   const handleCapture = () => {
     if (status !== 'active') return;
 
+    // Blitz effect
     setShowFlash(true);
     setTimeout(() => setShowFlash(false), 200);
 
     const photo = capturePhoto();
     if (photo) {
-      setSessionCount(prev => prev + 1);
-      setLastCaptured(photo);
-      setTimeout(() => setLastCaptured(null), 3000);
+      setPhotoCount(prev => prev + 1);
+      setLastPhoto(photo);
+      setTimeout(() => setLastPhoto(null), 3000);
 
       addImage({
         id: Math.random().toString(36).substr(2, 9),
@@ -39,17 +47,10 @@ export const CameraCapture = () => {
     }
   };
 
-  const handleStart = async () => {
-    const granted = await requestPermission();
-    if (granted) {
-      await startCamera();
-    }
-  };
-
   if (status === 'error' && error) {
     return (
       <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         className="flex flex-col items-center justify-center min-h-[400px] text-center p-8 bg-white rounded-[2.5rem] border border-neutral-100 shadow-xl"
       >
@@ -65,11 +66,11 @@ export const CameraCapture = () => {
         </p>
 
         <div className="flex flex-col gap-3 w-full max-w-[240px]">
-          <Button onClick={retryCamera} className="w-full h-12 rounded-2xl">
+          <Button onClick={retryCamera} className="w-full h-12 rounded-2xl shadow-lg shadow-primary/20">
             Coba Lagi
           </Button>
           <Button variant="ghost" onClick={() => window.location.hash = '#upload'} className="w-full text-neutral-400">
-            <FiUpload className="mr-2" /> Pakai Mode Upload
+            <FiUpload className="mr-2" /> Gunakan Upload
           </Button>
         </div>
       </motion.div>
@@ -82,12 +83,10 @@ export const CameraCapture = () => {
         <div className="absolute top-8 animate-bounce text-primary">
           <FiArrowUp className="w-8 h-8" />
         </div>
-
         <div className="w-20 h-20 border-4 border-primary/20 border-t-primary rounded-full animate-spin mb-6" />
-        
-        <h3 className="text-xl font-bold text-neutral-900 mb-2">Meminta Izin Kamera</h3>
-        <p className="text-neutral-500 text-sm max-w-xs leading-relaxed">
-          Lihat bagian atas browser Anda. Klik <span className="font-bold text-primary">"Allow"</span> untuk mengaktifkan sesi photobooth.
+        <h3 className="text-xl font-bold text-neutral-900 mb-2">Mengaktifkan Kamera</h3>
+        <p className="text-neutral-500 text-sm max-w-xs">
+          Silakan izinkan akses kamera pada prompt browser di bagian atas layar Anda.
         </p>
       </div>
     );
@@ -106,14 +105,12 @@ export const CameraCapture = () => {
              <FiCamera className="w-10 h-10" />
           </div>
         </div>
-        
-        <h3 className="text-2xl font-black text-neutral-900 mb-3">Ready to Snap?</h3>
+        <h3 className="text-2xl font-black text-neutral-900 mb-3">Siap Berpose?</h3>
         <p className="text-neutral-500 text-sm mb-10 max-w-xs leading-relaxed">
-          Nyalakan kamera untuk mulai membuat photostrip aesthetic Anda. Kami butuh izin akses kamera Anda.
+          Aktifkan kamera untuk mulai mengambil foto photostrip aesthetic Anda secara langsung.
         </p>
-
-        <Button size="lg" onClick={handleStart} className="px-12 h-16 rounded-3xl shadow-xl shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
-          Start Camera
+        <Button size="lg" onClick={handleStart} className="px-12 h-16 rounded-3xl shadow-xl shadow-primary/20 hover:scale-105 transition-transform">
+          Buka Kamera
         </Button>
       </motion.div>
     );
@@ -124,11 +121,11 @@ export const CameraCapture = () => {
       <div className="flex items-center justify-between px-2">
         <div className="flex items-center gap-3">
           <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.5)]" />
-          <h2 className="text-lg font-bold tracking-tight text-neutral-900">Camera Live</h2>
+          <h2 className="text-lg font-bold tracking-tight text-neutral-900">Live Camera</h2>
         </div>
         
         {devices.length > 1 && (
-          <div className="flex items-center gap-2 bg-neutral-100/80 backdrop-blur-sm pl-2.5 pr-1 py-1 rounded-2xl border border-neutral-200">
+          <div className="flex items-center gap-2 bg-neutral-100/80 backdrop-blur-md pl-3 pr-1 py-1 rounded-2xl border border-neutral-200">
             <FiSettings className="w-3 h-3 text-neutral-400" />
             <select 
               value={activeDeviceId}
@@ -152,7 +149,7 @@ export const CameraCapture = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-white z-50"
+              className="absolute inset-0 bg-white z-50 pointer-events-none"
             />
           )}
         </AnimatePresence>
@@ -165,30 +162,26 @@ export const CameraCapture = () => {
         />
 
         <AnimatePresence>
-          {lastCaptured && (
+          {lastPhoto && (
             <motion.div 
               initial={{ x: 20, opacity: 0, scale: 0.8 }}
               animate={{ x: 0, opacity: 1, scale: 1 }}
               exit={{ x: 20, opacity: 0, scale: 0.8 }}
               className="absolute bottom-6 right-6 w-16 h-20 rounded-xl border-2 border-white shadow-2xl overflow-hidden z-40 bg-white"
             >
-              <img src={lastCaptured} alt="Last Snap" className="w-full h-full object-cover" />
+              <img src={lastPhoto} alt="Last Snapshot" className="w-full h-full object-cover" />
             </motion.div>
           )}
         </AnimatePresence>
 
-        <div className="absolute top-6 left-6 flex flex-col gap-2 pointer-events-none">
-           <div className="px-3 py-1 bg-black/40 backdrop-blur-md rounded-full text-[10px] text-white uppercase tracking-widest font-black flex items-center gap-1.5 border border-white/20">
-              <div className="w-1.5 h-1.5 bg-red-500 rounded-full" /> Live
+        <div className="absolute top-6 left-6 flex flex-col gap-2 pointer-events-none text-white">
+           <div className="px-3 py-1 bg-black/40 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-black flex items-center gap-1.5 border border-white/20">
+              <div className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" /> Live
            </div>
-           {sessionCount > 0 && (
-             <motion.div 
-               initial={{ scale: 0.8, opacity: 0 }}
-               animate={{ scale: 1, opacity: 1 }}
-               className="px-3 py-1 bg-primary/80 backdrop-blur-md rounded-full text-[10px] text-white uppercase tracking-widest font-black border border-white/20"
-             >
-                Snaps: {sessionCount}
-             </motion.div>
+           {photoCount > 0 && (
+             <div className="px-3 py-1 bg-primary/80 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-black border border-white/20">
+                Snaps: {photoCount}
+             </div>
            )}
         </div>
       </div>
@@ -199,22 +192,20 @@ export const CameraCapture = () => {
           onClick={handleCapture}
         >
           <FiCamera className="w-6 h-6 mr-3" />
-          Take Photo
+          Ambil Foto
         </Button>
         <button 
           onClick={stopCamera}
           className="p-5 rounded-[1.5rem] bg-white border-2 border-neutral-100 text-neutral-400 hover:text-red-500 hover:bg-red-50 hover:border-red-100 transition-all shadow-lg active:scale-95"
-          title="Stop Camera"
+          title="Matikan Kamera"
         >
           <FiPower className="w-8 h-8" />
         </button>
       </div>
 
-      <div className="p-5 bg-primary/5 rounded-[2rem] border border-primary/10">
-         <p className="text-[11px] text-primary/80 font-medium leading-relaxed text-center italic">
-            "Smile! Hasil foto akan otomatis tersimpan di gallery."
-         </p>
-      </div>
+      <p className="text-[11px] text-neutral-400 text-center italic leading-relaxed">
+        "Hasil foto otomatis masuk ke galeri. Pilih pencahayaan terbaik untuk hasil maksimal!"
+      </p>
     </div>
   );
 };

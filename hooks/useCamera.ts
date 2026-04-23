@@ -80,13 +80,13 @@ export const useCamera = () => {
         camError = {
           type: 'not-found',
           message: 'Kamera Tidak Ditemukan',
-          helpText: 'Pastikan modul kamera terpasang dengan benar atau pilih mode Upload Foto.'
+          helpText: 'Pastikan modul kamera terpasang dengan benar atau gunakan fitur Upload.'
         };
       } else {
         camError = {
           type: 'permission-dismissed',
-          message: 'Gagal Memulai Sesi',
-          helpText: 'Terjadi masalah saat meminta izin. Silakan coba lagi.'
+          message: 'Gagal Memperoleh Izin',
+          helpText: 'Kami butuh izin akses kamera untuk memulai sesi photobooth.'
         };
       }
       setError(camError);
@@ -110,14 +110,17 @@ export const useCamera = () => {
       }
     };
 
+    // Tier 1: Ideal HD
     let mediaStream = await tryConstraint({
       video: targetId ? { deviceId: { exact: targetId }, width: { ideal: 1280 }, height: { ideal: 720 } } : { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }
     });
 
+    // Tier 2: Basic Device ID
     if (!mediaStream && targetId) {
       mediaStream = await tryConstraint({ video: { deviceId: { exact: targetId } } });
     }
 
+    // Tier 3: Absolute Minimum
     if (!mediaStream) {
       mediaStream = await tryConstraint({ video: true });
     }
@@ -185,11 +188,9 @@ export const useCamera = () => {
     
     return () => {
       mountedRef.current = false;
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach(t => t.stop());
-      }
+      stopTracks();
     };
-  }, [getDevices]);
+  }, [getDevices, stopTracks]);
 
   return {
     videoRef, status, error, devices, activeDeviceId, stream,
