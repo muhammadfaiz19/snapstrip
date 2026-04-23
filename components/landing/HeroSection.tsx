@@ -3,7 +3,10 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FiArrowRight, FiSmile } from 'react-icons/fi';
+import { 
+  FiArrowRight, FiSmile, FiCamera, FiGrid, 
+  FiType, FiImage, FiEdit3, FiUpload 
+} from 'react-icons/fi';
 import { HiSparkles } from 'react-icons/hi2';
 
 export const HeroSection = () => {
@@ -81,13 +84,13 @@ export const HeroSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.4 }}
-          className="mt-24 relative"
+          className="mt-24 relative max-w-5xl mx-auto"
         >
           {/* Floating UI Elements */}
           <motion.div 
             animate={{ y: [0, -15, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-12 -left-4 sm:left-0 z-20 bg-white p-4 rounded-3xl shadow-2xl border border-neutral-100 hidden sm:block"
+            className="absolute -top-12 -left-4 sm:left-4 z-30 bg-white p-4 rounded-3xl shadow-2xl border border-neutral-100 hidden sm:block"
           >
              <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-accent/10 flex items-center justify-center text-accent">
@@ -101,27 +104,80 @@ export const HeroSection = () => {
           </motion.div>
 
           <div className="relative group">
+            {/* Glow */}
             <div className="absolute inset-0 bg-linear-to-r from-primary/20 to-accent/20 rounded-[40px] blur-3xl opacity-20 group-hover:opacity-40 transition-opacity" />
-            <div className="relative glass-premium border-[12px] border-white/50 rounded-[40px] shadow-2xl overflow-hidden aspect-[16/9] sm:aspect-[21/9]">
-               <div className="absolute inset-0 bg-neutral-50 flex items-center justify-center">
-                  {/* Visual Representation of the Editor */}
-                  <div className="flex gap-4 p-8">
-                     {[1,2,3,4].map((i) => (
-                       <div key={i} className={`w-20 h-32 sm:w-32 sm:h-48 rounded-2xl bg-white shadow-xl flex-shrink-0 animate-pulse-slow border border-neutral-100 ${i % 2 === 0 ? 'mt-8' : ''}`} />
-                     ))}
-                  </div>
-                  <div className="absolute inset-0 bg-linear-to-t from-white via-transparent to-transparent" />
-               </div>
+            
+            {/* Main Window */}
+            <div className="relative glass-premium border-[8px] sm:border-[12px] border-white/80 rounded-[32px] sm:rounded-[48px] shadow-2xl overflow-hidden aspect-[16/9] sm:aspect-video bg-neutral-900/5">
                
-               {/* Browser UI Mockup */}
-               <div className="absolute top-4 left-1/2 -translate-x-1/2 w-[90%] h-10 glass-premium rounded-full border border-white/40 flex items-center justify-between px-6">
+               {/* Browser UI Top Bar */}
+               <div className="absolute top-0 inset-x-0 h-12 bg-white/80 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between px-6 z-20">
                   <div className="flex gap-2">
-                     <div className="w-2.5 h-2.5 rounded-full bg-red-400/50" />
-                     <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/50" />
-                     <div className="w-2.5 h-2.5 rounded-full bg-green-400/50" />
+                     <div className="w-3 h-3 rounded-full bg-red-400/40" />
+                     <div className="w-3 h-3 rounded-full bg-yellow-400/40" />
+                     <div className="w-3 h-3 rounded-full bg-green-400/40" />
                   </div>
-                  <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest">snapstrip.studio/editor</div>
-                  <div className="w-6" />
+                  <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest hidden sm:block">snapstrip.studio/studio</div>
+                  <div className="w-12 h-6 bg-primary/10 rounded-full" />
+               </div>
+
+               {/* Studio Interface Mockup */}
+               <div className="absolute inset-0 pt-12 flex">
+                  {/* Left Sidebar Mockup */}
+                  <div className="w-14 sm:w-20 bg-white border-r border-neutral-100 flex flex-col items-center py-6 gap-6 z-10">
+                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20"><FiUpload /></div>
+                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-neutral-50 text-neutral-400 flex items-center justify-center"><FiCamera /></div>
+                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-neutral-50 text-neutral-400 flex items-center justify-center"><FiEdit3 /></div>
+                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-neutral-50 text-neutral-400 flex items-center justify-center"><FiGrid /></div>
+                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-neutral-50 text-neutral-400 flex items-center justify-center"><FiType /></div>
+                     <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-neutral-50 text-neutral-400 flex items-center justify-center"><FiSmile /></div>
+                  </div>
+
+                  {/* Sidebar Detail (Desktop only) */}
+                  <div className="hidden lg:flex w-64 bg-neutral-50/50 border-r border-neutral-100 flex-col p-6 gap-6">
+                     <div className="h-4 w-24 bg-neutral-200 rounded-full opacity-50" />
+                     <div className="grid grid-cols-2 gap-3">
+                        {[1,2,3,4].map(i => (
+                          <div key={i} className="aspect-square bg-white rounded-xl shadow-sm border border-neutral-100 flex items-center justify-center text-neutral-200"><FiImage /></div>
+                        ))}
+                     </div>
+                  </div>
+
+                  {/* Main Canvas Area */}
+                  <div className="flex-1 bg-neutral-100/50 relative flex items-center justify-center overflow-hidden">
+                     {/* The Photostrip */}
+                     <motion.div 
+                        animate={{ rotate: [-1, 1, -1] }}
+                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                        className="w-24 sm:w-40 lg:w-48 bg-white shadow-2xl p-2 sm:p-4 flex flex-col gap-2 sm:gap-3 ring-1 ring-black/5"
+                     >
+                        {[1,2,3,4].map(i => (
+                          <div key={i} className="aspect-[3/2] bg-neutral-100 rounded-sm relative overflow-hidden group/img">
+                             <div className="absolute inset-0 bg-linear-to-br from-neutral-200 to-neutral-50 animate-pulse" />
+                             {i === 1 && <div className="absolute inset-0 bg-primary/10 flex items-center justify-center"><FiSmile className="text-primary w-8 h-8 opacity-20" /></div>}
+                          </div>
+                        ))}
+                        <div className="h-4 sm:h-8 flex items-center justify-center">
+                           <div className="w-12 sm:w-20 h-1 sm:h-2 bg-neutral-100 rounded-full" />
+                        </div>
+                     </motion.div>
+
+                     {/* Floating Stickers */}
+                     <motion.div 
+                        animate={{ y: [0, -10, 0], rotate: [0, 10, 0] }}
+                        transition={{ duration: 3, repeat: Infinity }}
+                        className="absolute top-1/4 right-1/4 text-4xl sm:text-6xl drop-shadow-xl"
+                     >
+                        🌈
+                     </motion.div>
+                     <motion.div 
+                        animate={{ y: [0, 10, 0], rotate: [0, -15, 0] }}
+                        transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+                        className="absolute bottom-1/3 left-1/3 text-4xl sm:text-5xl drop-shadow-xl"
+                     >
+                        ✨
+                     </motion.div>
+                  </div>
                </div>
             </div>
           </div>
