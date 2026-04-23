@@ -296,12 +296,12 @@ function StudioContent() {
 
         {/* Mobile Fixed Bottom Tab Bar */}
         <div className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-neutral-100 safe-area-bottom shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-           <div className="flex justify-around px-2 py-2">
+           <div className="flex overflow-x-auto no-scrollbar px-2 py-2 scroll-smooth">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => handleTabClick(tab.id as Tab)}
-                  className={`flex flex-col items-center gap-1 min-w-[64px] py-1 rounded-xl transition-all ${
+                  className={`flex flex-col items-center gap-1 min-w-[72px] py-1 rounded-xl transition-all shrink-0 ${
                     activeTab === tab.id ? 'text-primary font-bold' : 'text-neutral-400'
                   }`}
                 >
