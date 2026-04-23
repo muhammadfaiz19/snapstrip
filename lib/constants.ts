@@ -10,6 +10,14 @@ export const FILTERS: { name: FilterName; label: string; filter: string }[] = [
   { name: 'cinematic', label: 'Sinematik', filter: 'contrast(1.3) brightness(0.85) saturate(0.7)' },
   { name: 'dreamy-glow', label: 'Dreamy', filter: 'brightness(1.1) blur(0.5px)' },
   { name: 'contrast', label: 'Tegas', filter: 'contrast(1.4)' },
+  { name: 'moody-blue', label: 'Moody Blue', filter: 'brightness(0.9) contrast(1.1) saturate(0.8) hue-rotate(-15deg)' },
+  { name: 'kodak-chrome', label: 'Kodak Chrome', filter: 'sepia(25%) contrast(1.2) saturate(1.4) brightness(1.05)' },
+  { name: 'noir-cyan', label: 'Cold Noir', filter: 'grayscale(100%) brightness(0.9) contrast(1.2) sepia(10%) hue-rotate(180deg)' },
+  { name: 'soft-pastel', label: 'Soft Pastel', filter: 'brightness(1.15) saturate(0.7) contrast(0.9) hue-rotate(10deg)' },
+  { name: 'pink-aesthetic', label: 'Pinky', filter: 'sepia(15%) saturate(1.2) hue-rotate(290deg) brightness(1.05)' },
+  { name: 'lofi-vibes', label: 'Lo-Fi', filter: 'contrast(0.8) brightness(1.1) saturate(1.5) blur(0.2px) sepia(10%)' },
+  { name: 'emerald-haze', label: 'Emerald', filter: 'hue-rotate(80deg) saturate(0.6) brightness(1.1) contrast(1.1)' },
+  { name: 'high-key', label: 'High Key', filter: 'brightness(1.4) contrast(0.8) saturate(0.9)' },
 ];
 
 export const FRAMES: FrameItem[] = [

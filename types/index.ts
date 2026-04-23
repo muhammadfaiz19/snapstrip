@@ -57,4 +57,12 @@ export type FilterName =
   | 'black-and-white'
   | 'blur'
   | 'vignette'
-  | 'dreamy-glow';
+  | 'dreamy-glow'
+  | 'moody-blue'
+  | 'kodak-chrome'
+  | 'noir-cyan'
+  | 'soft-pastel'
+  | 'high-key'
+  | 'pink-aesthetic'
+  | 'lofi-vibes'
+  | 'emerald-haze';
