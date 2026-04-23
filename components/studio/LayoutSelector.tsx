@@ -7,10 +7,10 @@ export const LayoutSelector = () => {
   const { layoutType, setLayoutType } = useEditorStore();
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-lg font-bold">Choose Layout</h2>
+    <div className="space-y-4 sm:space-y-6">
+      <h2 className="text-base sm:text-lg font-bold">Choose Layout</h2>
       
-      <div className="grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4">
         {LAYOUTS.map((layout) => (
           <button
             key={layout.id}

@@ -8,29 +8,32 @@ const STICKERS = [
   '🐶', '🐱', '🦄', '🍀', '🍓', '🍒', '🎈', '📷', '🎬', '🎯'
 ];
 
+const generateId = (prefix: string) => 
+  `${prefix}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+
 export const StickerPanel = () => {
   const { stickers, addSticker, removeSticker } = useEditorStore();
 
-  const handleAddSticker = (emoji: string) => {
+  const handleAddSticker = React.useCallback((emoji: string) => {
     addSticker({
-      id: Math.random().toString(36).substr(2, 9),
+      id: generateId('sticker'),
       emoji: emoji,
       x: 50,
       y: 50,
       size: 60
     });
-  };
+  }, [addSticker]);
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-lg font-bold">Add Stickers</h2>
+    <div className="space-y-4 sm:space-y-6">
+      <h2 className="text-base sm:text-lg font-bold">Add Stickers</h2>
       
-      <div className="grid grid-cols-5 xs:grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2">
+      <div className="grid grid-cols-6 xs:grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 sm:gap-2">
         {STICKERS.map((emoji, index) => (
           <button
             key={index}
             onClick={() => handleAddSticker(emoji)}
-            className="aspect-square flex items-center justify-center text-2xl hover:bg-neutral-100 rounded-xl transition-colors active:scale-90"
+            className="aspect-square flex items-center justify-center text-xl sm:text-2xl hover:bg-neutral-100 rounded-xl transition-colors active:scale-90 min-h-[44px] min-w-[44px]"
           >
             {emoji}
           </button>

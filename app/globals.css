@@ -49,6 +49,10 @@ body {
     min-height: 44px;
     min-width: 44px;
   }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
 }
 
 /* Custom properties for canvas layout */

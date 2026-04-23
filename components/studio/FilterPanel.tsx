@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { useEditorStore } from '@/store/useEditorStore';
 import { FILTERS } from '@/lib/constants';
 import { motion } from 'framer-motion';
@@ -10,10 +11,10 @@ export const FilterPanel = () => {
   const previewImage = images.length > 0 ? images[0].src : 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300&q=80';
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-lg font-bold">Apply Filter</h2>
+    <div className="space-y-4 sm:space-y-6">
+      <h2 className="text-base sm:text-lg font-bold">Apply Filter</h2>
       
-      <div className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-3 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-2 gap-2 sm:gap-4">
         {FILTERS.map((filter) => (
           <motion.button
             key={filter.name}
@@ -26,13 +27,14 @@ export const FilterPanel = () => {
             }`}
           >
             <div 
-              className="aspect-square rounded-xl overflow-hidden bg-neutral-100"
+              className="aspect-square rounded-xl overflow-hidden bg-neutral-100 relative"
               style={{ filter: filter.filter }}
             >
-              <img 
+              <Image 
                 src={previewImage} 
                 alt={filter.label} 
-                className="w-full h-full object-cover"
+                fill
+                className="object-cover"
               />
             </div>
             <span className={`text-xs font-bold ${

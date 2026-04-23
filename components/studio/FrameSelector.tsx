@@ -1,7 +1,6 @@
 import React from 'react';
 import { useEditorStore } from '@/store/useEditorStore';
 import { FRAMES } from '@/lib/constants';
-import { motion } from 'framer-motion';
 
 export const FrameSelector = () => {
   const { selectedFrame, setSelectedFrame } = useEditorStore();
@@ -9,16 +8,16 @@ export const FrameSelector = () => {
   const categories = Array.from(new Set(FRAMES.map(f => f.category)));
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-lg font-bold">Select Frame</h2>
+    <div className="space-y-4 sm:space-y-6">
+      <h2 className="text-base sm:text-lg font-bold">Select Frame</h2>
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6 sm:gap-8">
         {categories.map((category) => (
-          <div key={category} className="space-y-3">
-            <h3 className="text-xs font-black uppercase tracking-widest text-neutral-400">
+          <div key={category} className="space-y-2 sm:space-y-3">
+            <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-neutral-400">
               {category}
             </h3>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3">
               {FRAMES.filter(f => f.category === category).map((frame) => (
                 <button
                   key={frame.id}

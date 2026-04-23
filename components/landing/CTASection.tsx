@@ -12,14 +12,14 @@ export const CTASection = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-linear-to-br from-primary via-primary-dark to-purple-800 rounded-[2rem] sm:rounded-[2.5rem] p-8 sm:p-12 md:p-20 text-center text-white shadow-2xl shadow-primary/30 relative overflow-hidden"
+          className="bg-linear-to-br from-primary via-primary-dark to-purple-800 rounded-4xl sm:rounded-4xl p-8 sm:p-12 md:p-20 text-center text-white shadow-2xl shadow-primary/30 relative overflow-hidden"
         >
           {/* Decorative Circles */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-20 -mt-20 blur-3xl" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/20 rounded-full -ml-20 -mb-20 blur-3xl" />
 
           {/* Logo Background Ornament */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none -z-0 scale-150">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none z-0 scale-150">
              <Image 
                 src="/logo.webp" 
                 alt="" 
