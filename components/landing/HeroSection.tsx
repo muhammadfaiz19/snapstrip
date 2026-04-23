@@ -60,7 +60,7 @@ export const HeroSection = () => {
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-neutral-500 mb-12 max-w-2xl mx-auto leading-relaxed font-medium">
-            Ubah momen serumu menjadi memori estetik ala studio Korea. 
+            Ubah momen serumu menjadi memori aesthetic berkualitas studio. 
             Tanpa aplikasi, langsung dari browser, <span className="text-neutral-900 underline decoration-primary/30 decoration-4">gratis selamanya.</span>
           </p>
 

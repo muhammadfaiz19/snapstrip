@@ -90,7 +90,7 @@ export default function Home() {
               <div className="flex items-center justify-between mb-12">
                 <div className="flex items-center gap-2">
                   <Image 
-                    src="/logo.webp" 
+                    src="/logo.png" 
                     alt="SnapStrip Logo" 
                     width={32} 
                     height={32} 

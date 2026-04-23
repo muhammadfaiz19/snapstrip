@@ -8,24 +8,33 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SnapStrip | Bikin Foto Strip Aesthetic ala Korea",
+  title: "SnapStrip | Bikin Foto Strip Aesthetic Online",
   description: "Snap It. Style It. Strip It. Web app untuk membuat photostrip aesthetic langsung dari browser. Dibuat oleh Muhammad Faiz (empaiss).",
   authors: [{ name: "Muhammad Faiz", url: "https://empaiss.my.id/" }],
-  keywords: ["photostrip", "photobooth online", "aesthetic", "empaiss", "snapstrip", "korea photo strip"],
+  keywords: ["photostrip", "photobooth online", "aesthetic", "empaiss", "snapstrip", "bikin foto strip"],
   creator: "Muhammad Faiz",
   publisher: "Muhammad Faiz",
   openGraph: {
-    title: "SnapStrip | Bikin Foto Strip Aesthetic ala Korea",
+    title: "SnapStrip | Bikin Foto Strip Aesthetic Online",
     description: "Web app untuk membuat photostrip aesthetic langsung dari browser. Tanpa aplikasi, tanpa ribet.",
     url: "https://snapstrip.empaiss.my.id",
     siteName: "SnapStrip",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "SnapStrip - Bikin Foto Strip Aesthetic Online",
+      },
+    ],
     locale: "id_ID",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SnapStrip | Bikin Foto Strip Aesthetic ala Korea",
+    title: "SnapStrip | Bikin Foto Strip Aesthetic Online",
     description: "Web app untuk membuat photostrip aesthetic langsung dari browser.",
+    images: ["/og-image.png"],
     creator: "@empaiss_",
   },
   icons: {
