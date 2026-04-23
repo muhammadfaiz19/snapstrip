@@ -122,6 +122,7 @@ function StudioContent() {
               width={24} 
               height={24} 
               className="rounded-md"
+              unoptimized
             />
             <span>SnapStrip<span className="text-accent">.</span> Studio</span>
           </Link>

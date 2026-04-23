@@ -33,6 +33,8 @@ export default function Home() {
               width={34} 
               height={34} 
               className="rounded-xl shadow-lg ring-1 ring-black/5"
+              unoptimized
+              priority
             />
             <div className="text-2xl font-black font-jakarta text-neutral-900 tracking-tighter">
               SnapStrip<span className="text-primary">.</span>
@@ -149,6 +151,7 @@ export default function Home() {
                 alt="SnapStrip Logo" 
                 width={28} 
                 height={28} 
+                unoptimized
               />
               <div className="text-2xl font-black font-jakarta text-primary tracking-tighter">
                  SnapStrip<span className="text-accent">.</span>

@@ -24,7 +24,7 @@ export const CTASection = () => {
 
           {/* Logo Ornament */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10 pointer-events-none z-0">
-             <Image src="/favicon.png" alt="" width={600} height={600} className="scale-150 rotate-12" />
+             <Image src="/logo.png" alt="" width={600} height={600} className="scale-150 rotate-12" unoptimized />
           </div>
 
           <div className="relative z-10 font-jakarta max-w-3xl mx-auto">

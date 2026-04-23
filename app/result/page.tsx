@@ -66,6 +66,7 @@ export default function ResultPage() {
                   width={34} 
                   height={34} 
                   className="rounded-xl shadow-xl"
+                  unoptimized
                 />
                 <span className="text-2xl font-black tracking-tighter">SnapStrip<span className="text-primary">.</span></span>
              </Link>
