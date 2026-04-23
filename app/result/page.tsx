@@ -61,7 +61,7 @@ export default function ResultPage() {
           <header className="flex items-center justify-between mb-16">
              <Link href="/" className="flex items-center gap-3">
                 <Image 
-                  src="/logo.webp" 
+                  src="/logo.png" 
                   alt="SnapStrip Logo" 
                   width={34} 
                   height={34} 

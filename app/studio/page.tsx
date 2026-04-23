@@ -117,7 +117,7 @@ function StudioContent() {
         <div className="p-6 border-b border-neutral-100 flex items-center justify-between shrink-0">
           <Link href="/" className="flex items-center gap-2 text-xl font-bold font-jakarta text-primary">
             <Image 
-              src="/logo.webp" 
+              src="/logo.png" 
               alt="SnapStrip Logo" 
               width={24} 
               height={24} 

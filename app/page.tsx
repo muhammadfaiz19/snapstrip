@@ -28,7 +28,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-4 rounded-[24px] bg-white/70 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.05)] pointer-events-auto transition-all">
           <div className="flex items-center gap-3">
             <Image 
-              src="/logo.webp" 
+              src="/logo.png" 
               alt="SnapStrip Logo" 
               width={34} 
               height={34} 
@@ -145,7 +145,7 @@ export default function Home() {
           <div className="flex flex-col items-center md:items-start gap-4">
             <div className="flex items-center gap-2">
               <Image 
-                src="/logo.webp" 
+                src="/logo.png" 
                 alt="SnapStrip Logo" 
                 width={28} 
                 height={28} 
