@@ -4,17 +4,17 @@ import { motion } from 'framer-motion';
 const steps = [
   {
     number: "01",
-    title: "Upload or Capture",
+    title: "Unggah atau Ambil Foto",
     description: "Unggah foto dari galeri atau gunakan kamera webcam."
   },
   {
     number: "02",
-    title: "Apply Filters & Frames",
+    title: "Pilih Filter & Bingkai",
     description: "Poles fotomu dengan filter aesthetic dan frame pilihan."
   },
   {
     number: "03",
-    title: "Download & Share",
+    title: "Unduh & Bagikan",
     description: "Simpan SnapStrip-mu dan bagikan ke media sosial!"
   }
 ];

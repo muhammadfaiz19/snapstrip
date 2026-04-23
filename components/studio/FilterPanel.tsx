@@ -12,7 +12,7 @@ export const FilterPanel = () => {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      <h2 className="text-base sm:text-lg font-bold">Apply Filter</h2>
+      <h2 className="text-base sm:text-lg font-bold">Pilih Filter</h2>
       
       <div className="grid grid-cols-3 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-2 gap-2 sm:gap-4">
         {FILTERS.map((filter) => (

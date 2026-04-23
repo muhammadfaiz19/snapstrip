@@ -31,12 +31,12 @@ export default function ResultPage() {
       
       if (navigator.share) {
         await navigator.share({
-          title: 'Check out my SnapStrip!',
-          text: 'I just created this aesthetic photostrip with SnapStrip!',
+          title: 'Lihat SnapStrip-ku!',
+          text: 'Aku baru saja membuat foto strip aesthetic dengan SnapStrip!',
           files: [file],
         });
       } else {
-        alert('Sharing is not supported on this browser. You can download and share manually!');
+        alert('Berbagi tidak didukung di browser ini. Silakan unduh dan bagikan secara manual!');
       }
     } catch (err) {
       console.error('Error sharing:', err);
@@ -59,7 +59,7 @@ export default function ResultPage() {
              </Link>
              <Link href="/">
                <Button variant="ghost" className="text-white hover:bg-white/10 h-10 px-4 rounded-xl">
-                 <FiHome className="mr-2" /> Home
+                 <FiHome className="mr-2" /> Beranda
                </Button>
              </Link>
           </header>
@@ -77,10 +77,10 @@ export default function ResultPage() {
                      animate={{ opacity: 1, y: 0 }}
                      className="text-3xl sm:text-4xl font-bold mb-3"
                    >
-                     Looks Amazing! ✨
+                     Keren Banget! ✨
                    </motion.h1>
                    <p className="text-neutral-400 text-sm leading-relaxed max-w-sm mx-auto lg:mx-0">
-                     Your SnapStrip is ready for the world. Download it now or share it with your friends.
+                     SnapStrip kamu sudah jadi. Unduh sekarang atau bagikan ke teman-temanmu.
                    </p>
                 </div>
 
@@ -89,22 +89,22 @@ export default function ResultPage() {
                      onClick={handleDownload}
                      className="w-full h-14 bg-white text-neutral-900 hover:bg-neutral-100 font-bold rounded-2xl"
                   >
-                     <FiDownload className="mr-2" /> Download PNG
+                     <FiDownload className="mr-2" /> Unduh PNG
                   </Button>
 
                   <Button 
                      onClick={handleShare}
                      variant="secondary"
                      className="w-full h-14 font-bold rounded-2xl"
-                  >
-                     <FiShare2 className="mr-2" /> Share to Socials
-                  </Button>
+                   >
+                     <FiShare2 className="mr-2" /> Bagikan ke Medsos
+                   </Button>
                 </div>
 
                 <div className="pt-6 border-t border-white/10 mt-6">
                    <Link href="/studio">
                      <Button variant="ghost" className="w-full text-neutral-400 hover:text-white hover:bg-white/5 h-12 rounded-xl">
-                        <FiEdit2 className="mr-2" /> Edit Again
+                        <FiEdit2 className="mr-2" /> Edit Lagi
                      </Button>
                    </Link>
                 </div>

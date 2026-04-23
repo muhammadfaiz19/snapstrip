@@ -101,13 +101,13 @@ function StudioContent() {
   };
 
   const tabs = [
-    { id: 'upload', icon: <FiUpload />, label: 'Upload' },
-    { id: 'camera', icon: <FiCamera />, label: 'Camera' },
-    { id: 'filter', icon: <FiEdit3 />, label: 'Filters' },
-    { id: 'frame', icon: <FiImage />, label: 'Frames' },
+    { id: 'upload', icon: <FiUpload />, label: 'Unggah' },
+    { id: 'camera', icon: <FiCamera />, label: 'Kamera' },
+    { id: 'filter', icon: <FiEdit3 />, label: 'Filter' },
+    { id: 'frame', icon: <FiImage />, label: 'Bingkai' },
     { id: 'layout', icon: <FiGrid />, label: 'Layout' },
-    { id: 'text', icon: <FiType />, label: 'Text' },
-    { id: 'sticker', icon: <FiSmile />, label: 'Stickers' },
+    { id: 'text', icon: <FiType />, label: 'Teks' },
+    { id: 'sticker', icon: <FiSmile />, label: 'Stiker' },
   ];
 
   return (
@@ -168,7 +168,7 @@ function StudioContent() {
         <div className="p-6 border-t border-neutral-100 bg-white shrink-0">
           <Link href="/result" className="block group">
              <Button className="w-full h-14 rounded-2xl text-base shadow-xl shadow-primary/20" disabled={selectedImages.length === 0}>
-                Generate Result
+                Buat Foto Strip
              </Button>
           </Link>
         </div>
@@ -188,7 +188,7 @@ function StudioContent() {
         </Link>
         <Link href="/result">
           <Button size="sm" className="rounded-xl px-4 py-2" disabled={selectedImages.length === 0}>
-             Generate
+             Selesai
           </Button>
         </Link>
       </header>
@@ -209,7 +209,7 @@ function StudioContent() {
             <FiZoomOut className="w-5 h-5" />
           </button>
           <button onClick={resetZoom} className="p-3 bg-white shadow-xl border border-neutral-200 rounded-2xl text-primary font-black text-[10px] transition-all">
-            FIT
+            PAS
           </button>
         </div>
 

@@ -95,18 +95,18 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
     return (
       <div className="space-y-6">
         <div className="flex items-center justify-between">
-           <h2 className="text-lg font-bold">Camera Controls</h2>
+           <h2 className="text-lg font-bold">Kontrol Kamera</h2>
            <div className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-2 ${
              status === 'active' ? 'bg-green-50 text-green-600' : 'bg-neutral-100 text-neutral-400'
            }`}>
              <div className={`w-2 h-2 rounded-full ${status === 'active' ? 'bg-green-500 animate-pulse' : 'bg-neutral-300'}`} />
-             {status === 'active' ? 'Camera ON' : 'Camera OFF'}
+             {status === 'active' ? 'Kamera AKTIF' : 'Kamera MATI'}
            </div>
         </div>
 
         <div className="p-6 bg-white border border-neutral-100 rounded-4xl shadow-sm space-y-6">
            <div className="flex flex-col gap-4">
-              <label className="text-xs font-black uppercase tracking-widest text-neutral-400">Camera Device</label>
+              <label className="text-xs font-black uppercase tracking-widest text-neutral-400">Perangkat Kamera</label>
               <div className="relative group">
                 <select 
                   value={activeDeviceId}
@@ -116,9 +116,9 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
                 >
                   {devices.length > 0 ? devices.map((device) => (
                     <option key={device.deviceId} value={device.deviceId}>
-                      {device.label || `Camera ${device.deviceId.slice(0, 5)}`}
+                      {device.label || `Kamera ${device.deviceId.slice(0, 5)}`}
                     </option>
-                  )) : <option>No camera found</option>}
+                  )) : <option>Kamera tidak ditemukan</option>}
                 </select>
                 <div className="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-neutral-400">
                   <FiRefreshCw className="w-4 h-4" />
@@ -127,7 +127,7 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
            </div>
 
            <div className="flex flex-col gap-4">
-              <label className="text-xs font-black uppercase tracking-widest text-neutral-400 flex items-center gap-2"><FiClock /> Countdown</label>
+              <label className="text-xs font-black uppercase tracking-widest text-neutral-400 flex items-center gap-2"><FiClock /> Hitung Mundur</label>
               <div className="grid grid-cols-4 gap-2">
                 {[0, 3, 5, 10].map((t) => (
                   <button
@@ -138,7 +138,7 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
                       selectedCountdown === t ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20 scale-105' : 'bg-white text-neutral-500 border-neutral-100 opacity-60'
                     }`}
                   >
-                    {t === 0 ? 'OFF' : `${t}s`}
+                    {t === 0 ? 'MATI' : `${t} dtk`}
                   </button>
                 ))}
               </div>
@@ -147,12 +147,12 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
            <div className="grid grid-cols-2 gap-3 pt-2">
               <Button onClick={status === 'active' ? stopCamera : handleStart} variant={status === 'active' ? 'outline' : 'primary'} className="h-20 rounded-3xl flex flex-col items-center justify-center gap-1.5 focus:ring-0">
                 <FiPower className={`w-6 h-6 ${status === 'active' ? 'text-red-500' : 'text-neutral-400'}`} />
-                <span className="text-[10px] font-black uppercase tracking-widest">{status === 'active' ? 'Turn Off' : 'Turn On'}</span>
+                <span className="text-[10px] font-black uppercase tracking-widest">{status === 'active' ? 'Matikan' : 'Nyalakan'}</span>
               </Button>
               <Button onClick={onCaptureClick} disabled={status !== 'active' || isCounting} className="h-20 rounded-3xl flex flex-col items-center justify-center gap-1.5 shadow-xl shadow-primary/20 relative focus:ring-0">
                 {/* User request: Countdown only in live preview, so we keep the icon here */}
                 <FiCamera className="w-6 h-6" />
-                <span className="text-[10px] font-black uppercase tracking-widest">{isCounting ? 'Waiting...' : 'Capture'}</span>
+                <span className="text-[10px] font-black uppercase tracking-widest">{isCounting ? 'Menunggu...' : 'Ambil Foto'}</span>
               </Button>
            </div>
         </div>
@@ -160,7 +160,7 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
         <AnimatePresence>
           {showSuccess && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="p-4 bg-primary/5 text-primary rounded-2xl border border-primary/10 flex items-center justify-center gap-3 text-sm font-bold shadow-lg shadow-primary/5">
-              <FiCamera className="w-5 h-5 text-primary" /> Captured! Looking Great!
+              <FiCamera className="w-5 h-5 text-primary" /> Berhasil Diambil! Kamu Cakep Banget!
             </motion.div>
           )}
         </AnimatePresence>
@@ -213,7 +213,7 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
        <CameraCapture variant="fullscreen" />
        <div className="flex gap-4">
         <Button className="flex-1 h-16 rounded-3xl text-lg shadow-xl shadow-primary/20 active:scale-95" onClick={onCaptureClick} disabled={isCounting || status !== 'active'}>
-          {isCounting ? `Get Ready! ${currentCountdown}s...` : 'Ambil Foto'}
+          {isCounting ? `Siap-siap! ${currentCountdown} dtk...` : 'Ambil Foto'}
         </Button>
        </div>
     </div>

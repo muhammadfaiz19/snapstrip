@@ -29,13 +29,13 @@ export const CTASection = () => {
           </div>
 
           <div className="relative z-10 font-jakarta">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">Create Your SnapStrip Now</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">Buat SnapStrip Kamu Sekarang</h2>
             <p className="text-base sm:text-lg md:text-xl text-white/80 mb-10 max-w-xl mx-auto">
               Siap membuat photostrip-mu sendiri? Mulai sekarang gratis langsung dari browsermu.
             </p>
             <Link href="/studio" className="w-full sm:w-auto">
               <Button variant="secondary" size="lg" className="w-full sm:w-auto sm:px-10 h-16 text-lg bg-white text-primary border-none shadow-xl hover:bg-white/90 active:scale-95">
-                Get Started →
+                Mulai Sekarang →
               </Button>
             </Link>
           </div>

@@ -34,7 +34,7 @@ export const TextEditor = () => {
       {/* Search/Add Area */}
       <div className="py-2 mb-4 shrink-0 space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base sm:text-lg font-bold">Text & Branding</h2>
+          <h2 className="text-base sm:text-lg font-bold">Teks & Branding</h2>
           <button 
             onClick={() => setShowWatermark(!showWatermark)}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
@@ -52,7 +52,7 @@ export const TextEditor = () => {
             value={newText}
             onChange={(e) => setNewText(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && handleAddText()}
-            placeholder="Write something..."
+            placeholder="Tulis sesuatu..."
             className="flex-1 px-4 py-2 sm:py-3 bg-white border border-neutral-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-sm shadow-sm"
           />
           <Button onClick={handleAddText} size="sm" className="rounded-2xl shrink-0 h-11 sm:h-12 w-11 sm:w-12 shadow-lg shadow-primary/20 p-0">
@@ -89,7 +89,7 @@ export const TextEditor = () => {
                <div className="space-y-4">
                  <div className="flex gap-3">
                     <div className="flex-1 space-y-1">
-                       <label className="text-[9px] font-black uppercase tracking-widest text-neutral-400 ml-1">Font Style</label>
+                       <label className="text-[9px] font-black uppercase tracking-widest text-neutral-400 ml-1">Gaya Huruf</label>
                        <select 
                          value={text.fontFamily}
                          onChange={(e) => updateText(text.id, { fontFamily: e.target.value })}
@@ -99,7 +99,7 @@ export const TextEditor = () => {
                        </select>
                     </div>
                     <div className="space-y-1">
-                       <label className="text-[9px] font-black uppercase tracking-widest text-neutral-400 ml-1">Color</label>
+                       <label className="text-[9px] font-black uppercase tracking-widest text-neutral-400 ml-1">Warna</label>
                        <div className="relative w-11 h-11">
                           <input 
                             type="color"
@@ -117,7 +117,7 @@ export const TextEditor = () => {
                  <div className="space-y-4">
                     <div className="space-y-2">
                        <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                         <span className="flex items-center gap-1"><FiMaximize /> Text Size</span>
+                         <span className="flex items-center gap-1"><FiMaximize /> Ukuran Teks</span>
                          <span className="text-primary font-bold">{text.fontSize}px</span>
                        </div>
                        <input 
@@ -131,7 +131,7 @@ export const TextEditor = () => {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                          <span className="flex items-center gap-1"><FiMove /> X Position</span>
+                          <span className="flex items-center gap-1"><FiMove /> Posisi X</span>
                           <span className="text-primary font-bold">{text.x}%</span>
                         </div>
                         <input 
@@ -143,7 +143,7 @@ export const TextEditor = () => {
                       </div>
                       <div className="space-y-2">
                         <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                          <span className="flex items-center gap-1"><FiMove /> Y Position</span>
+                          <span className="flex items-center gap-1"><FiMove /> Posisi Y</span>
                           <span className="text-primary font-bold">{text.y}%</span>
                         </div>
                         <input 
@@ -163,7 +163,7 @@ export const TextEditor = () => {
         {texts.length === 0 && (
           <div className="text-center py-20 opacity-30 border-2 border-dashed border-neutral-100 rounded-3xl mt-2">
              <FiType className="w-12 h-12 mx-auto mb-3" />
-             <p className="text-[10px] font-black uppercase tracking-widest leading-relaxed">No custom text added<br/>Add a title or date!</p>
+             <p className="text-[10px] font-black uppercase tracking-widest leading-relaxed">Belum ada teks tambahan<br/>Tambah judul atau tanggal!</p>
           </div>
         )}
       </div>

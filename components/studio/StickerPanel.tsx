@@ -22,7 +22,7 @@ const STICKER_PRESETS = [
     ]
   },
   {
-    name: 'Love Frame',
+    name: 'Bingkai Cinta',
     icon: '💖',
     stickers: [
       { emoji: '💖', x: 50, y: 5, size: 100 },
@@ -32,7 +32,7 @@ const STICKER_PRESETS = [
     ]
   },
   {
-    name: 'Starry Sky',
+    name: 'Langit Berbintang',
     icon: '🌙',
     stickers: [
       { emoji: '🌙', x: 50, y: 10, size: 120 },
@@ -43,7 +43,7 @@ const STICKER_PRESETS = [
     ]
   },
   {
-    name: 'Flower Garden',
+    name: 'Taman Bunga',
     icon: '🌸',
     stickers: [
       { emoji: '🌸', x: 15, y: 94, size: 80 },
@@ -106,7 +106,7 @@ export const StickerPanel = () => {
                 activeTab === tab ? 'bg-white text-primary shadow-sm' : 'text-neutral-400'
               }`}
             >
-              {tab === 'collection' ? 'All' : tab}
+              {tab === 'collection' ? 'Koleksi' : tab === 'presets' ? 'Preset' : 'Aktif'}
             </button>
           ))}
         </div>
@@ -154,7 +154,7 @@ export const StickerPanel = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="font-bold text-xs sm:text-sm text-neutral-800 truncate">{preset.name}</h4>
-                    <p className="text-[9px] sm:text-[10px] text-neutral-400 font-medium">{preset.stickers.length} stickers arrangement</p>
+                    <p className="text-[9px] sm:text-[10px] text-neutral-400 font-medium">Susunan {preset.stickers.length} stiker</p>
                   </div>
                   <FiGrid className="text-neutral-300 w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
                 </button>
@@ -173,7 +173,7 @@ export const StickerPanel = () => {
               {stickers.length === 0 ? (
                 <div className="py-20 text-center space-y-3 opacity-40">
                   <FiRefreshCcw className="w-8 h-8 mx-auto animate-spin-slow" />
-                  <p className="text-[10px] font-bold uppercase tracking-widest">No active stickers</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest">Belum ada stiker aktif</p>
                 </div>
               ) : (
                 stickers.map((s) => (
@@ -195,7 +195,7 @@ export const StickerPanel = () => {
                       {/* Size Slider */}
                       <div className="space-y-2">
                         <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                          <span className="flex items-center gap-1"><FiMaximize /> Size</span>
+                          <span className="flex items-center gap-1"><FiMaximize /> Ukuran</span>
                           <span className="text-primary font-bold">{s.size}px</span>
                         </div>
                         <input 
@@ -210,7 +210,7 @@ export const StickerPanel = () => {
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                            <span className="flex items-center gap-1"><FiMove /> X Pos</span>
+                            <span className="flex items-center gap-1"><FiMove /> Posisi X</span>
                             <span className="text-primary font-bold">{s.x}%</span>
                           </div>
                           <input 
@@ -222,7 +222,7 @@ export const StickerPanel = () => {
                         </div>
                         <div className="space-y-2">
                           <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                            <span className="flex items-center gap-1"><FiMove /> Y Pos</span>
+                            <span className="flex items-center gap-1"><FiMove /> Posisi Y</span>
                             <span className="text-primary font-bold">{s.y}%</span>
                           </div>
                           <input 

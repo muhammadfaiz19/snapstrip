@@ -49,10 +49,10 @@ export const ImageUploader = () => {
   return (
     <div className="space-y-4 sm:space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-base sm:text-lg font-bold">Manage Strip</h2>
+        <h2 className="text-base sm:text-lg font-bold">Atur Foto</h2>
         <div className="flex flex-col items-end">
-          <span className="text-[10px] sm:text-xs font-bold text-primary italic">Selection Order Matters</span>
-          <span className="text-[10px] sm:text-xs text-neutral-400">{selectedImages.length} / {slotsCount} Selected</span>
+          <span className="text-[10px] sm:text-xs font-bold text-primary italic">Urutan Mempengaruhi Strip</span>
+          <span className="text-[10px] sm:text-xs text-neutral-400">{selectedImages.length} / {slotsCount} Terpilih</span>
         </div>
       </div>
 
@@ -64,7 +64,7 @@ export const ImageUploader = () => {
         
         <p className="text-[10px] font-bold text-primary uppercase tracking-wider mb-3 flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-          Active Strip Order
+          Urutan Strip Aktif
         </p>
 
         <AnimatePresence mode="popLayout">
@@ -111,14 +111,14 @@ export const ImageUploader = () => {
               className="py-8 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-primary/20 rounded-2xl bg-white/50"
             >
               <FiImage className="w-8 h-8 text-primary/30" />
-              <p className="text-xs text-neutral-400 font-medium">Select photos from gallery below</p>
+              <p className="text-xs text-neutral-400 font-medium">Pilih foto dari galeri di bawah</p>
             </motion.div>
           )}
         </AnimatePresence>
         
         {selectedImages.length > 1 && (
           <p className="text-[9px] text-primary/60 text-center mt-2 font-medium italic">
-            Press and hold to drag & reorder
+            Tekan lama untuk geser & atur urutan
           </p>
         )}
       </div>
@@ -128,7 +128,7 @@ export const ImageUploader = () => {
         className="w-full h-20 border-2 border-dashed border-neutral-200 rounded-2xl flex flex-col items-center justify-center gap-1 hover:border-primary/50 hover:bg-primary/5 transition-all text-neutral-400 hover:text-primary active:scale-95 group"
       >
         <FiPlus className="w-5 h-5 group-hover:rotate-90 transition-transform" />
-        <span className="text-xs font-medium">Upload More Photos</span>
+        <span className="text-xs font-medium">Unggah Foto Lagi</span>
         <input
           type="file"
           ref={fileInputRef}
@@ -140,8 +140,8 @@ export const ImageUploader = () => {
       </button>
 
       <div className="flex items-center justify-between pt-2">
-        <h3 className="text-sm font-black text-neutral-800 uppercase tracking-widest">Gallery Pool</h3>
-        <span className="text-[10px] font-bold text-neutral-400 bg-neutral-100 px-2 py-0.5 rounded-full">{images.length} Photos</span>
+        <h3 className="text-sm font-black text-neutral-800 uppercase tracking-widest">Koleksi Galeri</h3>
+        <span className="text-[10px] font-bold text-neutral-400 bg-neutral-100 px-2 py-0.5 rounded-full">{images.length} Foto</span>
       </div>
 
       <div className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2 sm:gap-3 pb-24">

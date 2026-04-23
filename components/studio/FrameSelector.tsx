@@ -11,15 +11,20 @@ export const FrameSelector = () => {
   return (
     <div className="space-y-4 sm:space-y-6 pb-20">
       <div className="space-y-1">
-        <h2 className="text-base sm:text-lg font-bold">Pick a Frame</h2>
-        <p className="text-xs text-neutral-400">Personalize your memory strip theme</p>
+        <h2 className="text-base sm:text-lg font-bold">Pilih Bingkai</h2>
+        <p className="text-xs text-neutral-400">Personalisasi tema strip fotomu</p>
       </div>
 
       <div className="space-y-8">
         {categories.map((category) => (
           <div key={category} className="space-y-3">
             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">
-              {category}
+              {category === 'minimal' ? 'Minimalis' : 
+               category === 'cute' ? 'Lucu' : 
+               category === 'gradient' ? 'Gradasi' : 
+               category === 'vintage' ? 'Klasik' : 
+               category === 'retro' ? 'Retro' : 
+               category === 'polaroid' ? 'Polaroid' : category}
             </h3>
             <div className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
               {FRAMES.filter(f => f.category === category).map((frame) => (

@@ -52,8 +52,8 @@ export const LayoutSelector = () => {
   return (
     <div className="space-y-4 sm:space-y-6">
       <div className="flex flex-col gap-1">
-        <h2 className="text-base sm:text-lg font-bold">Photo Layout</h2>
-        <p className="text-xs text-neutral-400">Choose how photos are arranged on the strip</p>
+        <h2 className="text-base sm:text-lg font-bold">Layout Foto</h2>
+        <p className="text-xs text-neutral-400">Pilih bagaimana foto disusun dalam strip</p>
       </div>
       
       <div className="grid grid-cols-1 gap-3 pb-20">
@@ -77,7 +77,7 @@ export const LayoutSelector = () => {
                 {layout.label}
               </span>
               <span className="text-[10px] text-neutral-400 font-medium">
-                {(layout as any).description || `Fits ${layout.slots} photos`}
+                {(layout as any).description || `Muat ${layout.slots} foto`}
               </span>
             </div>
 

@@ -6,32 +6,32 @@ import { FiUpload, FiCamera, FiLayout, FiZap, FiDownload, FiShare2 } from 'react
 const features = [
   {
     icon: <FiUpload className="w-8 h-8 text-primary" />,
-    title: "Upload Multiple Photos",
+    title: "Unggah Banyak Foto",
     description: "Drag & drop atau pilih banyak foto sekaligus dari perangkatmu."
   },
   {
     icon: <FiCamera className="w-8 h-8 text-accent" />,
-    title: "Camera Photobooth Mode",
+    title: "Mode Kamera Photobooth",
     description: "Foto langsung dari webcam dengan pengalaman seperti photobooth asli."
   },
   {
     icon: <FiLayout className="w-8 h-8 text-primary" />,
-    title: "Aesthetic Frames",
+    title: "Bingkai Aesthetic",
     description: "Pilih frame cantik: polaroid, vintage, kawaii, dan banyak lagi."
   },
   {
     icon: <FiZap className="w-8 h-8 text-accent" />,
-    title: "Advanced Filters",
+    title: "Filter Profesional",
     description: "Filter sinematik, vintage, dreamy glow, dan efek aesthetic lainnya."
   },
   {
     icon: <FiDownload className="w-8 h-8 text-primary" />,
-    title: "HD Download",
+    title: "Unduhan Kualitas HD",
     description: "Download hasil dalam kualitas tinggi, siap cetak atau dibagikan."
   },
   {
     icon: <FiShare2 className="w-8 h-8 text-accent" />,
-    title: "Social Sharing",
+    title: "Berbagi ke Sosial Media",
     description: "Langsung share kreasi SnapStrip-mu ke Instagram, Twitter, dan TikTok."
   }
 ];

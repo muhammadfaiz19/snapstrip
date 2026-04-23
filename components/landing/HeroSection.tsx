@@ -23,7 +23,7 @@ export const HeroSection = () => {
             ✨ Online Photobooth Web App
           </span>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-linear-to-r from-neutral-900 via-primary to-accent">
-            Create Stunning <br /> Photobooth Strips in Seconds
+            Bikin Foto Strip <br /> Aesthetic Dalam Sekejap
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-neutral-600 mb-10 max-w-2xl mx-auto leading-relaxed">
             Snap It. Style It. Strip It. Web app untuk membuat photostrip aesthetic langsung dari browser. Tanpa aplikasi tambahan, tanpa ribet.
@@ -31,12 +31,12 @@ export const HeroSection = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/studio" className="w-full sm:w-auto">
               <Button size="lg" className="w-full sm:px-10 h-14">
-                Start Creating →
+                Mulai Berkreasi →
               </Button>
             </Link>
             <Link href="#features" className="w-full sm:w-auto">
               <Button variant="ghost" size="lg" className="w-full h-14">
-                Learn More
+                Pelajari Lebih Lanjut
               </Button>
             </Link>
           </div>

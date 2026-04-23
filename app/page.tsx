@@ -13,8 +13,8 @@ export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: 'Features', href: '#features' },
-    { name: 'How It Works', href: '#how-it-works' },
+    { name: 'Fitur', href: '#features' },
+    { name: 'Cara Kerja', href: '#how-it-works' },
   ];
 
   return (
@@ -114,7 +114,7 @@ export default function Home() {
                   href="/studio" 
                   className="mt-4 text-center text-lg font-bold text-white bg-primary px-6 py-3 rounded-2xl shadow-lg shadow-primary/20"
                 >
-                  Go to Studio
+                  Buka Studio
                 </a>
               </div>
             </motion.div>
@@ -148,7 +148,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-neutral-400 text-sm">
-          Made with 💜 for Gen Z. © {new Date().getFullYear()} SnapStrip.
+          Dibuat dengan 💜 untuk Gen Z. © {new Date().getFullYear()} SnapStrip.
         </p>
       </footer>
     </main>
