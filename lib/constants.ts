@@ -20,15 +20,16 @@ export const FRAMES: FrameItem[] = [
 
   // Cute / Kawaii
   { id: 'cute-pink', name: 'Sakura Pink', category: 'cute', src: '', thumbnail: 'bg-pink-100 border-pink-200' },
+  { id: 'dotted-pink', name: 'Polka Pink', category: 'cute', src: '', thumbnail: 'bg-pink-50 border-pink-100 bg-[radial-gradient(#fbcfe8_4px,transparent_4px)] [background-size:20px_20px]' },
   { id: 'pastel-blue', name: 'Sky Blue', category: 'cute', src: '', thumbnail: 'bg-blue-100 border-blue-200' },
+  { id: 'checkered-blue', name: 'Checkered Blue', category: 'cute', src: '', thumbnail: 'bg-blue-50 [background-image:linear-gradient(45deg,#dbeafe_25%,transparent_25%,transparent_75%,#dbeafe_75%,#dbeafe),linear-gradient(45deg,#dbeafe_25%,transparent_25%,transparent_75%,#dbeafe_75%,#dbeafe)] [background-size:20px_20px] [background-position:0_0,10px_10px]' },
   { id: 'lavender', name: 'Lavender', category: 'cute', src: '', thumbnail: 'bg-purple-100 border-purple-200' },
-  { id: 'mint-green', name: 'Mint Dream', category: 'cute', src: '', thumbnail: 'bg-emerald-100 border-emerald-200' },
 
-  // Gradients
+  // Gradients & Patterns
   { id: 'sunset-blur', name: 'Sunset Glow', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-orange-300 to-rose-400' },
   { id: 'ocean-deep', name: 'Oceanic', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-cyan-400 to-blue-600' },
   { id: 'midnight-neon', name: 'Neon City', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-indigo-900 to-purple-600' },
-  { id: 'matcha-latte', name: 'Matcha Latte', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-lime-200 to-emerald-400' },
+  { id: 'starry-night', name: 'Starry Night', category: 'gradient', src: '', thumbnail: 'bg-indigo-950 border-indigo-900 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:10px_10px]' },
 
   // Retro / Vintage
   { id: 'vintage-paper', name: 'Old Paper', category: 'vintage', src: '', thumbnail: 'bg-[#fffaf0] border-[#efe5d1]' },

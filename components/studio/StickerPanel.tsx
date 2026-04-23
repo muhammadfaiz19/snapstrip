@@ -6,7 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 const STICKERS = [
   '🌟', '⭐', '💖', '🎉', '🎂', '🦋', '🌸', '✨', '🌈', '🔥', 
   '💜', '🎀', '👑', '💫', '🌙', '🎨', '🍕', '🍦', '🍩', '🥑',
-  '🐶', '🐱', '🦄', '🍀', '🍓', '🍒', '🎈', '📷', '🎬', '🎯'
+  '🐶', '🐱', '🦄', '🍀', '🍓', '🍒', '🎈', '📷', '🎬', '🎯',
+  '🧸', '🌻', '🍭', '🍿', '🎸', '🎮', '🛸', '🚀', '💎', '💌'
 ];
 
 const STICKER_PRESETS = [
@@ -26,15 +27,39 @@ const STICKER_PRESETS = [
     stickers: [
       { emoji: '💖', x: 50, y: 5, size: 100 },
       { emoji: '💖', x: 50, y: 95, size: 100 },
+      { emoji: '💜', x: 12, y: 50, size: 70 },
+      { emoji: '💜', x: 88, y: 50, size: 70 },
     ]
   },
   {
-    name: 'Birthday Party',
-    icon: '🎉',
+    name: 'Starry Sky',
+    icon: '🌙',
     stickers: [
-      { emoji: '🎈', x: 15, y: 15, size: 120 },
-      { emoji: '🎉', x: 85, y: 15, size: 120 },
-      { emoji: '🎂', x: 50, y: 90, size: 120 },
+      { emoji: '🌙', x: 50, y: 10, size: 120 },
+      { emoji: '⭐', x: 20, y: 18, size: 60 },
+      { emoji: '⭐', x: 80, y: 18, size: 60 },
+      { emoji: '💫', x: 30, y: 90, size: 90 },
+      { emoji: '💫', x: 70, y: 90, size: 90 },
+    ]
+  },
+  {
+    name: 'Flower Garden',
+    icon: '🌸',
+    stickers: [
+      { emoji: '🌸', x: 15, y: 94, size: 80 },
+      { emoji: '🌸', x: 35, y: 94, size: 80 },
+      { emoji: '🌸', x: 50, y: 94, size: 90 },
+      { emoji: '🌸', x: 65, y: 94, size: 80 },
+      { emoji: '🌸', x: 85, y: 94, size: 80 },
+    ]
+  },
+  {
+    name: 'Foodie Vibes',
+    icon: '🍕',
+    stickers: [
+      { emoji: '🍕', x: 18, y: 92, size: 110 },
+      { emoji: '🍦', x: 50, y: 92, size: 110 },
+      { emoji: '🍩', x: 82, y: 92, size: 110 },
     ]
   }
 ];
@@ -96,7 +121,7 @@ export const StickerPanel = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="grid grid-cols-4 xs:grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2"
+              className="grid grid-cols-4 xs:grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 px-1"
             >
               {STICKERS.map((emoji, index) => (
                 <button
@@ -171,7 +196,7 @@ export const StickerPanel = () => {
                       <div className="space-y-2">
                         <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
                           <span className="flex items-center gap-1"><FiMaximize /> Size</span>
-                          <span className="text-primary">{s.size}px</span>
+                          <span className="text-primary font-bold">{s.size}px</span>
                         </div>
                         <input 
                           type="range" min="20" max="300" 
@@ -185,8 +210,8 @@ export const StickerPanel = () => {
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                            <span className="flex items-center gap-1"><FiMove /> X</span>
-                            <span className="text-primary">{s.x}%</span>
+                            <span className="flex items-center gap-1"><FiMove /> X Pos</span>
+                            <span className="text-primary font-bold">{s.x}%</span>
                           </div>
                           <input 
                             type="range" min="0" max="100" 
@@ -197,8 +222,8 @@ export const StickerPanel = () => {
                         </div>
                         <div className="space-y-2">
                           <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                            <span className="flex items-center gap-1"><FiMove /> Y</span>
-                            <span className="text-primary">{s.y}%</span>
+                            <span className="flex items-center gap-1"><FiMove /> Y Pos</span>
+                            <span className="text-primary font-bold">{s.y}%</span>
                           </div>
                           <input 
                             type="range" min="0" max="100" 

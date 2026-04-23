@@ -41,55 +41,86 @@ export const renderPhotoStrip = async (
   texts: TextItem[],
   stickers: StickerItem[]
 ): Promise<void> => {
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return;
 
   const dims = getLayoutDimensions(layout);
   canvas.width = dims.width;
   canvas.height = dims.height;
 
-  // Clear canvas
+  // Clear & Draw BG
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, dims.width, dims.height);
 
-  // 1. Draw Background / Frame base
   const drawFrameBG = () => {
+    ctx.save();
     switch(frame?.id) {
-      case 'minimal-black': ctx.fillStyle = '#171717'; break;
-      case 'soft-gray': ctx.fillStyle = '#f5f5f5'; break;
-      case 'cute-pink': ctx.fillStyle = '#fdf2f8'; break;
-      case 'pastel-blue': ctx.fillStyle = '#eff6ff'; break;
-      case 'lavender': ctx.fillStyle = '#f5f3ff'; break;
-      case 'mint-green': ctx.fillStyle = '#ecfdf5'; break;
-      case 'vintage-paper': ctx.fillStyle = '#fffaf0'; break;
-      case 'sepia-board': ctx.fillStyle = '#dcd0c0'; break;
+      case 'minimal-black': ctx.fillStyle = '#171717'; ctx.fillRect(0, 0, dims.width, dims.height); break;
+      case 'soft-gray': ctx.fillStyle = '#f5f5f5'; ctx.fillRect(0, 0, dims.width, dims.height); break;
+      case 'cute-pink': ctx.fillStyle = '#fdf2f8'; ctx.fillRect(0, 0, dims.width, dims.height); break;
+      case 'pastel-blue': ctx.fillStyle = '#eff6ff'; ctx.fillRect(0, 0, dims.width, dims.height); break;
+      case 'lavender': ctx.fillStyle = '#f5f3ff'; ctx.fillRect(0, 0, dims.width, dims.height); break;
+      case 'mint-green': ctx.fillStyle = '#ecfdf5'; ctx.fillRect(0, 0, dims.width, dims.height); break;
+      case 'vintage-paper': ctx.fillStyle = '#fffaf0'; ctx.fillRect(0, 0, dims.width, dims.height); break;
+      case 'sepia-board': ctx.fillStyle = '#dcd0c0'; ctx.fillRect(0, 0, dims.width, dims.height); break;
+      
+      case 'dotted-pink': {
+        ctx.fillStyle = '#fdf2f8'; ctx.fillRect(0, 0, dims.width, dims.height);
+        ctx.fillStyle = '#fbcfe8';
+        for(let x=0; x<dims.width; x+=40) for(let y=0; y<dims.height; y+=40) {
+           ctx.beginPath(); ctx.arc(x+20, y+20, 3, 0, Math.PI*2); ctx.fill();
+        }
+        break;
+      }
+      case 'starry-night': {
+        ctx.fillStyle = '#1e1b4b'; ctx.fillRect(0, 0, dims.width, dims.height);
+        ctx.fillStyle = '#eef2ff';
+        for(let i=0; i<80; i++) {
+           ctx.beginPath(); ctx.arc(Math.random()*dims.width, Math.random()*dims.height, 1.5, 0, Math.PI*2); ctx.fill();
+        }
+        break;
+      }
+      case 'checkered-blue': {
+        ctx.fillStyle = '#eff6ff'; ctx.fillRect(0, 0, dims.width, dims.height);
+        ctx.fillStyle = '#dbeafe';
+        const size = 40;
+        for(let x=0; x<dims.width; x+=size*2) for(let y=0; y<dims.height; y+=size) {
+           ctx.fillRect(x + (y % (size*2) === 0 ? 0 : size), y, size, size);
+        }
+        break;
+      }
+
       case 'sunset-blur': {
         const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
         g.addColorStop(0, '#fdba74'); g.addColorStop(1, '#fb7185');
         ctx.fillStyle = g;
+        ctx.fillRect(0, 0, dims.width, dims.height);
         break;
       }
       case 'ocean-deep': {
         const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
         g.addColorStop(0, '#22d3ee'); g.addColorStop(1, '#2563eb');
         ctx.fillStyle = g;
+        ctx.fillRect(0, 0, dims.width, dims.height);
         break;
       }
       case 'midnight-neon': {
         const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
         g.addColorStop(0, '#312e81'); g.addColorStop(1, '#9333ea');
         ctx.fillStyle = g;
+        ctx.fillRect(0, 0, dims.width, dims.height);
         break;
       }
       case 'matcha-latte': {
         const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
         g.addColorStop(0, '#d9f99d'); g.addColorStop(1, '#34d399');
         ctx.fillStyle = g;
+        ctx.fillRect(0, 0, dims.width, dims.height);
         break;
       }
-      default: ctx.fillStyle = '#ffffff';
+      default: ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, dims.width, dims.height);
     }
-    ctx.fillRect(0, 0, dims.width, dims.height);
+    ctx.restore();
   };
   drawFrameBG();
 
@@ -99,74 +130,86 @@ export const renderPhotoStrip = async (
   for (let i = 0; i < dims.slotsCount; i++) {
     const col = i % dims.cols;
     const row = Math.floor(i / dims.cols);
-    
     const x = dims.paddingX + (col * (dims.slotWidth + dims.slotGap));
     const y = dims.paddingTop + (row * (dims.slotHeight + dims.slotGap));
     
-    // Draw slots background (placeholders)
     ctx.fillStyle = 'rgba(0,0,0,0.05)';
     ctx.fillRect(x, y, dims.slotWidth, dims.slotHeight);
 
-    // If image exists for this slot
     if (images[i]) {
-      const img = new Image();
-      img.src = images[i].src;
-      
-      await new Promise((resolve) => {
-        img.onload = () => {
-          ctx.save();
-          ctx.beginPath();
-          if (ctx.roundRect) {
-            ctx.roundRect(x, y, dims.slotWidth, dims.slotHeight, 8);
-          } else {
-            ctx.rect(x, y, dims.slotWidth, dims.slotHeight);
-          }
-          ctx.clip();
-          
-          ctx.filter = filterString;
-          const imgRatio = img.width / img.height;
-          const slotRatio = dims.slotWidth / dims.slotHeight;
-          
-          let drawWidth, drawHeight, drawX, drawY;
-          if (imgRatio > slotRatio) {
-            drawHeight = dims.slotHeight;
-            drawWidth = img.width * (dims.slotHeight / img.height);
-            drawX = x - (drawWidth - dims.slotWidth) / 2;
-            drawY = y;
-          } else {
-            drawWidth = dims.slotWidth;
-            drawHeight = img.height * (dims.slotWidth / img.width);
-            drawX = x;
-            drawY = y - (drawHeight - dims.slotHeight) / 2;
-          }
-          ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
-          ctx.restore();
-          resolve(true);
-        };
-        img.onerror = () => resolve(false);
-      });
+      try {
+        const img = new Image();
+        img.src = images[i].src;
+        await new Promise((resolve) => {
+          img.onload = () => {
+            ctx.save();
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x, y, dims.slotWidth, dims.slotHeight, 8);
+            else ctx.rect(x, y, dims.slotWidth, dims.slotHeight);
+            ctx.clip();
+            ctx.filter = filterString;
+            const imgRatio = img.width / img.height;
+            const slotRatio = dims.slotWidth / dims.slotHeight;
+            let dw, dh, dx, dy;
+            if (imgRatio > slotRatio) {
+              dh = dims.slotHeight; dw = img.width * (dims.slotHeight / img.height);
+              dx = x - (dw - dims.slotWidth) / 2; dy = y;
+            } else {
+              dw = dims.slotWidth; dh = img.height * (dims.slotWidth / img.width);
+              dx = x; dy = y - (dh - dims.slotHeight) / 2;
+            }
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
+            resolve(true);
+          };
+          img.onerror = () => resolve(false);
+        });
+      } catch (err) {
+        console.error("Image render fail", err);
+      }
     }
   }
 
-  // 3. Draw Stickers
+  // 3. Draw Stickers (isolated from filters)
+  ctx.save();
   ctx.filter = 'none';
+  ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+  
+  const emojiFont = '"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif';
+  
   for (const sticker of stickers) {
-    ctx.font = `${sticker.size * 2}px Arial`;
+    ctx.save();
+    ctx.font = `${sticker.size * 1.5}px ${emojiFont}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(sticker.emoji, (sticker.x / 100) * dims.width, (sticker.y / 100) * dims.height);
+    
+    // Explicitly calculate position
+    const sx = (sticker.x / 100) * dims.width;
+    const sy = (sticker.y / 100) * dims.height;
+    
+    // Small drop shadow
+    ctx.shadowColor = 'rgba(0,0,0,0.2)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    
+    ctx.fillText(sticker.emoji, sx, sy);
+    ctx.restore();
   }
+  ctx.restore();
 
   // 4. Draw Texts
+  ctx.save();
+  ctx.filter = 'none';
   for (const text of texts) {
-    ctx.font = `${text.fontSize * 2}px ${text.fontFamily}`;
+    ctx.font = `${text.fontSize * 1.5}px ${text.fontFamily}, sans-serif`;
     ctx.fillStyle = text.color;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text.content, (text.x / 100) * dims.width, (text.y / 100) * dims.height);
   }
+  ctx.restore();
 
-  // 5. Draw Frame Overlay (Final Layer)
+  // 5. Draw Frame Overlay
   if (frame?.id === 'polaroid') {
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 20;
