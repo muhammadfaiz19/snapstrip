@@ -150,7 +150,7 @@ export const CameraCapture = () => {
         )}
       </div>
       
-      <div className="relative aspect-3/4 bg-neutral-900 rounded-[2.5rem] overflow-hidden ring-8 ring-white shadow-2xl group border-4 border-neutral-100">
+      <div className="relative aspect-3/4 max-h-[50vh] sm:max-h-[60vh] bg-neutral-900 rounded-[2.5rem] overflow-hidden ring-8 ring-white shadow-2xl group border-4 border-neutral-100 mx-auto">
         <AnimatePresence>
           {showFlash && (
             <motion.div 

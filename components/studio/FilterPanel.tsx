@@ -13,7 +13,7 @@ export const FilterPanel = () => {
     <div className="space-y-6">
       <h2 className="text-lg font-bold">Apply Filter</h2>
       
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-4">
         {FILTERS.map((filter) => (
           <motion.button
             key={filter.name}

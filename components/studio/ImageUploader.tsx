@@ -53,7 +53,7 @@ export const ImageUploader = () => {
       </button>
 
       {/* Reorderable List */}
-      <div className="grid grid-cols-2 gap-3 pb-20">
+      <div className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3 pb-20">
         {images.map((image) => (
           <motion.div
             key={image.id}

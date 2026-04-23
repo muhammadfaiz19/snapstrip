@@ -32,17 +32,16 @@ export default function StudioPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-neutral-50 flex flex-col lg:flex-row">
-      {/* Sidebar: Navigation & Tools */}
-      <aside className="w-full lg:w-80 bg-white border-r border-neutral-200 flex flex-col z-20 shadow-xl lg:shadow-none">
+    <div className="min-h-screen bg-neutral-50 flex flex-col lg:flex-row overflow-hidden">
+      {/* Sidebar (Desktop Only) */}
+      <aside className="hidden lg:flex w-80 bg-white border-r border-neutral-200 flex-col z-20 shadow-none">
         <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
           <Link href="/" className="text-xl font-bold font-outfit text-primary">
             SnapStrip<span className="text-accent">.</span> Studio
           </Link>
         </div>
 
-        {/* Tab Navigation (Desktop: Vertical, Mobile: Horizontal Scroll) */}
-        <div className="flex lg:flex-col overflow-x-auto lg:overflow-x-visible no-scrollbar p-2 lg:p-4 gap-1">
+        <div className="flex flex-col overflow-y-auto no-scrollbar p-4 gap-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -59,7 +58,7 @@ export default function StudioPage() {
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 lg:p-6 no-scrollbar">
+        <div className="flex-1 overflow-y-auto p-6 no-scrollbar">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -80,8 +79,7 @@ export default function StudioPage() {
           </AnimatePresence>
         </div>
 
-        {/* Generate Button (Desktop) */}
-        <div className="hidden lg:block p-6 border-t border-neutral-100">
+        <div className="p-6 border-t border-neutral-100">
           <Link href="/result">
              <Button className="w-full" disabled={selectedImages.length === 0}>
                 Generate Result
@@ -90,19 +88,67 @@ export default function StudioPage() {
         </div>
       </aside>
 
-      {/* Main Content: Canvas Preview */}
-      <main className="flex-1 relative flex items-center justify-center p-6 lg:p-12 h-[calc(100vh-80px)] lg:h-screen">
-        <div className="relative w-full h-full flex items-center justify-center">
-            <PhotoStripCanvas />
+      {/* Mobile Header */}
+      <header className="lg:hidden fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between px-6 py-4">
+        <Link href="/" className="text-lg font-bold font-outfit text-primary">
+          SnapStrip<span className="text-accent">.</span>
+        </Link>
+        <Link href="/result">
+          <Button size="sm" className="rounded-xl px-4 py-2" disabled={selectedImages.length === 0}>
+             Generate
+          </Button>
+        </Link>
+      </header>
+
+      {/* Main Content Area */}
+      <main className="flex-1 relative flex flex-col lg:flex-row mt-16 lg:mt-0 overflow-hidden">
+        {/* Canvas Section */}
+        <div className="h-[50vh] sm:h-[55vh] lg:h-screen lg:flex-1 relative flex items-center justify-center p-4 lg:p-12 bg-neutral-100/50">
+            <div className="relative w-full h-full flex items-center justify-center scale-90 sm:scale-100 transition-transform">
+                <PhotoStripCanvas />
+            </div>
         </div>
         
-        {/* Generate Button (Mobile Floating) */}
-        <div className="lg:hidden fixed bottom-6 right-6 z-30">
-          <Link href="/result">
-            <Button size="lg" className="rounded-full shadow-2xl" disabled={selectedImages.length === 0}>
-               Generate
-            </Button>
-          </Link>
+        {/* Mobile Controls Panel */}
+        <div className="lg:hidden flex flex-col bg-white border-t border-neutral-200 z-30 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
+           {/* Tab Bar (Bottom) */}
+           <div className="flex overflow-x-auto no-scrollbar border-b border-neutral-100 px-4 py-2 gap-1 bg-white">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as Tab)}
+                  className={`flex flex-col items-center gap-1 min-w-[72px] px-3 py-2 rounded-xl transition-all ${
+                    activeTab === tab.id 
+                      ? 'bg-primary/5 text-primary' 
+                      : 'text-neutral-400'
+                  }`}
+                >
+                  <span className="text-xl">{tab.icon}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider">{tab.label}</span>
+                </button>
+              ))}
+           </div>
+
+           {/* Active Tool Content */}
+           <div className="h-[30vh] sm:h-[35vh] overflow-y-auto no-scrollbar p-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="h-full pb-10"
+                >
+                  {activeTab === 'upload' && <ImageUploader />}
+                  {activeTab === 'camera' && <CameraCapture />}
+                  {activeTab === 'filter' && <FilterPanel />}
+                  {activeTab === 'frame' && <FrameSelector />}
+                  {activeTab === 'layout' && <LayoutSelector />}
+                  {activeTab === 'text' && <TextEditor />}
+                  {activeTab === 'sticker' && <StickerPanel />}
+                </motion.div>
+              </AnimatePresence>
+           </div>
         </div>
       </main>
     </div>

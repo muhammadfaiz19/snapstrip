@@ -25,7 +25,7 @@ export const StickerPanel = () => {
     <div className="space-y-6">
       <h2 className="text-lg font-bold">Add Stickers</h2>
       
-      <div className="grid grid-cols-5 gap-2">
+      <div className="grid grid-cols-5 xs:grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2">
         {STICKERS.map((emoji, index) => (
           <button
             key={index}

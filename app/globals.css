@@ -34,6 +34,19 @@ body {
   .glass {
     @apply bg-white/70 backdrop-blur-md border border-white/20;
   }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
 
 /* Custom properties for canvas layout */

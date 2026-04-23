@@ -21,20 +21,20 @@ export const HeroSection = () => {
           <span className="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wider text-primary uppercase bg-primary/5 rounded-full border border-primary/10">
             ✨ Online Photobooth Web App
           </span>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-linear-to-r from-neutral-900 via-primary to-accent">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-linear-to-r from-neutral-900 via-primary to-accent">
             Create Stunning <br /> Photobooth Strips in Seconds
           </h1>
-          <p className="text-lg md:text-xl text-neutral-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-neutral-600 mb-10 max-w-2xl mx-auto leading-relaxed">
             Snap It. Style It. Strip It. Web app untuk membuat photostrip aesthetic langsung dari browser. Tanpa aplikasi tambahan, tanpa ribet.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/studio">
-              <Button size="lg" className="px-10 h-14">
+            <Link href="/studio" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full sm:px-10 h-14">
                 Start Creating →
               </Button>
             </Link>
-            <Link href="#features">
-              <Button variant="ghost" size="lg" className="h-14">
+            <Link href="#features" className="w-full sm:w-auto">
+              <Button variant="ghost" size="lg" className="w-full h-14">
                 Learn More
               </Button>
             </Link>
@@ -48,12 +48,12 @@ export const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mt-16 relative"
         >
-          <div className="relative mx-auto w-full max-w-3xl aspect-video bg-white rounded-3xl shadow-2xl shadow-primary/20 border-8 border-neutral-100 overflow-hidden">
+          <div className="relative mx-auto w-full max-w-3xl aspect-video bg-white rounded-2xl sm:rounded-3xl shadow-2xl shadow-primary/20 border-4 sm:border-8 border-neutral-100 overflow-hidden">
             {/* Mockup content - empty canvas/editor preview */}
-            <div className="w-full h-full bg-neutral-50 flex items-center justify-center">
-               <div className="flex gap-4">
+            <div className="w-full h-full bg-neutral-50 flex items-center justify-center p-4">
+               <div className="flex gap-2 sm:gap-4 overflow-hidden">
                   {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="w-24 h-32 bg-neutral-200 rounded-lg animate-pulse" />
+                    <div key={i} className="w-12 h-16 sm:w-20 sm:h-28 md:w-24 md:h-32 bg-neutral-200 rounded-md sm:rounded-lg animate-pulse shrink-0" />
                   ))}
                </div>
             </div>
