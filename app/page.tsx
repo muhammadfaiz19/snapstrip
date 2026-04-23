@@ -10,6 +10,8 @@ import { FiMenu, FiX } from 'react-icons/fi';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
+import { FiInstagram, FiGithub, FiGlobe } from 'react-icons/fi';
+import { SiTiktok } from 'react-icons/si';
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -138,22 +140,45 @@ export default function Home() {
 
       <CTASection />
 
-      <footer className="py-12 border-t border-neutral-100 text-center">
-        <div className="flex items-center justify-center gap-2 mb-4">
-          <Image 
-            src="/logo.webp" 
-            alt="SnapStrip Logo" 
-            width={28} 
-            height={28} 
-            className="opacity-80"
-          />
-          <div className="text-2xl font-bold font-jakarta text-primary tracking-tight">
-             SnapStrip<span className="text-accent">.</span>
+      <footer className="py-16 bg-neutral-50 px-6">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+          <div className="flex flex-col items-center md:items-start gap-4">
+            <div className="flex items-center gap-2">
+              <Image 
+                src="/logo.webp" 
+                alt="SnapStrip Logo" 
+                width={28} 
+                height={28} 
+              />
+              <div className="text-2xl font-black font-jakarta text-primary tracking-tighter">
+                 SnapStrip<span className="text-accent">.</span>
+              </div>
+            </div>
+            <p className="text-neutral-400 text-sm font-medium text-center md:text-left max-w-xs">
+              Membangun memori estetik, satu strip dalam satu waktu. Dibuat dengan 💜 oleh Muhammad Faiz.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-center md:items-end gap-6">
+             <div className="flex items-center gap-4">
+                <a href="https://www.instagram.com/empaiss_" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white shadow-sm border border-neutral-100 flex items-center justify-center text-neutral-400 hover:text-primary transition-all hover:scale-110">
+                   <FiInstagram className="w-5 h-5" />
+                </a>
+                <a href="https://www.tiktok.com/@empaisssssss" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white shadow-sm border border-neutral-100 flex items-center justify-center text-neutral-400 hover:text-primary transition-all hover:scale-110">
+                   <SiTiktok className="w-5 h-5" />
+                </a>
+                <a href="https://github.com/muhammadfaiz19" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white shadow-sm border border-neutral-100 flex items-center justify-center text-neutral-400 hover:text-primary transition-all hover:scale-110">
+                   <FiGithub className="w-5 h-5" />
+                </a>
+                <a href="https://empaiss.my.id/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white shadow-sm border border-neutral-100 flex items-center justify-center text-neutral-400 hover:text-primary transition-all hover:scale-110">
+                   <FiGlobe className="w-5 h-5" />
+                </a>
+             </div>
+             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-300">
+               © {new Date().getFullYear()} SNAPSTRIP STUDIO • BY @EMPAISS
+             </p>
           </div>
         </div>
-        <p className="text-neutral-400 text-sm">
-          Dibuat dengan 💜 untuk Gen Z. © {new Date().getFullYear()} SnapStrip.
-        </p>
       </footer>
     </main>
   );

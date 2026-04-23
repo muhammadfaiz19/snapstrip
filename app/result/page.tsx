@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { useEditorStore } from '@/store/useEditorStore';
 import { Button } from '@/components/ui/Button';
-import { FiDownload, FiShare2, FiEdit2, FiHome, FiCheck } from 'react-icons/fi';
+import { FiDownload, FiShare2, FiEdit2, FiHome, FiCheck, FiInstagram, FiGithub, FiGlobe } from 'react-icons/fi';
+import { SiTiktok } from 'react-icons/si';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ResultPreview } from '@/components/result/ResultPreview';
@@ -168,8 +169,16 @@ export default function ResultPage() {
           </main>
       </div>
 
-      <footer className="mt-auto py-10 text-center text-neutral-300 text-[10px] font-black uppercase tracking-[0.3em]">
-          SnapStrip Studio © {new Date().getFullYear()} • Premium Digital Photobooth
+      <footer className="mt-auto py-10 flex flex-col items-center gap-6">
+          <div className="flex items-center gap-4">
+            <a href="https://www.instagram.com/empaiss_" target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-white transition-colors"><FiInstagram className="w-5 h-5" /></a>
+            <a href="https://www.tiktok.com/@empaisssssss" target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-white transition-colors"><SiTiktok className="w-5 h-5" /></a>
+            <a href="https://github.com/muhammadfaiz19" target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-white transition-colors"><FiGithub className="w-5 h-5" /></a>
+            <a href="https://empaiss.my.id/" target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-white transition-colors"><FiGlobe className="w-5 h-5" /></a>
+          </div>
+          <p className="text-neutral-600 text-[10px] uppercase tracking-[0.3em] font-black">
+            © {new Date().getFullYear()} SNAPSTRIP STUDIO • BY @EMPAISS
+          </p>
       </footer>
     </div>
   );
