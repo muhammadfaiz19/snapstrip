@@ -5,7 +5,7 @@ import { LAYOUTS } from '@/lib/constants';
 
 export const useCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { images, selectedImages, selectedFilter, selectedFrame, layoutType, texts, stickers, setFinalImage } = useEditorStore();
+  const { images, selectedImages, selectedFilter, selectedFrame, layoutType, texts, stickers, showWatermark, setFinalImage } = useEditorStore();
   const slotsCount = LAYOUTS.find(l => l.id === layoutType)?.slots || 4;
 
   const updateCanvas = useCallback(async () => {
@@ -26,14 +26,15 @@ export const useCanvas = () => {
         selectedFrame,
         layoutType,
         texts,
-        stickers
+        stickers,
+        showWatermark
       );
       
       // Update global store with dataURL for the result page
       const dataURL = canvasRef.current.toDataURL('image/png');
       setFinalImage(dataURL);
     }
-  }, [images, selectedImages, slotsCount, selectedFilter, selectedFrame, layoutType, texts, stickers, setFinalImage]);
+  }, [images, selectedImages, slotsCount, selectedFilter, selectedFrame, layoutType, texts, stickers, showWatermark, setFinalImage]);
 
   useEffect(() => {
     updateCanvas();

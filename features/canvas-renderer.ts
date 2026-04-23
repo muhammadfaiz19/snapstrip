@@ -4,7 +4,7 @@ import { FILTERS } from '@/lib/constants';
 export const getLayoutDimensions = (layout: LayoutType) => {
   const paddingX = 40;
   const paddingTop = 40;
-  const paddingBottom = 120;
+  const paddingBottom = 160; // Increased to accommodate watermark/logo
   const slotGap = 30;
   const width = 800;
   
@@ -39,7 +39,8 @@ export const renderPhotoStrip = async (
   frame: FrameItem | null,
   layout: LayoutType,
   texts: TextItem[],
-  stickers: StickerItem[]
+  stickers: StickerItem[],
+  showWatermark: boolean = true
 ): Promise<void> => {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return;
@@ -174,25 +175,16 @@ export const renderPhotoStrip = async (
   ctx.save();
   ctx.filter = 'none';
   ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
-  
   const emojiFont = '"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif';
-  
   for (const sticker of stickers) {
     ctx.save();
     ctx.font = `${sticker.size * 1.5}px ${emojiFont}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    
-    // Explicitly calculate position
-    const sx = (sticker.x / 100) * dims.width;
-    const sy = (sticker.y / 100) * dims.height;
-    
-    // Small drop shadow
     ctx.shadowColor = 'rgba(0,0,0,0.2)';
     ctx.shadowBlur = 8;
     ctx.shadowOffsetY = 4;
-    
-    ctx.fillText(sticker.emoji, sx, sy);
+    ctx.fillText(sticker.emoji, (sticker.x / 100) * dims.width, (sticker.y / 100) * dims.height);
     ctx.restore();
   }
   ctx.restore();
@@ -209,7 +201,22 @@ export const renderPhotoStrip = async (
   }
   ctx.restore();
 
-  // 5. Draw Frame Overlay
+  // 5. Draw Watermark
+  if (showWatermark) {
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.font = '700 24px Inter, sans-serif';
+    
+    // Auto-contrast watermark
+    const isDarkFrame = frame?.id === 'minimal-black' || frame?.id === 'midnight-neon';
+    ctx.fillStyle = isDarkFrame ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.2)';
+    
+    ctx.fillText('snapstrip.empaiss.my.id', dims.width / 2, dims.height - 30);
+    ctx.restore();
+  }
+
+  // 6. Draw Frame Overlay
   if (frame?.id === 'polaroid') {
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 20;

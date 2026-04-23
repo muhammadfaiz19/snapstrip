@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useEditorStore } from '@/store/useEditorStore';
 import { Button } from '@/components/ui/Button';
-import { FiPlus, FiTrash2, FiType, FiMaximize, FiMove } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiType, FiMaximize, FiMove, FiShield, FiShieldOff } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const FONTS = [
@@ -12,7 +12,7 @@ const generateId = (prefix: string) =>
   `${prefix}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 
 export const TextEditor = () => {
-  const { texts, addText, removeText, updateText } = useEditorStore();
+  const { texts, addText, removeText, updateText, showWatermark, setShowWatermark } = useEditorStore();
   const [newText, setNewText] = useState('');
 
   const handleAddText = React.useCallback(() => {
@@ -24,22 +24,35 @@ export const TextEditor = () => {
       fontSize: 60,
       color: '#000000',
       x: 50,
-      y: 90 // Default to bottom for better photobooth feel
+      y: 85 
     });
     setNewText('');
   }, [newText, addText]);
 
   return (
     <div className="flex flex-col h-full max-h-[80vh] lg:max-h-none overflow-hidden">
-      <div className="py-2 mb-4 shrink-0">
-        <h2 className="text-base sm:text-lg font-bold mb-4">Add Text</h2>
+      {/* Search/Add Area */}
+      <div className="py-2 mb-4 shrink-0 space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base sm:text-lg font-bold">Text & Branding</h2>
+          <button 
+            onClick={() => setShowWatermark(!showWatermark)}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
+              showWatermark ? 'bg-primary/10 text-primary border border-primary/20' : 'bg-neutral-100 text-neutral-400 border border-neutral-200'
+            }`}
+          >
+            {showWatermark ? <FiShield className="w-3 h-3" /> : <FiShieldOff className="w-3 h-3" />}
+            Watermark: {showWatermark ? 'ON' : 'OFF'}
+          </button>
+        </div>
+
         <div className="flex gap-2">
           <input
             type="text"
             value={newText}
             onChange={(e) => setNewText(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && handleAddText()}
-            placeholder="Type something..."
+            placeholder="Write something..."
             className="flex-1 px-4 py-2 sm:py-3 bg-white border border-neutral-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-sm shadow-sm"
           />
           <Button onClick={handleAddText} className="rounded-2xl shrink-0 h-11 sm:h-12 w-11 sm:w-12 shadow-lg shadow-primary/20">
@@ -74,14 +87,13 @@ export const TextEditor = () => {
                </div>
                
                <div className="space-y-4">
-                 {/* Font & Color Row */}
                  <div className="flex gap-3">
                     <div className="flex-1 space-y-1">
-                       <label className="text-[9px] font-black uppercase tracking-widest text-neutral-400 ml-1">Font Family</label>
+                       <label className="text-[9px] font-black uppercase tracking-widest text-neutral-400 ml-1">Font Style</label>
                        <select 
                          value={text.fontFamily}
                          onChange={(e) => updateText(text.id, { fontFamily: e.target.value })}
-                         className="w-full text-xs font-bold border border-neutral-100 rounded-xl px-3 py-2.5 outline-none bg-neutral-50 h-11 focus:ring-2 focus:ring-primary/10 transition-all appearance-none"
+                         className="w-full text-xs font-bold border border-neutral-100 rounded-xl px-3 py-2.5 outline-none bg-neutral-50 h-11 transition-all appearance-none"
                        >
                          {FONTS.map(f => <option key={f} value={f}>{f}</option>)}
                        </select>
@@ -102,11 +114,10 @@ export const TextEditor = () => {
                     </div>
                  </div>
                  
-                 {/* Sliders */}
-                 <div className="space-y-3">
+                 <div className="space-y-4">
                     <div className="space-y-2">
                        <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                         <span className="flex items-center gap-1"><FiMaximize /> Size</span>
+                         <span className="flex items-center gap-1"><FiMaximize /> Text Size</span>
                          <span className="text-primary font-bold">{text.fontSize}px</span>
                        </div>
                        <input 
@@ -120,7 +131,7 @@ export const TextEditor = () => {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                          <span className="flex items-center gap-1"><FiMove /> X</span>
+                          <span className="flex items-center gap-1"><FiMove /> X Position</span>
                           <span className="text-primary font-bold">{text.x}%</span>
                         </div>
                         <input 
@@ -132,7 +143,7 @@ export const TextEditor = () => {
                       </div>
                       <div className="space-y-2">
                         <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-neutral-400">
-                          <span className="flex items-center gap-1"><FiMove /> Y</span>
+                          <span className="flex items-center gap-1"><FiMove /> Y Position</span>
                           <span className="text-primary font-bold">{text.y}%</span>
                         </div>
                         <input 
@@ -150,9 +161,9 @@ export const TextEditor = () => {
         </AnimatePresence>
 
         {texts.length === 0 && (
-          <div className="text-center py-20 opacity-30">
+          <div className="text-center py-20 opacity-30 border-2 border-dashed border-neutral-100 rounded-3xl mt-2">
              <FiType className="w-12 h-12 mx-auto mb-3" />
-             <p className="text-[10px] font-black uppercase tracking-widest">No active texts</p>
+             <p className="text-[10px] font-black uppercase tracking-widest leading-relaxed">No custom text added<br/>Add a title or date!</p>
           </div>
         )}
       </div>

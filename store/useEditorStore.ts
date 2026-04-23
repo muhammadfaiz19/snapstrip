@@ -39,6 +39,8 @@ interface EditorState {
   // Final Image
   finalImage: string | null;
   setFinalImage: (dataURL: string | null) => void;
+  showWatermark: boolean;
+  setShowWatermark: (show: boolean) => void;
 
   // Reset
   resetEditor: () => void;
@@ -53,6 +55,7 @@ export const useEditorStore = create<EditorState>((set) => ({
   texts: [],
   stickers: [],
   finalImage: null,
+  showWatermark: true,
 
   addImage: (image) => set((state) => ({ images: [...state.images, image] })),
   removeImage: (id) => set((state) => ({ 
@@ -99,6 +102,7 @@ export const useEditorStore = create<EditorState>((set) => ({
   removeSticker: (id) => set((state) => ({ stickers: state.stickers.filter((s) => s.id !== id) })),
 
   setFinalImage: (dataURL) => set({ finalImage: dataURL }),
+  setShowWatermark: (show) => set({ showWatermark: show }),
 
   resetEditor: () => set({
     images: [],
@@ -109,5 +113,6 @@ export const useEditorStore = create<EditorState>((set) => ({
     texts: [],
     stickers: [],
     finalImage: null,
+    showWatermark: true,
   }),
 }));
