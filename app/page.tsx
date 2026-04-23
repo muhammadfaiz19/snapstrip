@@ -155,7 +155,7 @@ export default function Home() {
               </div>
             </div>
             <p className="text-neutral-400 text-sm font-medium text-center md:text-left max-w-xs">
-              Platform bikin photostrip aesthetic paling gampang. Built by Muhammad Faiz.
+              Platform bikin photostrip aesthetic paling gampang. Built by <a href="https://empaiss.my.id/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline hover:text-primary-dark transition-all">Muhammad Faiz</a>.
             </p>
           </div>
 

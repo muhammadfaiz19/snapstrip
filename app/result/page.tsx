@@ -177,7 +177,7 @@ export default function ResultPage() {
             <a href="https://empaiss.my.id/" target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-white transition-colors"><FiGlobe className="w-5 h-5" /></a>
           </div>
           <p className="text-neutral-600 text-[10px] uppercase tracking-[0.3em] font-black">
-            © {new Date().getFullYear()} SNAPSTRIP • BY @EMPAISS
+            © {new Date().getFullYear()} SNAPSTRIP • BY <a href="https://empaiss.my.id/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-all">@EMPAISS</a>
           </p>
       </footer>
     </div>
