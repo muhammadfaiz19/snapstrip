@@ -206,13 +206,16 @@ export const renderPhotoStrip = async (
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
-    ctx.font = '700 24px Inter, sans-serif';
     
-    // Auto-contrast watermark
-    const isDarkFrame = frame?.id === 'minimal-black' || frame?.id === 'midnight-neon';
-    ctx.fillStyle = isDarkFrame ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.2)';
+    // Auto-contrast watermark based on frame brightness
+    const darkFrames = ['minimal-black', 'midnight-neon', 'starry-night', 'ocean-deep'];
+    const isDarkFrame = darkFrames.includes(frame?.id || '');
     
-    ctx.fillText('snapstrip.empaiss.my.id', dims.width / 2, dims.height - 30);
+    // Watermark Text (Subtle Domain)
+    ctx.font = '500 18px Inter, sans-serif';
+    ctx.fillStyle = isDarkFrame ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.25)';
+    ctx.fillText('snapstrip.empaiss.my.id', dims.width / 2, dims.height - 45);
+    
     ctx.restore();
   }
 
