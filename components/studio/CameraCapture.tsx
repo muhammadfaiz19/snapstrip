@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button';
 
 export const CameraCapture = () => {
   const { 
-    videoRef, status, error, devices, activeDeviceId,
+    videoRef, status, error, devices, activeDeviceId, stream,
     requestPermission, startCamera, stopCamera, switchCamera, capturePhoto, retryCamera
   } = useCamera();
   
@@ -18,6 +18,14 @@ export const CameraCapture = () => {
   const [photoCount, setPhotoCount] = useState(0);
   const [showFlash, setShowFlash] = useState(false);
   const [lastPhoto, setLastPhoto] = useState<string | null>(null);
+
+  // Sync stream to video element when it mounts
+  useEffect(() => {
+    if (status === 'active' && stream && videoRef.current) {
+      videoRef.current.srcObject = stream;
+      videoRef.current.play().catch(err => console.error("Video play failed:", err));
+    }
+  }, [status, stream]);
 
   const handleStart = async () => {
     const granted = await requestPermission();
@@ -158,6 +166,7 @@ export const CameraCapture = () => {
           ref={videoRef}
           autoPlay
           playsInline
+          muted
           className="w-full h-full object-cover scale-x-[-1]"
         />
 
