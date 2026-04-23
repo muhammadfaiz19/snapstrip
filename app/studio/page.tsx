@@ -15,6 +15,7 @@ import { LayoutSelector } from '@/components/studio/LayoutSelector';
 import { TextEditor } from '@/components/studio/TextEditor';
 import { StickerPanel } from '@/components/studio/StickerPanel';
 import { PhotoStripCanvas } from '@/components/studio/PhotoStripCanvas';
+import { LAYOUTS } from '@/lib/constants';
 import { useEditorStore } from '@/store/useEditorStore';
 import { CameraProvider, useCameraContext } from '@/context/CameraContext';
 import Link from 'next/link';
@@ -28,17 +29,24 @@ function StudioContent() {
   const [activeTab, setActiveTab] = useState<Tab>('upload');
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
-  const { selectedImages, addImage } = useEditorStore();
+  const { selectedImages, addImage, toggleImageSelection, layoutType } = useEditorStore();
+  
+  const slotsCount = LAYOUTS.find(l => l.id === layoutType)?.slots || 4;
   
   const camera = useCameraContext();
 
   const handleCaptureClick = useCallback((photo: string) => {
+    const newId = `snap-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
     addImage({
-      id: `snap-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      id: newId,
       src: photo,
       name: `Snap ${new Date().toLocaleTimeString()}`,
     });
-  }, [addImage]);
+
+    if (selectedImages.length < slotsCount) {
+      toggleImageSelection(newId);
+    }
+  }, [addImage, toggleImageSelection, selectedImages.length, slotsCount]);
 
   const onCaptureTrigger = () => {
     camera.handleCaptureClick(handleCaptureClick);

@@ -31,7 +31,7 @@ export interface FrameItem {
   thumbnail: string;
 }
 
-export type LayoutType = '2-photo' | '3-photo' | '4-photo';
+export type LayoutType = '1-photo' | '2-photo' | '3-photo' | '4-photo' | 'grid-2x2' | 'wide-strip-3';
 
 export type FrameCategory =
   | 'minimal'

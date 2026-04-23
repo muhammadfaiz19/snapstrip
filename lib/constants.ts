@@ -51,7 +51,10 @@ export const FRAMES: FrameItem[] = [
 ];
 
 export const LAYOUTS = [
-  { id: '2-photo', label: '2 Photos', slots: 2 },
-  { id: '3-photo', label: '3 Photos', slots: 3 },
-  { id: '4-photo', label: '4 Photos', slots: 4 },
+  { id: '1-photo', label: 'Solo Shot', slots: 1, description: 'One large focus photo' },
+  { id: '2-photo', label: 'Classic Pair', slots: 2, description: 'Two vertical photos' },
+  { id: '3-photo', label: 'Triple Strip', slots: 3, description: 'Traditional three-photo strip' },
+  { id: '4-photo', label: 'Quad Strip', slots: 4, description: 'Classic four-photo strip' },
+  { id: 'grid-2x2', label: '2x2 Square', slots: 4, description: 'Modern grid layout' },
+  { id: 'wide-strip-3', label: 'Wide Strip', slots: 3, description: 'Wider layout for landscape feel' },
 ];

@@ -1,16 +1,27 @@
 import { useRef, useEffect, useCallback } from 'react';
 import { useEditorStore } from '@/store/useEditorStore';
 import { renderPhotoStrip } from '@/features/canvas-renderer';
+import { LAYOUTS } from '@/lib/constants';
 
 export const useCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { images, selectedFilter, selectedFrame, layoutType, texts, stickers, setFinalImage } = useEditorStore();
+  const { images, selectedImages, selectedFilter, selectedFrame, layoutType, texts, stickers, setFinalImage } = useEditorStore();
+  const slotsCount = LAYOUTS.find(l => l.id === layoutType)?.slots || 4;
 
   const updateCanvas = useCallback(async () => {
     if (canvasRef.current) {
+      // Map selected IDs back to image objects, preserving order of selectedImages
+      const displayImages = selectedImages
+        .map(id => images.find(img => img.id === id))
+        .filter((img): img is NonNullable<typeof img> => !!img)
+        .slice(0, slotsCount);
+
+      // If no images are selected, use the first N images as fallback (optional, let's see if user likes it better empty)
+      // Actually, let's keep it empty or show placeholders as per renderer logic
+      
       await renderPhotoStrip(
         canvasRef.current,
-        images,
+        displayImages,
         selectedFilter,
         selectedFrame,
         layoutType,
@@ -22,7 +33,7 @@ export const useCanvas = () => {
       const dataURL = canvasRef.current.toDataURL('image/png');
       setFinalImage(dataURL);
     }
-  }, [images, selectedFilter, selectedFrame, layoutType, texts, stickers, setFinalImage]);
+  }, [images, selectedImages, slotsCount, selectedFilter, selectedFrame, layoutType, texts, stickers, setFinalImage]);
 
   useEffect(() => {
     updateCanvas();

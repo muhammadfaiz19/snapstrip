@@ -9,6 +9,8 @@ interface EditorState {
   removeImage: (id: string) => void;
   reorderImages: (fromIndex: number, toIndex: number) => void;
   setSelectedImages: (ids: string[]) => void;
+  toggleImageSelection: (id: string) => void;
+  reorderSelectedImages: (fromIndex: number, toIndex: number) => void;
 
   // Filter
   selectedFilter: string;
@@ -64,6 +66,21 @@ export const useEditorStore = create<EditorState>((set) => ({
     return { images: newImages };
   }),
   setSelectedImages: (ids) => set({ selectedImages: ids }),
+  toggleImageSelection: (id) => set((state) => {
+    const isSelected = state.selectedImages.includes(id);
+    if (isSelected) {
+      return { selectedImages: state.selectedImages.filter(sid => sid !== id) };
+    } else {
+      // Limit based on current layout? Maybe not here, let the UI handle limits.
+      return { selectedImages: [...state.selectedImages, id] };
+    }
+  }),
+  reorderSelectedImages: (fromIndex, toIndex) => set((state) => {
+    const newSelected = [...state.selectedImages];
+    const [movedItem] = newSelected.splice(fromIndex, 1);
+    newSelected.splice(toIndex, 0, movedItem);
+    return { selectedImages: newSelected };
+  }),
 
   setSelectedFilter: (filter) => set({ selectedFilter: filter }),
   setSelectedFrame: (frame) => set({ selectedFrame: frame }),
