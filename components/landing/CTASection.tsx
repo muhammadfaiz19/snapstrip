@@ -3,41 +3,61 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
 import Image from 'next/image';
+import { FiArrowRight } from 'react-icons/fi';
 
 export const CTASection = () => {
   return (
-    <section className="py-24 px-6">
-      <div className="max-w-5xl mx-auto">
+    <section className="py-32 px-6 bg-neutral-900 overflow-hidden pb-40">
+      <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="bg-linear-to-br from-primary via-primary-dark to-purple-800 rounded-4xl sm:rounded-4xl p-8 sm:p-12 md:p-20 text-center text-white shadow-2xl shadow-primary/30 relative overflow-hidden"
+          className="relative rounded-[48px] p-12 sm:p-20 md:p-32 text-center text-white overflow-hidden group"
         >
-          {/* Decorative Circles */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-20 -mt-20 blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/20 rounded-full -ml-20 -mb-20 blur-3xl" />
+          {/* Animated Gradient Background */}
+          <div className="absolute inset-0 bg-primary/20 bg-linear-to-br from-primary via-purple-700 to-accent z-0 opacity-90 group-hover:scale-105 transition-transform duration-700" />
+          
+          {/* Ornaments */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-40 -mt-40 blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/20 rounded-full -ml-40 -mb-40 blur-3xl" />
 
-          {/* Logo Background Ornament */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none z-0 scale-150">
-             <Image 
-                src="/logo.webp" 
-                alt="" 
-                width={300} 
-                height={300}
-             />
+          {/* Logo Ornament */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10 pointer-events-none z-0">
+             <Image src="/logo.webp" alt="" width={600} height={600} className="scale-150 rotate-12" />
           </div>
 
-          <div className="relative z-10 font-jakarta">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">Buat SnapStrip Kamu Sekarang</h2>
-            <p className="text-base sm:text-lg md:text-xl text-white/80 mb-10 max-w-xl mx-auto">
-              Siap membuat photostrip-mu sendiri? Mulai sekarang gratis langsung dari browsermu.
-            </p>
-            <Link href="/studio" className="w-full sm:w-auto">
-              <Button variant="secondary" size="lg" className="w-full sm:w-auto sm:px-10 h-16 text-lg bg-white text-primary border-none shadow-xl hover:bg-white/90 active:scale-95">
-                Mulai Sekarang →
-              </Button>
-            </Link>
+          <div className="relative z-10 font-jakarta max-w-3xl mx-auto">
+             <motion.h2 
+               initial={{ opacity: 0, y: 20 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               transition={{ delay: 0.2 }}
+               className="text-4xl sm:text-6xl md:text-7xl font-black mb-8 leading-[1.1] tracking-tight"
+             >
+               Mulai Bikin <br className="hidden sm:block" /> SnapStrip Kamu<span className="text-white/50">.</span>
+             </motion.h2>
+             
+             <motion.p 
+               initial={{ opacity: 0, y: 20 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               transition={{ delay: 0.3 }}
+               className="text-base sm:text-xl text-white/80 mb-12 font-medium"
+             >
+               Bergabunglah dengan ribuan orang yang telah menciptakan memori aesthetic mereka. 
+               Proses kilat, hasil memuaskan!
+             </motion.p>
+             
+             <motion.div
+               initial={{ opacity: 0, y: 20 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               transition={{ delay: 0.4 }}
+             >
+                <Link href="/studio">
+                  <Button variant="secondary" size="lg" className="h-16 px-12 text-lg bg-white text-primary rounded-2xl shadow-3xl shadow-black/10 hover:shadow-black/20 hover:-translate-y-1 transition-all group/btn">
+                    Buka Studio Sekarang <FiArrowRight className="ml-2 group-hover/btn:translate-x-1 transition-all" />
+                  </Button>
+                </Link>
+             </motion.div>
           </div>
         </motion.div>
       </div>

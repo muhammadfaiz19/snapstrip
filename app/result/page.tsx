@@ -1,16 +1,23 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useEditorStore } from '@/store/useEditorStore';
 import { Button } from '@/components/ui/Button';
-import { FiDownload, FiShare2, FiEdit2, FiHome } from 'react-icons/fi';
+import { FiDownload, FiShare2, FiEdit2, FiHome, FiCheck } from 'react-icons/fi';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ResultPreview } from '@/components/result/ResultPreview';
 import Image from 'next/image';
 
 export default function ResultPage() {
-  const { finalImage, selectedImages } = useEditorStore();
+  const { finalImage } = useEditorStore();
+  const [showCelebration, setShowCelebration] = useState(false);
+
+  useEffect(() => {
+    // Show celebration effect after a short delay
+    const timer = setTimeout(() => setShowCelebration(true), 500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleDownload = () => {
     if (finalImage) {
@@ -44,76 +51,125 @@ export default function ResultPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-900 text-white flex flex-col py-6 sm:py-10 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto w-full flex-1 flex flex-col">
-          <header className="flex items-center justify-between mb-8 sm:mb-12">
-             <Link href="/" className="flex items-center gap-2 text-xl font-bold font-jakarta text-primary">
+    <div className="min-h-screen bg-white text-neutral-900 flex flex-col relative overflow-hidden font-jakarta">
+      {/* Dynamic Background */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(124,58,237,0.08),transparent_70%)]" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-neutral-200 to-transparent" />
+
+      <div className="max-w-6xl mx-auto w-full flex-1 flex flex-col py-8 px-6 relative z-10">
+          <header className="flex items-center justify-between mb-16">
+             <Link href="/" className="flex items-center gap-3">
                 <Image 
                   src="/logo.webp" 
                   alt="SnapStrip Logo" 
-                  width={24} 
-                  height={24} 
-                  className="rounded-md"
+                  width={34} 
+                  height={34} 
+                  className="rounded-xl shadow-xl"
                 />
-                <span>SnapStrip<span className="text-accent">.</span></span>
+                <span className="text-2xl font-black tracking-tighter">SnapStrip<span className="text-primary">.</span></span>
              </Link>
              <Link href="/">
-               <Button variant="ghost" className="text-white hover:bg-white/10 h-10 px-4 rounded-xl">
+               <Button variant="ghost" className="hover:bg-neutral-100 rounded-2xl h-12 px-6">
                  <FiHome className="mr-2" /> Beranda
                </Button>
              </Link>
           </header>
 
-          <main className="flex-1 flex flex-col lg:flex-row gap-10 sm:gap-16 items-center justify-center">
-             <div className="w-full max-w-[280px] sm:max-w-sm md:max-w-md lg:flex-1 flex justify-center">
-                <ResultPreview image={finalImage} />
+          <main className="flex-1 flex flex-col lg:flex-row gap-16 lg:gap-24 items-center justify-center">
+             {/* Left side: The Strip */}
+             <div className="relative group">
+                <AnimatePresence>
+                   {showCelebration && (
+                     <>
+                        <motion.div 
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          className="absolute -top-12 -left-12 text-6xl pointer-events-none z-0"
+                        >
+                          ✨
+                        </motion.div>
+                        <motion.div 
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{ delay: 0.2 }}
+                          className="absolute -bottom-8 -right-8 text-5xl pointer-events-none z-0"
+                        >
+                          💖
+                        </motion.div>
+                     </>
+                   )}
+                </AnimatePresence>
+
+                <motion.div 
+                  initial={{ opacity: 0, y: 40, rotate: -2 }}
+                  animate={{ opacity: 1, y: 0, rotate: 0 }}
+                  transition={{ type: "spring", damping: 20, stiffness: 100 }}
+                  className="relative z-10"
+                >
+                   <div className="p-4 sm:p-6 bg-white rounded-[40px] shadow-[0_32px_80px_rgba(0,0,0,0.1)] border border-neutral-100 ring-1 ring-black/[0.02]">
+                      <ResultPreview image={finalImage} />
+                   </div>
+                </motion.div>
+                
+                {/* Visual Depth Ornament */}
+                <div className="absolute inset-0 bg-primary/5 rounded-[40px] blur-3xl -z-10 translate-y-12 scale-90" />
              </div>
 
-             {/* Actions */}
-             <div className="w-full lg:w-80 space-y-4">
-                <div className="mb-8 text-center lg:text-left font-jakarta">
-                   <motion.h1 
-                     initial={{ opacity: 0, y: 10 }}
-                     animate={{ opacity: 1, y: 0 }}
-                     className="text-3xl sm:text-4xl font-bold mb-3"
-                   >
-                     Keren Banget! ✨
-                   </motion.h1>
-                   <p className="text-neutral-400 text-sm leading-relaxed max-w-sm mx-auto lg:mx-0">
-                     SnapStrip kamu sudah jadi. Unduh sekarang atau bagikan ke teman-temanmu.
+             {/* Right side: Actions */}
+             <div className="w-full lg:w-96 text-center lg:text-left flex flex-col">
+                <motion.div 
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                >
+                   <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 text-[10px] font-black uppercase tracking-widest text-green-600 bg-green-50 rounded-lg border border-green-100">
+                      <FiCheck className="w-3 h-3" /> Berhasil Dibuat
+                   </div>
+                   <h1 className="text-4xl sm:text-5xl font-black mb-6 leading-tight tracking-tight">Keren Banget! ✨</h1>
+                   <p className="text-neutral-500 text-base sm:text-lg mb-10 font-medium leading-relaxed">
+                     SnapStrip kamu sudah siap. Unduh sekarang untuk disimpan atau langsung bagikan ke medsos biar makin hits!
                    </p>
+                </motion.div>
+
+                <div className="space-y-4">
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+                    <Button 
+                       onClick={handleDownload}
+                       className="w-full h-16 bg-neutral-900 text-white hover:bg-neutral-800 font-bold rounded-2xl shadow-2xl shadow-black/10 flex items-center justify-center gap-3 text-lg"
+                    >
+                       <FiDownload className="w-5 h-5" /> Simpan Ke Galeri
+                    </Button>
+                  </motion.div>
+
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
+                    <Button 
+                       onClick={handleShare}
+                       variant="secondary"
+                       className="w-full h-16 font-bold rounded-2xl shadow-xl shadow-accent/10 flex items-center justify-center gap-3 text-lg"
+                    >
+                       <FiShare2 className="w-5 h-5" /> Bagikan ke Medsos
+                    </Button>
+                  </motion.div>
                 </div>
 
-                <div className="space-y-3">
-                  <Button 
-                     onClick={handleDownload}
-                     className="w-full h-14 bg-white text-neutral-900 hover:bg-neutral-100 font-bold rounded-2xl"
-                  >
-                     <FiDownload className="mr-2" /> Unduh PNG
-                  </Button>
-
-                  <Button 
-                     onClick={handleShare}
-                     variant="secondary"
-                     className="w-full h-14 font-bold rounded-2xl"
-                   >
-                     <FiShare2 className="mr-2" /> Bagikan ke Medsos
-                   </Button>
-                </div>
-
-                <div className="pt-6 border-t border-white/10 mt-6">
+                <motion.div 
+                  initial={{ opacity: 0 }} 
+                  animate={{ opacity: 1 }} 
+                  transition={{ delay: 0.7 }}
+                  className="pt-10 border-t border-neutral-100 mt-10"
+                >
                    <Link href="/studio">
-                     <Button variant="ghost" className="w-full text-neutral-400 hover:text-white hover:bg-white/5 h-12 rounded-xl">
-                        <FiEdit2 className="mr-2" /> Edit Lagi
-                     </Button>
+                     <button className="w-full text-neutral-400 hover:text-primary font-bold flex items-center justify-center gap-2 transition-colors py-2 group">
+                        <FiEdit2 className="w-4 h-4 group-hover:-rotate-12 transition-transform" /> Edit Lagi
+                     </button>
                    </Link>
-                </div>
+                </motion.div>
              </div>
           </main>
       </div>
 
-      <footer className="mt-12 text-center text-neutral-600 text-[10px] uppercase tracking-widest font-bold">
-          © {new Date().getFullYear()} SnapStrip Studio • Quality Aesthetic Photobooth
+      <footer className="mt-auto py-10 text-center text-neutral-300 text-[10px] font-black uppercase tracking-[0.3em]">
+          SnapStrip Studio © {new Date().getFullYear()} • Premium Digital Photobooth
       </footer>
     </div>
   );

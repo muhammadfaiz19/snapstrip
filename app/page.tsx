@@ -8,6 +8,8 @@ import { CTASection } from '@/components/landing/CTASection';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/Button';
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -20,40 +22,42 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       {/* Navbar Minimalist */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between glass px-6 py-3 rounded-2xl">
-          <div className="flex items-center gap-2">
+      <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-8 pointer-events-none">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-4 rounded-[24px] bg-white/70 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.05)] pointer-events-auto transition-all">
+          <div className="flex items-center gap-3">
             <Image 
               src="/logo.webp" 
               alt="SnapStrip Logo" 
-              width={32} 
-              height={32} 
-              className="rounded-lg shadow-sm"
+              width={34} 
+              height={34} 
+              className="rounded-xl shadow-lg ring-1 ring-black/5"
             />
-            <div className="text-2xl font-bold font-jakarta text-primary tracking-tight">
-              SnapStrip<span className="text-accent">.</span>
+            <div className="text-2xl font-black font-jakarta text-neutral-900 tracking-tighter">
+              SnapStrip<span className="text-primary">.</span>
             </div>
           </div>
           
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
                 href={link.href} 
-                className="text-sm font-medium text-neutral-600 hover:text-primary transition-colors"
+                className="text-sm font-bold text-neutral-500 hover:text-primary transition-colors tracking-tight uppercase"
               >
                 {link.name}
               </a>
             ))}
-            <a href="/studio" className="text-sm font-bold text-primary px-4 py-2 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10">
-              Studio
-            </a>
+            <Link href="/studio">
+              <Button className="px-8 h-12 rounded-xl shadow-xl shadow-primary/20">
+                Luncurkan Studio
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Toggle */}
           <button 
-            className="md:hidden p-2 text-neutral-600 hover:text-primary transition-colors"
+            className="md:hidden p-3 text-neutral-600 bg-neutral-50 rounded-xl hover:text-primary transition-colors"
             onClick={() => setIsMenuOpen(true)}
           >
             <FiMenu className="w-6 h-6" />

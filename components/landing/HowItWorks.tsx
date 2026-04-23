@@ -5,52 +5,58 @@ const steps = [
   {
     number: "01",
     title: "Unggah atau Ambil Foto",
-    description: "Unggah foto dari galeri atau gunakan kamera webcam."
+    description: "Pilih foto favoritmu dari galeri atau gunakan kamera webcam untuk sensasi booth asli."
   },
   {
     number: "02",
     title: "Pilih Filter & Bingkai",
-    description: "Poles fotomu dengan filter aesthetic dan frame pilihan."
+    description: "Dekorasi strip fotomu dengan berbagai pilihan filter profesional dan bingkai yang lucu."
   },
   {
     number: "03",
     title: "Unduh & Bagikan",
-    description: "Simpan SnapStrip-mu dan bagikan ke media sosial!"
+    description: "Simpan hasil kreasimu dalam kualitas tinggi dan pamerkan ke seluruh dunia lewat medsos."
   }
 ];
 
 export const HowItWorks = () => {
   return (
-    <section className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16 sm:mb-20 px-4">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">Cara Kerja SnapStrip</h2>
-          <p className="text-sm sm:text-base text-neutral-600">Hanya butuh 3 langkah mudah untuk hasil professional.</p>
+    <section id="how-it-works" className="py-32 px-6 relative bg-neutral-900 text-white overflow-hidden rounded-t-[60px] -mt-10">
+      {/* Background patterns */}
+      <div className="absolute inset-0 z-0 opacity-10 pointer-events-none" 
+           style={{ backgroundImage: 'radial-gradient(#fff 1.5px, transparent 1.5px)', backgroundSize: '40px 40px' }} />
+
+      <div className="max-w-6xl mx-auto relative z-10 text-center">
+        <div className="mb-24">
+           <motion.div 
+             initial={{ opacity: 0 }}
+             whileInView={{ opacity: 1 }}
+             className="inline-block px-4 py-2 mb-6 text-[11px] font-black uppercase tracking-[0.2em] text-accent bg-accent/10 rounded-full border border-accent/20"
+           >
+             Hanya 3 Langkah Mudah
+           </motion.div>
+           <h2 className="text-4xl sm:text-6xl font-black mb-6 font-jakarta">Cara Kerja SnapStrip<span className="text-primary">.</span></h2>
+           <p className="text-neutral-400 max-w-xl mx-auto text-sm sm:text-lg">Proses pembuatan yang intuitif untuk hasil yang instan dan profesional.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8 relative">
           {/* Connector Line (Desktop) */}
-          <div className="hidden md:block absolute top-[60px] left-[15%] right-[15%] h-[2px] bg-linear-to-r from-primary/20 via-accent/20 to-primary/20 -z-10" />
+          <div className="hidden md:block absolute top-[40px] left-[15%] right-[15%] h-[2px] bg-linear-to-r from-primary/50 to-accent/50 opacity-20" />
           
           {steps.map((step, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
-              className="relative text-center flex flex-col items-center"
+              transition={{ duration: 0.6, delay: index * 0.2 }}
+              className="relative flex flex-col items-center group"
             >
-              {/* Vertical Connector (Mobile) */}
-              {index < steps.length - 1 && (
-                <div className="md:hidden absolute top-16 bottom-[-48px] w-0.5 bg-linear-to-b from-primary/20 to-transparent left-1/2 -translate-x-1/2 -z-10" />
-              )}
-
-              <div className="w-16 h-16 bg-white border-4 border-primary/10 rounded-2xl flex items-center justify-center text-2xl font-bold text-primary mb-6 shadow-xl shadow-primary/5">
+              <div className="w-20 h-20 bg-neutral-800 border-4 border-neutral-700 group-hover:border-primary/50 rounded-3xl flex items-center justify-center text-3xl font-black text-white mb-8 shadow-2xl transition-all duration-500 group-hover:rotate-6 group-hover:scale-110">
                 {step.number}
               </div>
-              <h3 className="text-lg sm:text-xl font-bold mb-3">{step.title}</h3>
-              <p className="text-neutral-500 text-sm sm:text-base max-w-[240px] md:max-w-none">
+              <h3 className="text-xl sm:text-2xl font-bold mb-4">{step.title}</h3>
+              <p className="text-neutral-400 text-sm sm:text-base leading-relaxed max-w-[280px]">
                 {step.description}
               </p>
             </motion.div>
