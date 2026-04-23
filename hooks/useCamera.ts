@@ -102,10 +102,15 @@ export const useCamera = () => {
     setError(null);
     const targetId = deviceId || activeDeviceId;
 
+    // IMPORTANT: Stop previous tracks BEFORE requesting new ones to avoid "Device in use" error
+    stopTracks();
+    setStream(null);
+
     const tryConstraint = async (constraints: MediaStreamConstraints): Promise<MediaStream | null> => {
       try {
         return await navigator.mediaDevices.getUserMedia(constraints);
       } catch (e) {
+        console.error("Constraint failed:", constraints, e);
         return null;
       }
     };
@@ -131,7 +136,6 @@ export const useCamera = () => {
     }
 
     if (mediaStream) {
-      stopTracks(); 
       streamRef.current = mediaStream;
       setStream(mediaStream);
       
