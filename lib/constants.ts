@@ -55,6 +55,9 @@ export const LAYOUTS = [
   { id: '2-photo', label: 'Classic Pair', slots: 2, description: 'Two vertical photos' },
   { id: '3-photo', label: 'Triple Strip', slots: 3, description: 'Traditional three-photo strip' },
   { id: '4-photo', label: 'Quad Strip', slots: 4, description: 'Classic four-photo strip' },
+  { id: '6-photo-strip', label: 'Hex Strip', slots: 6, description: 'Long six-photo vertical strip' },
   { id: 'grid-2x2', label: '2x2 Square', slots: 4, description: 'Modern grid layout' },
+  { id: 'grid-2x3', label: '2x3 Portrait Grid', slots: 6, description: 'Two columns, three rows' },
+  { id: 'grid-3x2', label: '3x2 Landscape Grid', slots: 6, description: 'Three columns, two rows' },
   { id: 'wide-strip-3', label: 'Wide Strip', slots: 3, description: 'Wider layout for landscape feel' },
 ];

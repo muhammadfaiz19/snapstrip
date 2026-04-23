@@ -17,7 +17,10 @@ export const getLayoutDimensions = (layout: LayoutType) => {
     case '2-photo': slotsCount = 2; slotAspectRatio = 3/2; break;
     case '3-photo': slotsCount = 3; slotAspectRatio = 3/2; break;
     case '4-photo': slotsCount = 4; slotAspectRatio = 3/2; break;
+    case '6-photo-strip': slotsCount = 6; slotAspectRatio = 3/2; break;
     case 'grid-2x2': slotsCount = 4; cols = 2; slotAspectRatio = 1; break;
+    case 'grid-2x3': slotsCount = 6; cols = 2; slotAspectRatio = 3/2; break;
+    case 'grid-3x2': slotsCount = 6; cols = 3; slotAspectRatio = 4/3; break;
     case 'wide-strip-3': slotsCount = 3; slotAspectRatio = 16/9; break;
   }
 

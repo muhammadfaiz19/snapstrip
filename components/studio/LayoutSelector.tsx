@@ -9,11 +9,22 @@ export const LayoutSelector = () => {
   const { layoutType, setLayoutType } = useEditorStore();
 
   const getLayoutPreview = (id: string, slots: number) => {
-    if (id === 'grid-2x2') {
+    if (id === 'grid-2x2' || id === 'grid-2x3') {
+      const gCols = id === 'grid-2x2' ? 2 : 2;
       return (
-        <div className="grid grid-cols-2 gap-1 w-10">
-          {[1, 2, 3, 4].map((i) => (
+        <div className={`grid grid-cols-${gCols} gap-1 w-10`}>
+          {Array.from({ length: slots }).map((_, i) => (
             <div key={i} className={`h-4 rounded-sm ${layoutType === id ? 'bg-primary' : 'bg-neutral-200'}`} />
+          ))}
+        </div>
+      );
+    }
+    
+    if (id === 'grid-3x2') {
+      return (
+        <div className="grid grid-cols-3 gap-0.5 w-12">
+          {Array.from({ length: slots }).map((_, i) => (
+            <div key={i} className={`h-3 rounded-sm ${layoutType === id ? 'bg-primary' : 'bg-neutral-200'}`} />
           ))}
         </div>
       );
