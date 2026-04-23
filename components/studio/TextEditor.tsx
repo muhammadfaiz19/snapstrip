@@ -55,7 +55,7 @@ export const TextEditor = () => {
             placeholder="Write something..."
             className="flex-1 px-4 py-2 sm:py-3 bg-white border border-neutral-200 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all text-sm shadow-sm"
           />
-          <Button onClick={handleAddText} className="rounded-2xl shrink-0 h-11 sm:h-12 w-11 sm:w-12 shadow-lg shadow-primary/20">
+          <Button onClick={handleAddText} size="sm" className="rounded-2xl shrink-0 h-11 sm:h-12 w-11 sm:w-12 shadow-lg shadow-primary/20 p-0">
             <FiPlus className="w-6 h-6" />
           </Button>
         </div>
