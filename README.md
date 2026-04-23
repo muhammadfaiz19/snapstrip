@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📸 SnapStrip - Aesthetic Digital Photobooth
 
-## Getting Started
+**SnapStrip** adalah platform digital photobooth premium yang memungkinkan pengguna membuat foto strip estetik secara instan langsung dari browser. Dirancang untuk memberikan pengalaman studio profesional dengan kemudahan akses tanpa perlu mengunduh aplikasi.
 
-First, run the development server:
+![SnapStrip Banner](/public/og-image.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Fitur Unggulan
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **🚀 Instant Studio:** Editor drag-and-drop yang intuitif untuk menyusun memori kamu.
+- **📷 Camera Mode:** Ambil foto langsung menggunakan webcam dengan fitur *countdown* otomatis.
+- **🎨 Filter Kekinian:** Pilihan filter estetik mulai dari *Vintage, Kodak Chrome, Moody Blue,* hingga *Noir Cyan*.
+- **🖼️ Bingkai Variatif:** Berbagai pilihan kategori bingkai (Minimalist, Cute, Retro, Gradient, dan Polaroid).
+- **📝 Text & Sticker:** Personalisasi foto strip kamu dengan teks kustom dan koleksi stiker emoji yang lucu.
+- **⚡ Super Responsive:** Pengalaman mulus baik di desktop maupun perangkat mobile.
+- **💾 High Quality Export:** Unduh hasil akhir dalam resolusi tinggi yang siap cetak.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Frontend & Core
+- **[Next.js 16.2.4](https://nextjs.org/) (App Router):** Framework React terbaru untuk performa dan SEO maksimal.
+- **[React 19](https://react.dev/):** Kecepatan rendering dan pengelolaan komponen modern.
+- **[Tailwind CSS 4](https://tailwindcss.com/):** Utility-first CSS untuk desain UI yang presisi dan responsif.
+- **[Zustand](https://github.com/pmndrs/zustand):** State management yang ringan dan efisien untuk mengelola data editor.
+- **[Framer Motion](https://www.framer.com/motion/):** Engine animasi untuk transisi halaman dan interaksi UI yang mulus.
 
-## Learn More
+### Icons & Typography
+- **[React Icons](https://react-icons.github.io/react-icons/):** Integrasi koleksi ikon dari Feather dan HeroIcons.
+- **[Google Fonts](https://fonts.google.com/):** Menggunakan Plus Jakarta Sans untuk tipografi yang modern.
 
-To learn more about Next.js, take a look at the following resources:
+### APIs & Capabilities
+- **HTML5 Canvas API:** Digunakan untuk me-render hasil akhir photostrip dengan watermark secara dinamis.
+- **WebRTC / MediaDevices API:** Akses kamera webcam secara real-time langsung di browser.
+- **LocalStorage API:** Menyimpan preferensi sesi pengguna untuk pengalaman yang berkelanjutan.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Development & Deployment
+- **TypeScript:** Menjamin integritas kode dengan sistem pengetikan (static typing) yang kuat.
+- **Turbopack:** Incremental bundler untuk pengalaman development yang sangat cepat.
+- **Vercel:** Platform deployment dengan optimasi otomatis untuk aplikasi Next.js.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Memulai Project
 
-## Deploy on Vercel
+### Prasyarat
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Node.js 18.x atau versi yang lebih baru
+- npm / yarn / pnpm
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Instalasi
+
+1. Clone repository:
+   ```bash
+   git clone https://github.com/muhammadfaiz19/snapstrip.git
+   ```
+
+2. Masuk ke direktori project:
+   ```bash
+   cd snapstrip
+   ```
+
+3. Install dependensi:
+   ```bash
+   npm install
+   ```
+
+4. Jalankan aplikasi dalam mode development:
+   ```bash
+   npm run dev
+   ```
+
+5. Buka [http://localhost:3000](http://localhost:3000) di browser kamu.
+
+## 👤 Kreator
+
+Dibuat oleh **Muhammad Faiz (empaiss)**
+
+- **Portfolio:** [empaiss.my.id](https://empaiss.my.id/)
+- **Instagram:** [@empaiss_](https://www.instagram.com/empaiss_)
+- **TikTok:** [@empaisssssss](https://www.tiktok.com/@empaisssssss)
+- **GitHub:** [muhammadfaiz19](https://github.com/muhammadfaiz19)
+
+---
+
+Developed for **SnapStrip** - *Snap It. Style It. Strip It.*
