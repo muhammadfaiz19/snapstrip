@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  FiCamera, FiPower, FiClock, FiRefreshCw, FiCheck
+  FiCamera, FiPower, FiClock, FiRefreshCw
 } from 'react-icons/fi';
 import { useCameraContext } from '@/context/CameraContext';
 import { useEditorStore } from '@/store/useEditorStore';
@@ -159,8 +159,8 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
 
         <AnimatePresence>
           {showSuccess && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="p-4 bg-green-50 text-green-700 rounded-2xl border border-green-100 flex items-center justify-center gap-3 text-sm font-bold">
-              <FiCheck className="w-5 h-5 text-green-500" /> Photo Captured Successfully!
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="p-4 bg-primary/5 text-primary rounded-2xl border border-primary/10 flex items-center justify-center gap-3 text-sm font-bold shadow-lg shadow-primary/5">
+              <FiCamera className="w-5 h-5 text-primary" /> Captured! Looking Great!
             </motion.div>
           )}
         </AnimatePresence>
@@ -176,9 +176,9 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
         </AnimatePresence>
         <AnimatePresence>
           {showSuccess && (
-            <motion.div initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }} className="absolute inset-0 z-40 flex items-center justify-center bg-green-500/10 backdrop-blur-xs pointer-events-none">
-              <motion.div initial={{ rotate: -15, scale: 0.5 }} animate={{ rotate: 0, scale: 1 }} className="bg-white p-10 rounded-full shadow-[0_20px_50px_rgba(34,197,94,0.3)] border-4 border-green-500/20">
-                <FiCheck className="w-20 h-20 text-green-500" />
+            <motion.div initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }} className="absolute inset-0 z-40 flex items-center justify-center bg-primary/10 backdrop-blur-xs pointer-events-none">
+              <motion.div initial={{ rotate: -15, scale: 0.5 }} animate={{ rotate: 0, scale: 1 }} className="bg-white p-10 rounded-full shadow-[0_20px_50px_rgba(var(--primary-rgb),0.3)] border-4 border-primary/20">
+                <FiCamera className="w-20 h-20 text-primary" />
               </motion.div>
             </motion.div>
           )}
