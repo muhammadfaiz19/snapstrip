@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FiCamera, FiPower, FiClock, FiRefreshCw
@@ -22,7 +22,7 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
 
   const { 
     videoRef, status, devices, activeDeviceId, stream,
-    requestPermission, startCamera, stopCamera, switchCamera, capturePhoto,
+    requestPermission, startCamera, stopCamera, switchCamera,
     selectedCountdown, setSelectedCountdown, currentCountdown, isCounting, handleCaptureClick,
     showFlash, showSuccess, isMirrored
   } = camera;

@@ -8,6 +8,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://snapstrip.empaiss.my.id"),
   title: "SnapStrip | Bikin Foto Strip Aesthetic Online",
   description: "Snap It. Style It. Strip It. Web app untuk membuat photostrip aesthetic langsung dari browser. Dibuat oleh Muhammad Faiz (empaiss).",
   authors: [{ name: "Muhammad Faiz", url: "https://empaiss.my.id/" }],

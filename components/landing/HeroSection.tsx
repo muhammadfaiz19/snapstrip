@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
-import Image from 'next/image';
 import { 
   FiArrowRight, FiSmile, FiCamera, FiGrid, 
   FiType, FiImage, FiEdit3, FiUpload 
