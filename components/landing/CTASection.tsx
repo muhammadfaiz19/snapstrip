@@ -53,7 +53,7 @@ export const CTASection = () => {
                transition={{ delay: 0.4 }}
              >
                 <Link href="/studio">
-                  <Button variant="secondary" size="lg" className="h-16 px-12 text-lg bg-white text-primary rounded-2xl shadow-3xl shadow-black/10 hover:shadow-black/20 hover:-translate-y-1 transition-all group/btn">
+                  <Button variant="secondary" size="lg" className="h-16 px-12 text-lg !bg-white !text-primary rounded-2xl shadow-3xl shadow-black/10 hover:shadow-black/20 hover:-translate-y-1 transition-all group/btn">
                     Buka Studio Sekarang <FiArrowRight className="ml-2 group-hover/btn:translate-x-1 transition-all" />
                   </Button>
                 </Link>
