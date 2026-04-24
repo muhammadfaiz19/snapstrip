@@ -13,6 +13,8 @@ const FILTER_CATEGORIES = [
   { id: 'drama', label: 'Drama' },
   { id: 'cute', label: 'Cute' },
   { id: 'nature', label: 'Fresh' },
+  { id: 'studio', label: 'Studio' },
+  { id: 'special', label: 'Special FX' },
 ];
 
 // Map filter names to categories
@@ -22,8 +24,10 @@ const filterCategoryMap: Record<string, string> = {
   'cool-tone': 'cool', 'arctic-frost': 'cool', 'blue-steel': 'cool', 'winter-cold': 'cool', 'moody-blue': 'cool', 'tokyo-night': 'cool',
   'vintage': 'film', 'kodak-chrome': 'film', 'faded-film': 'film', 'lofi-vibes': 'film', 'noir-classic': 'film',
   'cinematic': 'drama', 'midnight-drama': 'drama', 'chrome-noir': 'drama', 'noir-cyan': 'drama',
-  'dreamy-glow': 'cute', 'soft-pastel': 'cute', 'pink-aesthetic': 'cute', 'rose-tint': 'cute', 'candy-pop': 'cute', 'lavender-haze': 'cute', 'romantic-blur': 'cute',
+  'dreamy-glow': 'cute', 'soft-pastel': 'cute', 'pink-aesthetic': 'cute', 'rose-tint': 'cute', 'candy-pop': 'cute', 'lavender-haze': 'cute', 'romantic-blur': 'cute', 'natural-beauty': 'cute', 'soft-beauty': 'cute', 'porcelain': 'cute', 'soft-glow': 'cute',
   'emerald-haze': 'nature', 'fresh-mint': 'nature', 'summer-bright': 'nature',
+  'studio-white': 'studio', 'retro-90s': 'studio', 'muted-vibes': 'studio', 'insta-film': 'studio', 'dramatic-bw': 'studio', 'blue-berry': 'studio', 'japanese-clean': 'studio',
+  'sun-light': 'special', 'moon-light': 'special', 'vignette-black': 'special', 'vignette-white': 'special', 'light-leak': 'special', 'film-grain': 'special',
 };
 
 export const FilterPanel = () => {
@@ -112,6 +116,16 @@ export const FilterPanel = () => {
                     className="object-cover"
                     unoptimized
                   />
+                  {/* Special FX Overlays */}
+                  {filter.name === 'vignette-black' && (
+                    <div className="absolute inset-0 bg-[radial-gradient(transparent_0%,rgba(0,0,0,0.6)_100%)]" />
+                  )}
+                  {filter.name === 'vignette-white' && (
+                    <div className="absolute inset-0 bg-[radial-gradient(transparent_0%,rgba(255,255,255,0.6)_100%)]" />
+                  )}
+                  {filter.name === 'light-leak' && (
+                    <div className="absolute inset-0 bg-gradient-to-br from-orange-500/30 via-transparent to-pink-500/20" />
+                  )}
                 </div>
                 <span className={`text-[10px] font-bold truncate text-center ${
                   selectedFilter === filter.name ? 'text-primary' : 'text-neutral-500'

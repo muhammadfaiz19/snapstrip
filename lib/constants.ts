@@ -50,6 +50,31 @@ export const FILTERS: { name: FilterName; label: string; filter: string }[] = [
   { name: 'emerald-haze', label: 'Emerald', filter: 'saturate(0.7) brightness(1.05) contrast(1.1) sepia(5%)' },
   { name: 'fresh-mint', label: 'Fresh Mint', filter: 'saturate(0.8) brightness(1.1) contrast(1.05) sepia(5%)' },
   { name: 'summer-bright', label: 'Summer', filter: 'brightness(1.15) saturate(1.3) contrast(1.05)' },
+
+  // === BEAUTY & GLOW (Skin Friendly) ===
+  { name: 'natural-beauty', label: 'Beauty Natural', filter: 'brightness(1.05) saturate(1.1) contrast(1.02)' },
+  { name: 'soft-beauty', label: 'Beauty Soft', filter: 'brightness(1.1) saturate(1.05) contrast(0.95)' },
+  { name: 'porcelain', label: 'Porcelain', filter: 'brightness(1.2) saturate(0.9) contrast(1.05) hue-rotate(-5deg)' },
+  { name: 'soft-glow', label: 'Soft Glow', filter: 'brightness(1.1) blur(0.4px) saturate(1.1) contrast(0.95)' },
+  
+  // === LIGHTING & ATMOSPHERE ===
+  { name: 'sun-light', label: 'Sunlight', filter: 'sepia(10%) saturate(1.4) brightness(1.1) contrast(1.05)' },
+  { name: 'moon-light', label: 'Moonlight', filter: 'hue-rotate(-15deg) brightness(0.9) contrast(1.2) saturate(0.8)' },
+  
+  // === VIGNETTE (Special handling in renderer) ===
+  { name: 'vignette-black', label: 'Vignette Dark', filter: 'none' },
+  { name: 'vignette-white', label: 'Vignette Light', filter: 'none' },
+  { name: 'light-leak', label: 'Light Leak', filter: 'contrast(1.1) saturate(1.2)' },
+
+  // === SNAPSHOT / PHOTOBOX VIBES ===
+  { name: 'studio-white', label: 'Studio White', filter: 'brightness(1.15) contrast(1.1) saturate(0.9)' },
+  { name: 'retro-90s', label: 'Retro 90s', filter: 'saturate(1.5) contrast(1.1) sepia(10%)' },
+  { name: 'muted-vibes', label: 'Muted', filter: 'saturate(0.6) contrast(1.2) brightness(1.05)' },
+  { name: 'insta-film', label: 'Insta Film', filter: 'hue-rotate(10deg) saturate(1.2) contrast(0.9) brightness(1.1)' },
+  { name: 'dramatic-bw', label: 'Dramatic BW', filter: 'grayscale(100%) contrast(1.8) brightness(0.9)' },
+  { name: 'blue-berry', label: 'Blueberry', filter: 'hue-rotate(-10deg) saturate(1.4) contrast(1.1)' },
+  { name: 'japanese-clean', label: 'JP Clean', filter: 'brightness(1.1) contrast(0.9) saturate(1.1) sepia(5%)' },
+  { name: 'film-grain', label: 'Film Grain', filter: 'contrast(1.1)' },
 ];
 
 export const FRAMES: FrameItem[] = [

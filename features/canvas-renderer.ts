@@ -306,6 +306,60 @@ export const renderPhotoStrip = async (
         dy += (offsetY / 100) * maxShiftY;
 
         ctx.drawImage(img, dx, dy, zoomedW, zoomedH);
+
+        // --- Post-processing (Vignette) ---
+        if (filterName === 'vignette-black') {
+          const centerX = x + dims.slotWidth / 2;
+          const centerY = y + dims.slotHeight / 2;
+          const radius = Math.max(dims.slotWidth, dims.slotHeight) * 0.7;
+          const grad = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+          grad.addColorStop(0, 'transparent');
+          grad.addColorStop(1, 'rgba(0,0,0,0.6)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, dims.slotWidth, dims.slotHeight);
+        } else if (filterName === 'vignette-white') {
+          const centerX = x + dims.slotWidth / 2;
+          const centerY = y + dims.slotHeight / 2;
+          const radius = Math.max(dims.slotWidth, dims.slotHeight) * 0.7;
+          const grad = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+          grad.addColorStop(0, 'transparent');
+          grad.addColorStop(1, 'rgba(255,255,255,0.6)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, dims.slotWidth, dims.slotHeight);
+        } else if (filterName === 'light-leak') {
+          const grad = ctx.createLinearGradient(x, y, x + dims.slotWidth, y + dims.slotHeight);
+          grad.addColorStop(0, 'rgba(255, 100, 0, 0.3)');
+          grad.addColorStop(0.2, 'rgba(255, 150, 50, 0.1)');
+          grad.addColorStop(0.5, 'transparent');
+          grad.addColorStop(0.8, 'rgba(255, 50, 200, 0.05)');
+          grad.addColorStop(1, 'rgba(255, 100, 0, 0.2)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, dims.slotWidth, dims.slotHeight);
+        } else if (filterName === 'film-grain') {
+          ctx.save();
+          ctx.globalCompositeOperation = 'overlay';
+          ctx.globalAlpha = 0.1;
+          const noiseSize = 128;
+          const noiseCanvas = document.createElement('canvas');
+          noiseCanvas.width = noiseSize;
+          noiseCanvas.height = noiseSize;
+          const nctx = noiseCanvas.getContext('2d');
+          if (nctx) {
+            const idata = nctx.createImageData(noiseSize, noiseSize);
+            for (let i = 0; i < idata.data.length; i += 4) {
+              const v = Math.random() * 255;
+              idata.data[i] = v; idata.data[i+1] = v; idata.data[i+2] = v; idata.data[i+3] = 255;
+            }
+            nctx.putImageData(idata, 0, 0);
+            const pattern = ctx.createPattern(noiseCanvas, 'repeat');
+            if (pattern) {
+              ctx.fillStyle = pattern;
+              ctx.fillRect(x, y, dims.slotWidth, dims.slotHeight);
+            }
+          }
+          ctx.restore();
+        }
+
         ctx.restore();
       } catch (err) {
         console.error("Image render fail", err);
