@@ -23,7 +23,7 @@ import { Button } from '@/components/ui/Button';
 import Image from 'next/image';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 
-type Tab = 'upload' | 'camera' | 'filter' | 'frame' | 'layout' | 'text' | 'sticker';
+type Tab = 'upload' | 'camera' | 'filter' | 'frame' | 'layout' | 'text';
 
 function StudioContent() {
   const [activeTab, setActiveTab] = useState<Tab>('upload');
@@ -107,7 +107,6 @@ function StudioContent() {
     { id: 'frame', icon: <FiImage />, label: 'Bingkai' },
     { id: 'layout', icon: <FiGrid />, label: 'Layout' },
     { id: 'text', icon: <FiType />, label: 'Teks' },
-    { id: 'sticker', icon: <FiSmile />, label: 'Stiker' },
   ];
 
   return (
@@ -161,7 +160,6 @@ function StudioContent() {
               {activeTab === 'frame' && <FrameSelector />}
               {activeTab === 'layout' && <LayoutSelector />}
               {activeTab === 'text' && <TextEditor />}
-              {activeTab === 'sticker' && <StickerPanel />}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -299,7 +297,6 @@ function StudioContent() {
                 {activeTab === 'frame' && <FrameSelector />}
                 {activeTab === 'layout' && <LayoutSelector />}
                 {activeTab === 'text' && <TextEditor />}
-                {activeTab === 'sticker' && <StickerPanel />}
               </motion.div>
            </AnimatePresence>
         </BottomSheet>
