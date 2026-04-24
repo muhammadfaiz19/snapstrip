@@ -110,7 +110,7 @@ function StudioContent() {
   ];
 
   return (
-    <div className="h-screen bg-neutral-50 flex flex-col lg:flex-row overflow-hidden font-jakarta">
+    <div className="h-[100dvh] bg-neutral-50 flex flex-col lg:flex-row overflow-hidden font-jakarta">
       {/* Sidebar (Desktop Only) */}
       <aside className="hidden lg:flex w-80 bg-white border-r border-neutral-200 flex-col z-20 shrink-0 h-full">
         <div className="p-6 border-b border-neutral-100 flex items-center justify-between shrink-0">
