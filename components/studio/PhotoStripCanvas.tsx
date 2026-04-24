@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { useEditorStore } from '@/store/useEditorStore';
 import { getLayoutDimensions } from '@/features/canvas-renderer';
 
+import { CanvasImageAdjuster } from './CanvasImageAdjuster';
+
 export const PhotoStripCanvas = () => {
   const { canvasRef } = useCanvas();
   const { layoutType } = useEditorStore();
@@ -18,7 +20,7 @@ export const PhotoStripCanvas = () => {
       className="relative flex items-center justify-center p-2"
     >
       <div 
-        className="relative shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] transition-all duration-500 ease-in-out bg-white rounded-sm overflow-hidden" 
+        className="relative shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] transition-all duration-500 ease-in-out bg-white rounded-sm" 
         style={{ 
           aspectRatio: `${aspectRatio}`,
           maxHeight: '75vh',
@@ -31,6 +33,8 @@ export const PhotoStripCanvas = () => {
           ref={canvasRef}
           className="w-full h-full block"
         />
+        {/* Interactive Image Adjuster */}
+        <CanvasImageAdjuster />
       </div>
 
       <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 flex items-center gap-3 text-[9px] font-black text-neutral-400 tracking-[0.3em] uppercase py-2.5 px-6 rounded-full bg-white shadow-xl border border-neutral-100 whitespace-nowrap">

@@ -32,6 +32,23 @@ export const getLayoutDimensions = (layout: LayoutType) => {
   return { width, height, slotsCount, cols, slotWidth, slotHeight, paddingX, paddingTop, slotGap };
 };
 
+// Simple image cache to prevent reloading during real-time updates
+const imageCache = new Map<string, HTMLImageElement>();
+
+const loadImage = (src: string): Promise<HTMLImageElement> => {
+  if (imageCache.has(src)) return Promise.resolve(imageCache.get(src)!);
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = src;
+    img.onload = () => {
+      imageCache.set(src, img);
+      resolve(img);
+    };
+    img.onerror = reject;
+  });
+};
+
 export const renderPhotoStrip = async (
   canvas: HTMLCanvasElement,
   images: ImageItem[],
@@ -42,7 +59,7 @@ export const renderPhotoStrip = async (
   stickers: StickerItem[],
   showWatermark: boolean = true
 ): Promise<void> => {
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   const dims = getLayoutDimensions(layout);
@@ -139,32 +156,50 @@ export const renderPhotoStrip = async (
 
     if (images[i]) {
       try {
-        const img = new Image();
-        img.src = images[i].src;
-        await new Promise((resolve) => {
-          img.onload = () => {
-            ctx.save();
-            ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(x, y, dims.slotWidth, dims.slotHeight, 8);
-            else ctx.rect(x, y, dims.slotWidth, dims.slotHeight);
-            ctx.clip();
-            ctx.filter = filterString;
-            const imgRatio = img.width / img.height;
-            const slotRatio = dims.slotWidth / dims.slotHeight;
-            let dw, dh, dx, dy;
-            if (imgRatio > slotRatio) {
-              dh = dims.slotHeight; dw = img.width * (dims.slotHeight / img.height);
-              dx = x - (dw - dims.slotWidth) / 2; dy = y;
-            } else {
-              dw = dims.slotWidth; dh = img.height * (dims.slotWidth / img.width);
-              dx = x; dy = y - (dh - dims.slotHeight) / 2;
-            }
-            ctx.drawImage(img, dx, dy, dw, dh);
-            ctx.restore();
-            resolve(true);
-          };
-          img.onerror = () => resolve(false);
-        });
+        const img = await loadImage(images[i].src);
+        ctx.save();
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, dims.slotWidth, dims.slotHeight, 8);
+        else ctx.rect(x, y, dims.slotWidth, dims.slotHeight);
+        ctx.clip();
+        ctx.filter = filterString;
+
+        const imgRatio = img.width / img.height;
+        const slotRatio = dims.slotWidth / dims.slotHeight;
+        let dw, dh, dx, dy;
+
+        if (imgRatio > slotRatio) {
+          dh = dims.slotHeight;
+          dw = img.width * (dims.slotHeight / img.height);
+          dx = x - (dw - dims.slotWidth) / 2;
+          dy = y;
+        } else {
+          dw = dims.slotWidth;
+          dh = img.height * (dims.slotWidth / img.width);
+          dx = x;
+          dy = y - (dh - dims.slotHeight) / 2;
+        }
+
+        // Apply zoom
+        const zoom = images[i].cropZoom ?? 1.0;
+        const zoomedW = dw * zoom;
+        const zoomedH = dh * zoom;
+
+        // Recalculate center offset after zoom
+        dx = x - (zoomedW - dims.slotWidth) / 2;
+        dy = y - (zoomedH - dims.slotHeight) / 2;
+
+        // Apply pan offset
+        const maxShiftX = (zoomedW - dims.slotWidth) / 2;
+        const maxShiftY = (zoomedH - dims.slotHeight) / 2;
+        const offsetX = images[i].cropOffsetX ?? 0;
+        const offsetY = images[i].cropOffsetY ?? 0;
+
+        dx += (offsetX / 100) * maxShiftX;
+        dy += (offsetY / 100) * maxShiftY;
+
+        ctx.drawImage(img, dx, dy, zoomedW, zoomedH);
+        ctx.restore();
       } catch (err) {
         console.error("Image render fail", err);
       }

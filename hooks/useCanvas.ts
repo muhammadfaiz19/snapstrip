@@ -10,14 +10,10 @@ export const useCanvas = () => {
 
   const updateCanvas = useCallback(async () => {
     if (canvasRef.current) {
-      // Map selected IDs back to image objects, preserving order of selectedImages
       const displayImages = selectedImages
         .map(id => images.find(img => img.id === id))
         .filter((img): img is NonNullable<typeof img> => !!img)
         .slice(0, slotsCount);
-
-      // If no images are selected, use the first N images as fallback (optional, let's see if user likes it better empty)
-      // Actually, let's keep it empty or show placeholders as per renderer logic
       
       await renderPhotoStrip(
         canvasRef.current,
@@ -29,16 +25,23 @@ export const useCanvas = () => {
         stickers,
         showWatermark
       );
-      
-      // Update global store with dataURL for the result page
-      const dataURL = canvasRef.current.toDataURL('image/png');
-      setFinalImage(dataURL);
     }
-  }, [images, selectedImages, slotsCount, selectedFilter, selectedFrame, layoutType, texts, stickers, showWatermark, setFinalImage]);
+  }, [images, selectedImages, slotsCount, selectedFilter, selectedFrame, layoutType, texts, stickers, showWatermark]);
 
   useEffect(() => {
     updateCanvas();
   }, [updateCanvas]);
+
+  // Debounced final image update for result page
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (canvasRef.current) {
+        const dataURL = canvasRef.current.toDataURL('image/png');
+        setFinalImage(dataURL);
+      }
+    }, 500); // 500ms debounce
+    return () => clearTimeout(timer);
+  }, [images, selectedFilter, selectedFrame, layoutType, texts, stickers, showWatermark, setFinalImage]);
 
   return { canvasRef, updateCanvas };
 };

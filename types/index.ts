@@ -3,6 +3,9 @@ export interface ImageItem {
   src: string;        // object URL or data URL
   file?: File;
   name: string;
+  cropOffsetX?: number;
+  cropOffsetY?: number;
+  cropZoom?: number;
 }
 
 export interface TextItem {

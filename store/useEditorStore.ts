@@ -11,6 +11,7 @@ interface EditorState {
   setSelectedImages: (ids: string[]) => void;
   toggleImageSelection: (id: string) => void;
   reorderSelectedImages: (fromIndex: number, toIndex: number) => void;
+  updateImageCrop: (id: string, updates: { cropOffsetX?: number; cropOffsetY?: number; cropZoom?: number }) => void;
 
   // Filter
   selectedFilter: string;
@@ -41,6 +42,8 @@ interface EditorState {
   setFinalImage: (dataURL: string | null) => void;
   showWatermark: boolean;
   setShowWatermark: (show: boolean) => void;
+  isAdjusting: boolean;
+  setIsAdjusting: (isAdjusting: boolean) => void;
 
   // Reset
   resetEditor: () => void;
@@ -56,8 +59,16 @@ export const useEditorStore = create<EditorState>((set) => ({
   stickers: [],
   finalImage: null,
   showWatermark: true,
+  isAdjusting: false,
 
-  addImage: (image) => set((state) => ({ images: [...state.images, image] })),
+  addImage: (image) => set((state) => ({ 
+    images: [...state.images, {
+      ...image,
+      cropOffsetX: image.cropOffsetX ?? 0,
+      cropOffsetY: image.cropOffsetY ?? 0,
+      cropZoom: image.cropZoom ?? 1.0,
+    }] 
+  })),
   removeImage: (id) => set((state) => ({ 
     images: state.images.filter((img) => img.id !== id),
     selectedImages: state.selectedImages.filter((sid) => sid !== id)
@@ -100,9 +111,13 @@ export const useEditorStore = create<EditorState>((set) => ({
     stickers: state.stickers.map((s) => (s.id === id ? { ...s, ...updates } : s))
   })),
   removeSticker: (id) => set((state) => ({ stickers: state.stickers.filter((s) => s.id !== id) })),
+  updateImageCrop: (id, updates) => set((state) => ({
+    images: state.images.map((img) => img.id === id ? { ...img, ...updates } : img)
+  })),
 
   setFinalImage: (dataURL) => set({ finalImage: dataURL }),
   setShowWatermark: (show) => set({ showWatermark: show }),
+  setIsAdjusting: (isAdjusting) => set({ isAdjusting }),
 
   resetEditor: () => set({
     images: [],
@@ -114,5 +129,6 @@ export const useEditorStore = create<EditorState>((set) => ({
     stickers: [],
     finalImage: null,
     showWatermark: true,
+    isAdjusting: false,
   }),
 }));
