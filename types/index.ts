@@ -16,6 +16,7 @@ export interface TextItem {
   color: string;
   x: number;
   y: number;
+  opacity?: number;
 }
 
 export interface StickerItem {

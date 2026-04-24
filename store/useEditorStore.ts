@@ -100,7 +100,9 @@ export const useEditorStore = create<EditorState>((set) => ({
   setSelectedFrame: (frame) => set({ selectedFrame: frame }),
   setLayoutType: (layout) => set({ layoutType: layout }),
 
-  addText: (text) => set((state) => ({ texts: [...state.texts, text] })),
+  addText: (text) => set((state) => ({ 
+    texts: [...state.texts, { ...text, opacity: text.opacity ?? 1.0 }] 
+  })),
   updateText: (id, updates) => set((state) => ({
     texts: state.texts.map((t) => (t.id === id ? { ...t, ...updates } : t))
   })),

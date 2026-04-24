@@ -57,7 +57,8 @@ export const renderPhotoStrip = async (
   layout: LayoutType,
   texts: TextItem[],
   stickers: StickerItem[],
-  showWatermark: boolean = true
+  showWatermark: boolean = true,
+  skipTexts: boolean = false
 ): Promise<void> => {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -67,6 +68,7 @@ export const renderPhotoStrip = async (
   canvas.height = dims.height;
 
   // Clear & Draw BG
+  ctx.clearRect(0, 0, dims.width, dims.height);
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, dims.width, dims.height);
 
@@ -225,16 +227,32 @@ export const renderPhotoStrip = async (
   ctx.restore();
 
   // 4. Draw Texts
-  ctx.save();
-  ctx.filter = 'none';
-  for (const text of texts) {
-    ctx.font = `${text.fontSize * 1.5}px ${text.fontFamily}, sans-serif`;
-    ctx.fillStyle = text.color;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text.content, (text.x / 100) * dims.width, (text.y / 100) * dims.height);
+  if (!skipTexts) {
+    ctx.save();
+    ctx.filter = 'none';
+    for (const text of texts) {
+      ctx.save();
+      ctx.globalAlpha = text.opacity ?? 1.0;
+      
+      // Ensure font is loaded before drawing
+      const fontFamily = text.fontFamily === 'Jakarta Sans' ? 'Plus Jakarta Sans' : text.fontFamily;
+      const fontStyle = `${text.fontSize * 1.5}px "${fontFamily}"`;
+      
+      try {
+        await document.fonts.load(fontStyle);
+      } catch {
+        console.warn("Font load failed:", fontStyle);
+      }
+
+      ctx.font = fontStyle;
+      ctx.fillStyle = text.color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text.content, (text.x / 100) * dims.width, (text.y / 100) * dims.height);
+      ctx.restore();
+    }
+    ctx.restore();
   }
-  ctx.restore();
 
   // 5. Draw Watermark
   if (showWatermark) {

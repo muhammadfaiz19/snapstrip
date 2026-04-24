@@ -5,6 +5,7 @@ import { useEditorStore } from '@/store/useEditorStore';
 import { getLayoutDimensions } from '@/features/canvas-renderer';
 
 import { CanvasImageAdjuster } from './CanvasImageAdjuster';
+import { CanvasTextOverlay } from './CanvasTextOverlay';
 
 export const PhotoStripCanvas = () => {
   const { canvasRef } = useCanvas();
@@ -35,6 +36,8 @@ export const PhotoStripCanvas = () => {
         />
         {/* Interactive Image Adjuster */}
         <CanvasImageAdjuster />
+        {/* Interactive Text Editor */}
+        <CanvasTextOverlay />
       </div>
 
       <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 flex items-center gap-3 text-[9px] font-black text-neutral-400 tracking-[0.3em] uppercase py-2.5 px-6 rounded-full bg-white shadow-xl border border-neutral-100 whitespace-nowrap">

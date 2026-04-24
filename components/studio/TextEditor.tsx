@@ -5,7 +5,8 @@ import { FiPlus, FiTrash2, FiType, FiMaximize, FiMove, FiShield, FiShieldOff } f
 import { motion, AnimatePresence } from 'framer-motion';
 
 const FONTS = [
-  'Inter', 'Outfit', 'Playfair Display', 'Dancing Script', 'Pacifico', 'Bangers', 'Roboto Mono'
+  'Plus Jakarta Sans', 'Inter', 'Playfair Display', 'Bebas Neue', 
+  'Satisfy', 'Montserrat', 'Permanent Marker', 'Space Mono'
 ];
 
 const generateId = (prefix: string) => 
