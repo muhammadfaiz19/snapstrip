@@ -32,6 +32,23 @@ export const getLayoutDimensions = (layout: LayoutType) => {
   return { width, height, slotsCount, cols, slotWidth, slotHeight, paddingX, paddingTop, slotGap };
 };
 
+// Simple image cache to prevent reloading during real-time updates
+const imageCache = new Map<string, HTMLImageElement>();
+
+const loadImage = (src: string): Promise<HTMLImageElement> => {
+  if (imageCache.has(src)) return Promise.resolve(imageCache.get(src)!);
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = src;
+    img.onload = () => {
+      imageCache.set(src, img);
+      resolve(img);
+    };
+    img.onerror = reject;
+  });
+};
+
 export const renderPhotoStrip = async (
   canvas: HTMLCanvasElement,
   images: ImageItem[],
@@ -40,9 +57,10 @@ export const renderPhotoStrip = async (
   layout: LayoutType,
   texts: TextItem[],
   stickers: StickerItem[],
-  showWatermark: boolean = true
+  showWatermark: boolean = true,
+  skipTexts: boolean = false
 ): Promise<void> => {
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   const dims = getLayoutDimensions(layout);
@@ -50,76 +68,182 @@ export const renderPhotoStrip = async (
   canvas.height = dims.height;
 
   // Clear & Draw BG
+  ctx.clearRect(0, 0, dims.width, dims.height);
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, dims.width, dims.height);
 
   const drawFrameBG = () => {
     ctx.save();
+    const w = dims.width, h = dims.height;
+
+    // Helper: fill solid
+    const solid = (c: string) => { ctx.fillStyle = c; ctx.fillRect(0, 0, w, h); };
+    // Helper: linear gradient
+    const grad = (c1: string, c2: string, c3?: string) => {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, c1);
+      if (c3) { g.addColorStop(0.5, c2); g.addColorStop(1, c3); }
+      else { g.addColorStop(1, c2); }
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    };
+    // Helper: polka dots
+    const dots = (bg: string, dotColor: string, spacing: number = 40, radius: number = 3) => {
+      solid(bg);
+      ctx.fillStyle = dotColor;
+      for (let x = 0; x < w; x += spacing) for (let y = 0; y < h; y += spacing) {
+        ctx.beginPath(); ctx.arc(x + spacing/2, y + spacing/2, radius, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+    // Helper: checkerboard
+    const checkers = (bg: string, checkColor: string, size: number = 40) => {
+      solid(bg);
+      ctx.fillStyle = checkColor;
+      for (let x = 0; x < w; x += size * 2) for (let y = 0; y < h; y += size) {
+        ctx.fillRect(x + (y % (size * 2) === 0 ? 0 : size), y, size, size);
+      }
+    };
+    // Helper: horizontal stripes
+    const stripes = (bg: string, stripeColor: string, gap: number = 20, thickness: number = 2) => {
+      solid(bg);
+      ctx.fillStyle = stripeColor;
+      for (let y = 0; y < h; y += gap) {
+        ctx.fillRect(0, y, w, thickness);
+      }
+    };
+
     switch(frame?.id) {
-      case 'minimal-black': ctx.fillStyle = '#171717'; ctx.fillRect(0, 0, dims.width, dims.height); break;
-      case 'soft-gray': ctx.fillStyle = '#f5f5f5'; ctx.fillRect(0, 0, dims.width, dims.height); break;
-      case 'cute-pink': ctx.fillStyle = '#fdf2f8'; ctx.fillRect(0, 0, dims.width, dims.height); break;
-      case 'pastel-blue': ctx.fillStyle = '#eff6ff'; ctx.fillRect(0, 0, dims.width, dims.height); break;
-      case 'lavender': ctx.fillStyle = '#f5f3ff'; ctx.fillRect(0, 0, dims.width, dims.height); break;
-      case 'mint-green': ctx.fillStyle = '#ecfdf5'; ctx.fillRect(0, 0, dims.width, dims.height); break;
-      case 'vintage-paper': ctx.fillStyle = '#fffaf0'; ctx.fillRect(0, 0, dims.width, dims.height); break;
-      case 'sepia-board': ctx.fillStyle = '#dcd0c0'; ctx.fillRect(0, 0, dims.width, dims.height); break;
-      
-      case 'dotted-pink': {
-        ctx.fillStyle = '#fdf2f8'; ctx.fillRect(0, 0, dims.width, dims.height);
-        ctx.fillStyle = '#fbcfe8';
-        for(let x=0; x<dims.width; x+=40) for(let y=0; y<dims.height; y+=40) {
-           ctx.beginPath(); ctx.arc(x+20, y+20, 3, 0, Math.PI*2); ctx.fill();
+      // === MINIMAL ===
+      case 'minimal-black': solid('#171717'); break;
+      case 'soft-gray': solid('#f5f5f5'); break;
+      case 'warm-cream': solid('#faf5ee'); break;
+      case 'slate-modern': solid('#cbd5e1'); break;
+
+      // === CUTE / KAWAII ===
+      case 'cute-pink': solid('#fdf2f8'); break;
+      case 'dotted-pink': dots('#fdf2f8', '#fbcfe8'); break;
+      case 'pastel-blue': solid('#eff6ff'); break;
+      case 'checkered-blue': checkers('#eff6ff', '#dbeafe'); break;
+      case 'lavender': solid('#f5f3ff'); break;
+      case 'dotted-lavender': dots('#f5f3ff', '#c4b5fd'); break;
+      case 'peach-cream': solid('#fff7ed'); break;
+      case 'mint-candy': solid('#ecfdf5'); break;
+      case 'strawberry-milk': solid('#fff1f2'); break;
+      case 'baby-yellow': solid('#fefce8'); break;
+      case 'checkered-pink': checkers('#fdf2f8', '#fce7f3'); break;
+      case 'striped-candy': stripes('#fdf2f8', '#fbcfe8'); break;
+
+      // === COUPLE / ROMANTIC ===
+      case 'rose-gold': grad('#fecdd3', '#fde68a'); break;
+      case 'blush-love': grad('#fbcfe8', '#fda4af'); break;
+      case 'champagne-dream': grad('#fef3c7', '#fde68a'); break;
+      case 'valentine-red': solid('#fff1f2'); break;
+      case 'dotted-heart': dots('#fff1f2', '#fca5a5'); break;
+      case 'twilight-romance': grad('#d8b4fe', '#f9a8d4'); break;
+      case 'golden-love': grad('#fde68a', '#fbbf24'); break;
+
+      // === MASCULINE / BOLD ===
+      case 'dark-steel': grad('#1f2937', '#111827'); break;
+      case 'carbon-fiber': {
+        solid('#262626');
+        ctx.fillStyle = '#303030';
+        for (let x = 0; x < w; x += 10) for (let y = 0; y < h; y += 10) {
+          if ((x + y) % 20 === 0) ctx.fillRect(x, y, 5, 5);
         }
         break;
       }
+      case 'navy-commander': solid('#172554'); break;
+      case 'forest-dark': solid('#022c22'); break;
+      case 'crimson-edge': grad('#7f1d1d', '#450a0a'); break;
+      case 'smoke-black': grad('#404040', '#171717'); break;
+      case 'electric-blue': grad('#1e40af', '#0891b2'); break;
+
+      // === GRADIENTS & PATTERNS ===
+      case 'sunset-blur': grad('#fdba74', '#fb7185'); break;
+      case 'ocean-deep': grad('#22d3ee', '#2563eb'); break;
+      case 'midnight-neon': grad('#312e81', '#9333ea'); break;
+      case 'matcha-latte': grad('#d9f99d', '#34d399'); break;
+      case 'aurora-borealis': grad('#4ade80', '#22d3ee', '#3b82f6'); break;
+      case 'cotton-candy': grad('#f9a8d4', '#c084fc', '#93c5fd'); break;
+      case 'fire-ember': grad('#ef4444', '#f97316', '#fde047'); break;
+      case 'tropical-vibes': grad('#fde047', '#86efac', '#22d3ee'); break;
+      case 'berry-crush': grad('#d946ef', '#7e22ce'); break;
+      case 'peachy-sunset': grad('#fed7aa', '#fecdd3', '#f9a8d4'); break;
+      case 'cosmic-purple': grad('#7c3aed', '#a855f7', '#e879f9'); break;
+
       case 'starry-night': {
-        ctx.fillStyle = '#1e1b4b'; ctx.fillRect(0, 0, dims.width, dims.height);
+        solid('#1e1b4b');
         ctx.fillStyle = '#eef2ff';
-        for(let i=0; i<80; i++) {
-           ctx.beginPath(); ctx.arc(Math.random()*dims.width, Math.random()*dims.height, 1.5, 0, Math.PI*2); ctx.fill();
-        }
-        break;
-      }
-      case 'checkered-blue': {
-        ctx.fillStyle = '#eff6ff'; ctx.fillRect(0, 0, dims.width, dims.height);
-        ctx.fillStyle = '#dbeafe';
-        const size = 40;
-        for(let x=0; x<dims.width; x+=size*2) for(let y=0; y<dims.height; y+=size) {
-           ctx.fillRect(x + (y % (size*2) === 0 ? 0 : size), y, size, size);
+        // Use seeded random for consistent stars
+        for (let i = 0; i < 100; i++) {
+          const px = ((i * 7919 + 1) % 1000) / 1000 * w;
+          const py = ((i * 6271 + 3) % 1000) / 1000 * h;
+          const r = ((i * 3571) % 3) * 0.5 + 1;
+          ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
         }
         break;
       }
 
-      case 'sunset-blur': {
-        const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
-        g.addColorStop(0, '#fdba74'); g.addColorStop(1, '#fb7185');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, dims.width, dims.height);
+      // === NATURE ===
+      case 'sage-green': solid('#e8ede5'); break;
+      case 'earth-tone': solid('#e8ddd0'); break;
+      case 'sky-blue': solid('#e0f2fe'); break;
+      case 'sand-beach': solid('#f5e6d3'); break;
+      case 'forest-green': solid('#dcfce7'); break;
+
+      // === PARTY ===
+      case 'neon-party': {
+        solid('#0a0a0a');
+        // Neon border glow
+        ctx.strokeStyle = '#39ff14';
+        ctx.lineWidth = 6;
+        ctx.shadowColor = '#39ff14';
+        ctx.shadowBlur = 20;
+        ctx.strokeRect(15, 15, w - 30, h - 30);
+        ctx.shadowBlur = 0;
         break;
       }
-      case 'ocean-deep': {
-        const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
-        g.addColorStop(0, '#22d3ee'); g.addColorStop(1, '#2563eb');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, dims.width, dims.height);
+      case 'disco-vibes': grad('#e879f9', '#fde047', '#22d3ee'); break;
+      case 'confetti-white': {
+        solid('#ffffff');
+        const confettiColors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
+        for (let i = 0; i < 60; i++) {
+          const cx = ((i * 8291 + 5) % 1000) / 1000 * w;
+          const cy = ((i * 4729 + 7) % 1000) / 1000 * h;
+          ctx.fillStyle = confettiColors[i % confettiColors.length];
+          ctx.globalAlpha = 0.4;
+          ctx.fillRect(cx, cy, 8, 4);
+        }
+        ctx.globalAlpha = 1;
         break;
       }
-      case 'midnight-neon': {
-        const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
-        g.addColorStop(0, '#312e81'); g.addColorStop(1, '#9333ea');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, dims.width, dims.height);
+      case 'birthday-splash': grad('#f9a8d4', '#fde68a', '#93c5fd'); break;
+
+      // === VINTAGE / RETRO ===
+      case 'vintage-paper': solid('#fffaf0'); break;
+      case 'sepia-board': solid('#dcd0c0'); break;
+      case 'retro-grid': {
+        solid('#1a1a2e');
+        ctx.strokeStyle = '#e91e9c';
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 0.3;
+        for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        ctx.globalAlpha = 1;
         break;
       }
-      case 'matcha-latte': {
-        const g = ctx.createLinearGradient(0, 0, dims.width, dims.height);
-        g.addColorStop(0, '#d9f99d'); g.addColorStop(1, '#34d399');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, dims.width, dims.height);
+      case 'retro-orange': grad('#fed7aa', '#fbbf24'); break;
+      case 'film-strip': {
+        solid('#262626');
+        // Draw film sprocket holes at top and bottom
+        ctx.fillStyle = '#1a1a1a';
+        for (let x = 20; x < w; x += 50) {
+          ctx.fillRect(x, 5, 20, 15);
+          ctx.fillRect(x, h - 20, 20, 15);
+        }
         break;
       }
-      default: ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, dims.width, dims.height);
+
+      default: solid('#ffffff');
     }
     ctx.restore();
   };
@@ -139,32 +263,50 @@ export const renderPhotoStrip = async (
 
     if (images[i]) {
       try {
-        const img = new Image();
-        img.src = images[i].src;
-        await new Promise((resolve) => {
-          img.onload = () => {
-            ctx.save();
-            ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(x, y, dims.slotWidth, dims.slotHeight, 8);
-            else ctx.rect(x, y, dims.slotWidth, dims.slotHeight);
-            ctx.clip();
-            ctx.filter = filterString;
-            const imgRatio = img.width / img.height;
-            const slotRatio = dims.slotWidth / dims.slotHeight;
-            let dw, dh, dx, dy;
-            if (imgRatio > slotRatio) {
-              dh = dims.slotHeight; dw = img.width * (dims.slotHeight / img.height);
-              dx = x - (dw - dims.slotWidth) / 2; dy = y;
-            } else {
-              dw = dims.slotWidth; dh = img.height * (dims.slotWidth / img.width);
-              dx = x; dy = y - (dh - dims.slotHeight) / 2;
-            }
-            ctx.drawImage(img, dx, dy, dw, dh);
-            ctx.restore();
-            resolve(true);
-          };
-          img.onerror = () => resolve(false);
-        });
+        const img = await loadImage(images[i].src);
+        ctx.save();
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, dims.slotWidth, dims.slotHeight, 8);
+        else ctx.rect(x, y, dims.slotWidth, dims.slotHeight);
+        ctx.clip();
+        ctx.filter = filterString;
+
+        const imgRatio = img.width / img.height;
+        const slotRatio = dims.slotWidth / dims.slotHeight;
+        let dw, dh, dx, dy;
+
+        if (imgRatio > slotRatio) {
+          dh = dims.slotHeight;
+          dw = img.width * (dims.slotHeight / img.height);
+          dx = x - (dw - dims.slotWidth) / 2;
+          dy = y;
+        } else {
+          dw = dims.slotWidth;
+          dh = img.height * (dims.slotWidth / img.width);
+          dx = x;
+          dy = y - (dh - dims.slotHeight) / 2;
+        }
+
+        // Apply zoom
+        const zoom = images[i].cropZoom ?? 1.0;
+        const zoomedW = dw * zoom;
+        const zoomedH = dh * zoom;
+
+        // Recalculate center offset after zoom
+        dx = x - (zoomedW - dims.slotWidth) / 2;
+        dy = y - (zoomedH - dims.slotHeight) / 2;
+
+        // Apply pan offset
+        const maxShiftX = (zoomedW - dims.slotWidth) / 2;
+        const maxShiftY = (zoomedH - dims.slotHeight) / 2;
+        const offsetX = images[i].cropOffsetX ?? 0;
+        const offsetY = images[i].cropOffsetY ?? 0;
+
+        dx += (offsetX / 100) * maxShiftX;
+        dy += (offsetY / 100) * maxShiftY;
+
+        ctx.drawImage(img, dx, dy, zoomedW, zoomedH);
+        ctx.restore();
       } catch (err) {
         console.error("Image render fail", err);
       }
@@ -190,16 +332,32 @@ export const renderPhotoStrip = async (
   ctx.restore();
 
   // 4. Draw Texts
-  ctx.save();
-  ctx.filter = 'none';
-  for (const text of texts) {
-    ctx.font = `${text.fontSize * 1.5}px ${text.fontFamily}, sans-serif`;
-    ctx.fillStyle = text.color;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text.content, (text.x / 100) * dims.width, (text.y / 100) * dims.height);
+  if (!skipTexts) {
+    ctx.save();
+    ctx.filter = 'none';
+    for (const text of texts) {
+      ctx.save();
+      ctx.globalAlpha = text.opacity ?? 1.0;
+      
+      // Ensure font is loaded before drawing
+      const fontFamily = text.fontFamily === 'Jakarta Sans' ? 'Plus Jakarta Sans' : text.fontFamily;
+      const fontStyle = `${text.fontSize * 1.5}px "${fontFamily}"`;
+      
+      try {
+        await document.fonts.load(fontStyle);
+      } catch {
+        console.warn("Font load failed:", fontStyle);
+      }
+
+      ctx.font = fontStyle;
+      ctx.fillStyle = text.color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text.content, (text.x / 100) * dims.width, (text.y / 100) * dims.height);
+      ctx.restore();
+    }
+    ctx.restore();
   }
-  ctx.restore();
 
   // 5. Draw Watermark
   if (showWatermark) {
@@ -208,7 +366,12 @@ export const renderPhotoStrip = async (
     ctx.textBaseline = 'bottom';
     
     // Auto-contrast watermark based on frame brightness
-    const darkFrames = ['minimal-black', 'midnight-neon', 'starry-night', 'ocean-deep'];
+    const darkFrames = [
+      'minimal-black', 'midnight-neon', 'starry-night', 'ocean-deep',
+      'dark-steel', 'carbon-fiber', 'navy-commander', 'forest-dark',
+      'crimson-edge', 'smoke-black', 'electric-blue', 'neon-party',
+      'retro-grid', 'film-strip', 'berry-crush', 'cosmic-purple'
+    ];
     const isDarkFrame = darkFrames.includes(frame?.id || '');
     
     // Watermark Text (Subtle Domain)

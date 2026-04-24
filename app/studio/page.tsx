@@ -23,13 +23,13 @@ import { Button } from '@/components/ui/Button';
 import Image from 'next/image';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 
-type Tab = 'upload' | 'camera' | 'filter' | 'frame' | 'layout' | 'text' | 'sticker';
+type Tab = 'upload' | 'camera' | 'filter' | 'frame' | 'layout' | 'text';
 
 function StudioContent() {
   const [activeTab, setActiveTab] = useState<Tab>('upload');
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
-  const { selectedImages, addImage, toggleImageSelection, layoutType } = useEditorStore();
+  const { selectedImages, addImage, toggleImageSelection, layoutType, isAdjusting } = useEditorStore();
   
   const slotsCount = LAYOUTS.find(l => l.id === layoutType)?.slots || 4;
   
@@ -107,11 +107,10 @@ function StudioContent() {
     { id: 'frame', icon: <FiImage />, label: 'Bingkai' },
     { id: 'layout', icon: <FiGrid />, label: 'Layout' },
     { id: 'text', icon: <FiType />, label: 'Teks' },
-    { id: 'sticker', icon: <FiSmile />, label: 'Stiker' },
   ];
 
   return (
-    <div className="h-screen bg-neutral-50 flex flex-col lg:flex-row overflow-hidden font-jakarta">
+    <div className="h-[100dvh] bg-neutral-50 flex flex-col lg:flex-row overflow-hidden font-jakarta">
       {/* Sidebar (Desktop Only) */}
       <aside className="hidden lg:flex w-80 bg-white border-r border-neutral-200 flex-col z-20 shrink-0 h-full">
         <div className="p-6 border-b border-neutral-100 flex items-center justify-between shrink-0">
@@ -161,7 +160,6 @@ function StudioContent() {
               {activeTab === 'frame' && <FrameSelector />}
               {activeTab === 'layout' && <LayoutSelector />}
               {activeTab === 'text' && <TextEditor />}
-              {activeTab === 'sticker' && <StickerPanel />}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -217,7 +215,7 @@ function StudioContent() {
 
         {/* DRAGGABLE VIEWPORT */}
         <motion.div 
-          drag
+          drag={!isAdjusting}
           dragMomentum={false}
           className="absolute inset-0 z-10 flex items-center justify-center cursor-grab active:cursor-grabbing outline-none"
         >
@@ -299,7 +297,6 @@ function StudioContent() {
                 {activeTab === 'frame' && <FrameSelector />}
                 {activeTab === 'layout' && <LayoutSelector />}
                 {activeTab === 'text' && <TextEditor />}
-                {activeTab === 'sticker' && <StickerPanel />}
               </motion.div>
            </AnimatePresence>
         </BottomSheet>

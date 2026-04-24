@@ -3,6 +3,9 @@ export interface ImageItem {
   src: string;        // object URL or data URL
   file?: File;
   name: string;
+  cropOffsetX?: number;
+  cropOffsetY?: number;
+  cropZoom?: number;
 }
 
 export interface TextItem {
@@ -13,6 +16,7 @@ export interface TextItem {
   color: string;
   x: number;
   y: number;
+  opacity?: number;
 }
 
 export interface StickerItem {
@@ -41,7 +45,11 @@ export type FrameCategory =
   | 'retro'
   | 'seasonal'
   | 'gradient'
-  | 'polaroid';
+  | 'polaroid'
+  | 'couple'
+  | 'masculine'
+  | 'nature'
+  | 'party';
 
 export type FilterName =
   | 'none'
@@ -65,4 +73,23 @@ export type FilterName =
   | 'high-key'
   | 'pink-aesthetic'
   | 'lofi-vibes'
-  | 'emerald-haze';
+  | 'emerald-haze'
+  | 'golden-hour'
+  | 'faded-film'
+  | 'tokyo-night'
+  | 'rose-tint'
+  | 'arctic-frost'
+  | 'autumn-warm'
+  | 'chrome-noir'
+  | 'candy-pop'
+  | 'deep-mocha'
+  | 'lavender-haze'
+  | 'sunset-kiss'
+  | 'midnight-drama'
+  | 'fresh-mint'
+  | 'peach-glow'
+  | 'blue-steel'
+  | 'noir-classic'
+  | 'summer-bright'
+  | 'winter-cold'
+  | 'romantic-blur';
