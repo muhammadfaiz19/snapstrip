@@ -17,6 +17,7 @@ export interface TextItem {
   x: number;
   y: number;
   opacity?: number;
+  width?: number;
 }
 
 export interface StickerItem {

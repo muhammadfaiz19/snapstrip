@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { useEditorStore } from '@/store/useEditorStore';
 import { getLayoutDimensions } from '@/features/canvas-renderer';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiCheck, FiRefreshCw, FiMove, FiZoomIn, FiMaximize } from 'react-icons/fi';
+import { FiCheck, FiRefreshCw, FiMove, FiZoomIn, FiMaximize, FiMinus, FiPlus } from 'react-icons/fi';
 
 export const CanvasImageAdjuster = () => {
   const { layoutType, images, selectedImages, updateImageCrop, setIsAdjusting } = useEditorStore();
@@ -24,15 +24,18 @@ export const CanvasImageAdjuster = () => {
       ref={containerRef}
       className="absolute inset-0 z-20 pointer-events-none"
     >
-      {/* Background redup saat edit aktif */}
+      {/* Background overlay saat edit aktif */}
       <AnimatePresence>
         {activeSlotIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/30 z-40 pointer-events-auto"
-            onClick={() => setActiveSlotIndex(null)}
+            className="fixed inset-0 bg-black/40 z-40 pointer-events-auto backdrop-blur-sm"
+            onClick={() => {
+              setActiveSlotIndex(null);
+              setIsAdjusting(false);
+            }}
           />
         )}
       </AnimatePresence>
@@ -69,30 +72,23 @@ export const CanvasImageAdjuster = () => {
                 <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary/40 transition-colors rounded-sm" />
                 <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors" />
                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                   <div className="bg-white/90 backdrop-blur-sm p-1.5 rounded-lg shadow-lg text-primary">
-                      <FiMaximize className="w-3 h-3" />
+                   <div className="bg-white/90 backdrop-blur-sm p-2 rounded-xl shadow-xl text-primary">
+                      <FiMaximize className="w-4 h-4" />
                    </div>
                 </div>
               </button>
             ) : (
               <motion.div
-                initial={{ scale: 0.98, opacity: 0 }}
+                initial={{ scale: 0.95, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 className="absolute inset-0"
               >
                 {/* Border aktif */}
-                <div className="absolute inset-0 border-4 border-primary rounded-sm pointer-events-none z-10 shadow-2xl" />
+                <div className="absolute inset-0 border-4 border-primary rounded-sm pointer-events-none z-10 shadow-[0_0_40px_rgba(124,58,237,0.4)] ring-[2000px] ring-black/20" />
                 
                 {/* Interaction Surface (Pan & Pinch) */}
                 <div
                   className="absolute inset-0 touch-none cursor-move overflow-visible"
-                  onWheel={(e) => {
-                    e.stopPropagation();
-                    const delta = e.deltaY > 0 ? -0.1 : 0.1;
-                    updateImageCrop(image.id, {
-                      cropZoom: Math.max(1, Math.min(3, (image.cropZoom ?? 1) + delta))
-                    });
-                  }}
                   onPointerDown={(e) => {
                     e.stopPropagation();
                     (e.target as HTMLElement).setPointerCapture(e.pointerId);
@@ -118,15 +114,15 @@ export const CanvasImageAdjuster = () => {
                         const currentDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
                         const ratio = currentDist / initialDist.current;
                         updateImageCrop(image.id, {
-                          cropZoom: Math.max(1, Math.min(3, initialZoom.current * ratio))
+                          cropZoom: Math.max(1, Math.min(4, initialZoom.current * ratio))
                         });
                       } else if (activePointers.current.size === 1) {
                         // Single Finger Pan
                         const dx = (moveEvent.clientX - startX) * 0.7;
                         const dy = (moveEvent.clientY - startY) * 0.7;
                         updateImageCrop(image.id, {
-                          cropOffsetX: Math.max(-100, Math.min(100, initialOffsetX + dx)),
-                          cropOffsetY: Math.max(-100, Math.min(100, initialOffsetY + dy)),
+                          cropOffsetX: Math.max(-150, Math.min(150, initialOffsetX + dx)),
+                          cropOffsetY: Math.max(-150, Math.min(150, initialOffsetY + dy)),
                         });
                       }
                     };
@@ -146,46 +142,63 @@ export const CanvasImageAdjuster = () => {
                     window.addEventListener('pointerup', onUp);
                   }}
                 >
-                  {/* Feedback Visual */}
-                  <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
-                  
-                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none opacity-20">
-                     <FiMove className="w-10 h-10 text-white" />
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
+                     <FiMove className="w-12 h-12 text-white" />
                   </div>
                 </div>
 
-                {/* Tombol Kontrol (Kembali ke luar foto) */}
-                <div className="absolute -top-14 left-0 right-0 flex items-center justify-between pointer-events-none">
-                  <button
-                    onClick={(e) => { 
-                      e.stopPropagation(); 
-                      setActiveSlotIndex(null); 
-                      setIsAdjusting(false);
-                    }}
-                    className="pointer-events-auto bg-primary text-white px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-2xl flex items-center gap-2 active:scale-90 transition-all"
-                  >
-                    <FiCheck className="w-4 h-4" />
-                    Selesai
-                  </button>
+                {/* MODAL CONTROLS - FIXED AT BOTTOM ON MOBILE */}
+                <div className="fixed bottom-10 left-1/2 -translate-x-1/2 w-[90vw] max-w-lg z-[60] pointer-events-auto lg:absolute lg:bottom-auto lg:top-full lg:mt-10 lg:w-max lg:-translate-x-0 lg:left-0 lg:right-0 lg:flex lg:justify-center">
+                  <div className="bg-white/95 backdrop-blur-3xl border border-neutral-100 shadow-[0_30px_70px_rgba(0,0,0,0.3)] rounded-[2.5rem] p-4 flex flex-col sm:flex-row items-center gap-4">
+                    
+                    {/* Zoom Control Group */}
+                    <div className="flex items-center gap-2 bg-neutral-50 rounded-2xl p-2 w-full sm:w-auto">
+                      <button 
+                        onClick={() => updateImageCrop(image.id, { cropZoom: Math.max(1, (image.cropZoom ?? 1) - 0.2) })}
+                        className="w-12 h-12 flex items-center justify-center hover:bg-white hover:shadow-sm rounded-xl text-neutral-600 transition-all active:scale-75"
+                      >
+                        <FiMinus className="w-5 h-5" />
+                      </button>
+                      <div className="flex flex-col items-center px-4 min-w-[60px]">
+                        <span className="text-[14px] font-black text-primary leading-none">{(image.cropZoom ?? 1).toFixed(1)}x</span>
+                        <span className="text-[8px] font-black uppercase text-neutral-400 mt-1">ZOOM</span>
+                      </div>
+                      <button 
+                        onClick={() => updateImageCrop(image.id, { cropZoom: Math.min(4, (image.cropZoom ?? 1) + 0.2) })}
+                        className="w-12 h-12 flex items-center justify-center hover:bg-white hover:shadow-sm rounded-xl text-neutral-600 transition-all active:scale-75"
+                      >
+                        <FiPlus className="w-5 h-5" />
+                      </button>
+                    </div>
 
-                  <div className="flex gap-2">
-                    <button
-                      onClick={(e) => { e.stopPropagation(); updateImageCrop(image.id, { cropOffsetX: 0, cropOffsetY: 0, cropZoom: 1 }); }}
-                      className="pointer-events-auto bg-white text-neutral-500 p-2.5 rounded-full shadow-2xl active:scale-90 transition-all"
-                    >
-                      <FiRefreshCw className="w-4 h-4" />
-                    </button>
+                    <div className="w-px h-10 bg-neutral-100 hidden sm:block" />
+                    
+                    {/* Actions Group */}
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                      <button
+                        onClick={(e) => { 
+                          e.stopPropagation(); 
+                          updateImageCrop(image.id, { cropOffsetX: 0, cropOffsetY: 0, cropZoom: 1 });
+                        }}
+                        className="w-14 h-14 flex items-center justify-center bg-neutral-50 text-neutral-500 rounded-2xl transition-all active:rotate-180 duration-500"
+                        title="Reset"
+                      >
+                        <FiRefreshCw className="w-5 h-5" />
+                      </button>
+                      <button
+                        onClick={(e) => { 
+                          e.stopPropagation(); 
+                          setActiveSlotIndex(null); 
+                          setIsAdjusting(false);
+                        }}
+                        className="flex-1 sm:flex-none h-14 px-10 flex items-center justify-center bg-primary text-white rounded-2xl shadow-xl shadow-primary/30 font-black tracking-widest text-xs uppercase"
+                      >
+                        <FiCheck className="w-5 h-5 mr-2" />
+                        Selesai
+                      </button>
+                    </div>
                   </div>
                 </div>
-
-                {/* Zoom Badge (Bottom outside) */}
-                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2">
-                   <div className="bg-primary/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black text-white shadow-xl flex items-center gap-2">
-                      <FiZoomIn className="w-3 h-3" />
-                      {image.cropZoom?.toFixed(1)}x
-                   </div>
-                </div>
-
               </motion.div>
             )}
           </div>
