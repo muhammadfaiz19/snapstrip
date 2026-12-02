@@ -33,7 +33,7 @@ export const StudioWizard = () => {
   const camera = useCameraContext();
   const {
     currentStep, setCurrentStep, captureSource,
-    layoutType, selectedImages,
+    layoutType, selectedImages, isAdjusting,
   } = useEditorStore();
 
   const stageRef = useRef<HTMLElement>(null);
@@ -375,9 +375,13 @@ export const StudioWizard = () => {
         </aside>
       </div>
 
-      {/* ===== Mobile Bottom Panel (peek / open) ===== */}
+      {/* ===== Mobile Bottom Panel (peek / open) =====
+          Sembunyi sementara saat mode adjust foto — panel peek (z-40, tinggi ~110px)
+          dulu menutup toolbar adjuster (bottom-10) sehingga tombol Selesai tidak terlihat. */}
       <section
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-neutral-100 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.08)] flex flex-col"
+        className={`lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-neutral-100 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.08)] flex flex-col transition-transform duration-300 ease-out ${
+          isAdjusting ? 'translate-y-full pointer-events-none' : 'translate-y-0'
+        }`}
         style={{ maxHeight: panel === 'open' ? '52vh' : 'auto' }}
       >
         <button

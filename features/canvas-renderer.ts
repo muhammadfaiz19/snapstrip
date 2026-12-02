@@ -50,6 +50,44 @@ const loadImage = (src: string): Promise<HTMLImageElement> => {
   });
 };
 
+/**
+ * Cover-fit satu foto ke slot + zoom, mengembalikan ukuran gambar final
+ * dan batas geser (maxShift) per sumbu. Satu sumber kebenaran untuk
+ * renderer & adjuster supaya clamp-nya konsisten.
+ */
+export const computeImageCover = (
+  imgWidth: number,
+  imgHeight: number,
+  slotWidth: number,
+  slotHeight: number,
+  zoom: number
+) => {
+  const imgRatio = imgWidth / imgHeight;
+  const slotRatio = slotWidth / slotHeight;
+  const dw = imgRatio > slotRatio ? imgWidth * (slotHeight / imgHeight) : slotWidth;
+  const dh = imgRatio > slotRatio ? slotHeight : imgHeight * (slotWidth / imgWidth);
+  const zoomedW = dw * zoom;
+  const zoomedH = dh * zoom;
+  return {
+    zoomedW,
+    zoomedH,
+    maxShiftX: (zoomedW - slotWidth) / 2,
+    maxShiftY: (zoomedH - slotHeight) / 2,
+  };
+};
+
+/** Natural size gambar dari cache renderer (tanpa reload). */
+export const getImageNaturalSize = async (
+  src: string
+): Promise<{ width: number; height: number }> => {
+  const img = await loadImage(src);
+  return { width: img.width, height: img.height };
+};
+
+/** Clamp offset persen adjuster ke [-100, 100] (100 = tepi sejajar slot). */
+export const clampCropOffset = (value: number): number =>
+  Math.max(-100, Math.min(100, value));
+
 // Bentuk path slot sesuai gaya frame katalog (fallback rounded rect).
 const buildSlotPath = (
   ctx: CanvasRenderingContext2D,
@@ -341,39 +379,27 @@ export const renderPhotoStrip = async (
         ctx.clip();
         ctx.filter = filterString;
 
-        const imgRatio = img.width / img.height;
-        const slotRatio = dims.slotWidth / dims.slotHeight;
-        let dw, dh, dx, dy;
-
-        if (imgRatio > slotRatio) {
-          dh = dims.slotHeight;
-          dw = img.width * (dims.slotHeight / img.height);
-          dx = x - (dw - dims.slotWidth) / 2;
-          dy = y;
-        } else {
-          dw = dims.slotWidth;
-          dh = img.height * (dims.slotWidth / img.width);
-          dx = x;
-          dy = y - (dh - dims.slotHeight) / 2;
-        }
-
-        // Apply zoom
+        // Cover-fit + zoom (satu sumber kebenaran bersama adjuster)
         const zoom = images[i].cropZoom ?? 1.0;
-        const zoomedW = dw * zoom;
-        const zoomedH = dh * zoom;
+        const { zoomedW, zoomedH, maxShiftX, maxShiftY } = computeImageCover(
+          img.width,
+          img.height,
+          dims.slotWidth,
+          dims.slotHeight,
+          zoom
+        );
 
-        // Recalculate center offset after zoom
-        dx = x - (zoomedW - dims.slotWidth) / 2;
-        dy = y - (zoomedH - dims.slotHeight) / 2;
+        // Posisi awal: gambar di-center ke slot
+        let dx = x - maxShiftX;
+        let dy = y - maxShiftY;
 
-        // Apply pan offset
-        const maxShiftX = (zoomedW - dims.slotWidth) / 2;
-        const maxShiftY = (zoomedH - dims.slotHeight) / 2;
-        const offsetX = images[i].cropOffsetX ?? 0;
-        const offsetY = images[i].cropOffsetY ?? 0;
+        // Pan offset — clamp ke [-1, 1] supaya tepi gambar tidak pernah
+        // melewati slot (offset > 100 akan bikin celah kosong = bug kepotong)
+        const offsetX = clampCropOffset(images[i].cropOffsetX ?? 0) / 100;
+        const offsetY = clampCropOffset(images[i].cropOffsetY ?? 0) / 100;
 
-        dx += (offsetX / 100) * maxShiftX;
-        dy += (offsetY / 100) * maxShiftY;
+        dx += offsetX * maxShiftX;
+        dy += offsetY * maxShiftY;
 
         ctx.drawImage(img, dx, dy, zoomedW, zoomedH);
 
