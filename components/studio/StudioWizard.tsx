@@ -98,11 +98,6 @@ export const StudioWizard = () => {
     resetView();
   }, [layoutType, resetView]);
 
-  // Panel kembali ke peek tiap ganti step.
-  useEffect(() => {
-    setPanel('peek');
-  }, [currentStep]);
-
   // Nyalakan kamera otomatis saat masuk step kamera, matikan saat keluar.
   useEffect(() => {
     if (isCameraStep && camera.status === 'idle') {
@@ -396,22 +391,25 @@ export const StudioWizard = () => {
           </span>
         </button>
 
-        <AnimatePresence initial={false}>
-          {panel === 'open' && (
-            <motion.div
-              key="content"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-              className="overflow-hidden"
-            >
-              <div className="overflow-y-auto no-scrollbar px-5 pb-3" style={{ maxHeight: 'calc(52vh - 140px)' }}>
-                {renderStepContent()}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Konten selalu ter-mount (hanya tinggi 0 saat peek) agar sesi kamera / state tidak mati */}
+        <motion.div
+          key="content"
+          initial={false}
+          animate={{
+            height: panel === 'open' ? 'auto' : 0,
+            opacity: panel === 'open' ? 1 : 0,
+          }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
+          className="overflow-hidden"
+          aria-hidden={panel !== 'open'}
+        >
+          <div
+            className="overflow-y-auto no-scrollbar px-5 pb-3"
+            style={{ maxHeight: 'calc(52vh - 140px)', pointerEvents: panel === 'open' ? 'auto' : 'none' }}
+          >
+            {renderStepContent()}
+          </div>
+        </motion.div>
 
         <div className="p-4 border-t border-neutral-100 bg-white shrink-0 safe-area-bottom">
           {renderNav()}
