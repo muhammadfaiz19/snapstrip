@@ -4,6 +4,7 @@ import { FRAMES } from '@/lib/constants';
 import { FrameCategory, FrameItem, CatalogFrameData } from '@/types';
 import { useEditorStore } from '@/store/useEditorStore';
 import { drawCatalogBackground } from '@/features/catalog-frame';
+import { ScrollRow } from '@/components/ui/ScrollRow';
 
 const CATEGORY_LABELS: Record<FrameCategory, { label: string }> = {
   minimal: { label: 'Minimalis' },
@@ -80,8 +81,8 @@ export const FrameSelector = () => {
         <p className="text-xs text-neutral-400">Personalisasi tema strip fotomu</p>
       </div>
 
-      {/* Category Pills - scroll native */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-1">
+      {/* Category Pills - scroll native + drag/wheel/panah */}
+      <ScrollRow>
         <button
           onClick={() => setActiveCategory(null)}
           className={`px-4 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-wider whitespace-nowrap transition-all shrink-0 active:scale-95 ${
@@ -101,7 +102,7 @@ export const FrameSelector = () => {
             {CATEGORY_LABELS[cat as FrameCategory]?.label || cat}
           </button>
         ))}
-      </div>
+      </ScrollRow>
 
       {/* Frames Grid */}
       <AnimatePresence mode="wait">

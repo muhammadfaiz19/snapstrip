@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEditorStore } from '@/store/useEditorStore';
 import { FILTERS } from '@/lib/constants';
+import { ScrollRow } from '@/components/ui/ScrollRow';
 
 const FILTER_CATEGORIES = [
   { id: 'all', label: 'Semua' },
@@ -49,8 +50,8 @@ export const FilterPanel = () => {
         <p className="text-xs text-neutral-400">{FILTERS.length} filter tersedia</p>
       </div>
 
-      {/* Category Pills - scroll native */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-1">
+      {/* Category Pills - scroll native + drag/wheel/panah */}
+      <ScrollRow>
         {FILTER_CATEGORIES.map((cat) => (
           <button
             key={cat.id}
@@ -64,7 +65,7 @@ export const FilterPanel = () => {
             {cat.label}
           </button>
         ))}
-      </div>
+      </ScrollRow>
 
       {/* Filters Grid */}
       <AnimatePresence mode="wait">
