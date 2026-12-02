@@ -181,7 +181,7 @@ export const useCamera = () => {
   const performCapture = useCallback((): string | null => {
     setIsCounting(false);
     setShowFlash(true);
-    setTimeout(() => setShowFlash(false), 200);
+    setTimeout(() => setShowFlash(false), 150);
     
     if (videoRef.current && streamRef.current) {
       const canvas = document.createElement('canvas');
@@ -199,8 +199,9 @@ export const useCamera = () => {
         }
         ctx.drawImage(videoRef.current, 0, 0);
         
+        // Konfirmasi singkat saja agar tidak menumpuk dengan countdown berikutnya.
         setShowSuccess(true);
-        setTimeout(() => setShowSuccess(false), 2000);
+        setTimeout(() => setShowSuccess(false), 600);
         
         return canvas.toDataURL('image/png');
       }

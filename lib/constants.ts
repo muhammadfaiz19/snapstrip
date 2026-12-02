@@ -166,3 +166,14 @@ export const LAYOUTS = [
   { id: 'grid-3x2', label: 'Grid Landscape (3x2)', slots: 6, description: 'Tiga kolom, dua baris' },
   { id: 'wide-strip-3', label: 'Strip Lebar', slots: 3, description: 'Layout lebih lebar untuk kesan landscape' },
 ];
+
+/** Urutan langkah wizard studio (berurutan, tidak boleh loncat sembarang). */
+export const STUDIO_STEPS = [
+  { id: 'layout', label: 'Layout', title: 'Pilih Layout', description: 'Mau berapa foto?' },
+  { id: 'source', label: 'Sumber', title: 'Pilih Sumber Foto', description: 'Upload atau kamera?' },
+  { id: 'capture', label: 'Isi Foto', title: 'Ambil Foto', description: 'Isi sesuai jumlah slot' },
+  { id: 'review', label: 'Review', title: 'Cek & Retake', description: 'Sudah pas belum?' },
+  { id: 'style', label: 'Style', title: 'Bingkai & Filter', description: 'Sentuhan akhir' },
+] as const;
+
+export const STUDIO_STEP_COUNT = STUDIO_STEPS.length;

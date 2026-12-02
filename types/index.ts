@@ -38,6 +38,12 @@ export interface FrameItem {
 
 export type LayoutType = '1-photo' | '2-photo' | '3-photo' | '4-photo' | '6-photo-strip' | 'grid-2x2' | 'grid-2x3' | 'grid-3x2' | 'wide-strip-3';
 
+/** Sumber foto untuk sesi studio. Satu jenis per sesi. */
+export type CaptureSource = 'upload' | 'camera';
+
+/** Tahapan wizard studio, berurutan. */
+export type StudioStep = 'layout' | 'source' | 'capture' | 'review' | 'style';
+
 export type FrameCategory =
   | 'minimal'
   | 'cute'

@@ -15,9 +15,11 @@ const generateId = (prefix: string) =>
 
 interface CameraCaptureProps {
   variant?: 'default' | 'fullscreen' | 'controls';
+  /** Dipanggil setelah foto berhasil ditambahkan, dengan id foto baru. */
+  onPhotoAdded?: (id: string) => void;
 }
 
-export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
+export const CameraCapture = ({ variant = 'default', onPhotoAdded }: CameraCaptureProps) => {
   const camera = useCameraContext();
 
   const { 
@@ -35,12 +37,14 @@ export const CameraCapture = ({ variant = 'default' }: CameraCaptureProps) => {
     setLastPhoto(photo);
     setTimeout(() => setLastPhoto(null), 3000);
 
+    const id = generateId('snap');
     addImage({
-      id: generateId('snap'),
+      id,
       src: photo,
       name: `Snap ${new Date().toLocaleTimeString()}`,
     });
-  }, [addImage]);
+    onPhotoAdded?.(id);
+  }, [addImage, onPhotoAdded]);
 
   const onCaptureClick = () => {
     handleCaptureClick(onCaptureSuccess);

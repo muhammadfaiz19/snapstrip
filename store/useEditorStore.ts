@@ -1,7 +1,13 @@
 import { create } from 'zustand';
-import { ImageItem, TextItem, StickerItem, FrameItem, LayoutType } from '@/types';
+import { ImageItem, TextItem, StickerItem, FrameItem, LayoutType, CaptureSource } from '@/types';
 
 interface EditorState {
+  // Wizard flow
+  currentStep: number;
+  setCurrentStep: (step: number) => void;
+  captureSource: CaptureSource;
+  setCaptureSource: (source: CaptureSource) => void;
+
   // Images
   images: ImageItem[];
   selectedImages: string[];
@@ -50,6 +56,8 @@ interface EditorState {
 }
 
 export const useEditorStore = create<EditorState>((set) => ({
+  currentStep: 0,
+  captureSource: 'upload',
   images: [],
   selectedImages: [],
   selectedFilter: 'none',
@@ -121,7 +129,12 @@ export const useEditorStore = create<EditorState>((set) => ({
   setShowWatermark: (show) => set({ showWatermark: show }),
   setIsAdjusting: (isAdjusting) => set({ isAdjusting }),
 
+  setCurrentStep: (step) => set({ currentStep: step }),
+  setCaptureSource: (source) => set({ captureSource: source }),
+
   resetEditor: () => set({
+    currentStep: 0,
+    captureSource: 'upload',
     images: [],
     selectedImages: [],
     selectedFilter: 'none',
