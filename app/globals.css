@@ -25,6 +25,18 @@
   --foreground: var(--color-neutral-900);
 }
 
+/* Navigasi anchor navbar (Fitur · Cara Kerja · Traktir) merangkak halus — bukan lompat */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hormati user yang minta reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -79,3 +91,4 @@ body {
   --canvas-bg: #ffffff;
   --canvas-shadow: 0 10px 40px rgba(124, 58, 237, 0.15);
 }
+

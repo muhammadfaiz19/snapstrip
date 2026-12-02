@@ -5,12 +5,14 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
 import { FiCheck, FiCoffee } from 'react-icons/fi';
-import { TREAT_AMOUNTS, QRIS_SRC, QRIS_ALT } from '@/lib/treat';
+import { QrisCard } from '@/components/treat/QrisCard';
+import { TreatAmountPicker } from '@/components/treat/TreatAmountPicker';
 
 export const TreatSection = () => {
   const [thanked, setThanked] = useState(false);
+  // Nominal dipilih user → QRIS diregenerasi dengan field 54 (langsung segitu saat scan)
+  const [amount, setAmount] = useState<number | null>(null);
 
   return (
     <section id="traktir" className="relative py-24 sm:py-32 px-6 bg-neutral-50 overflow-hidden">
@@ -42,21 +44,13 @@ export const TreatSection = () => {
             biar server tetap nyala &amp; fitur baru terus rilis.
           </p>
 
-          {/* Saran nominal — hiasan informatif, QRIS bebas isi berapa */}
-          <div className="mt-7 flex flex-wrap gap-3">
-            {TREAT_AMOUNTS.map((item) => (
-              <div
-                key={item.amount}
-                className="rounded-2xl border border-neutral-200 bg-neutral-50 px-4 py-3 transition-colors hover:border-primary/40 hover:bg-primary/5"
-              >
-                <div className="text-sm font-black text-neutral-900">{item.amount}</div>
-                <div className="text-xs font-medium text-neutral-500">{item.treat}</div>
-              </div>
-            ))}
+          {/* Nominal interaktif — preset/custom langsung mengubah QRIS di sebelah */}
+          <div className="mt-7">
+            <TreatAmountPicker amount={amount} onChange={setAmount} />
           </div>
 
           <p className="mt-4 text-xs text-neutral-400 font-medium">
-            Bebas mau berapa aja. QRIS-nya nggak ngejudge. 🙂
+            Klik nominalnya, pas discan langsung segitu. Mau beda? Ketik di "Rp lain". 🙂
           </p>
 
           {/* Micro-interaction: feedback thank-you */}
@@ -106,19 +100,12 @@ export const TreatSection = () => {
             className="group relative w-full max-w-[340px] rounded-[32px] bg-linear-to-br from-primary/8 to-accent/8 p-4 sm:p-5 ring-1 ring-neutral-200 shadow-xl"
           >
             {/* Badge "kartu kasir" */}
-            <div className="absolute -top-3 -right-3 rotate-6 bg-neutral-900 text-white text-[10px] font-black uppercase tracking-[0.18em] px-3 py-2 rounded-xl shadow-lg">
+            <div className="absolute -top-3 -right-3 rotate-6 bg-neutral-900 text-white text-[10px] font-black uppercase tracking-[0.18em] px-3 py-2 rounded-xl shadow-lg z-10">
               Scan Me
             </div>
 
-            <Image
-              src={QRIS_SRC}
-              alt={QRIS_ALT}
-              width={1136}
-              height={1600}
-              unoptimized
-              className="w-full h-auto rounded-2xl shadow-lg bg-white"
-              priority={false}
-            />
+            {/* QRIS dinamis: klik → diperbesar + unduh, nominal ikut state section */}
+            <QrisCard amount={amount} onAmountChange={setAmount} variant="card" />
           </motion.div>
 
           <p className="text-center md:text-right text-xs font-medium text-neutral-500">
