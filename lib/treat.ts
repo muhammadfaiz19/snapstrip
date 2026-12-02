@@ -19,7 +19,7 @@ export const QRIS_ALT = 'QRIS SnapStrip — scan untuk traktir creator';
 /** Preset nominal (nilai numerik) — dipakai TreatSection & TreatPrompt. */
 export const TREAT_AMOUNTS = [
   { value: 5000, label: 'Rp5.000', treat: '1 kopi ☕' },
-  { value: 10000, label: 'Rp10.000', treat: 'segepok boba 🧋' },
+  { value: 10000, label: 'Rp10.000', treat: 'bakso semangkok 🍲' },
   { value: 25000, label: 'Rp25.000', treat: 'nasi padang komplit 🍜' },
 ] as const;
 
