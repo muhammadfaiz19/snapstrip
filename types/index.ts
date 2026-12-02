@@ -34,6 +34,29 @@ export interface FrameItem {
   category: FrameCategory;
   src: string;         // path to PNG in /public/frames/
   thumbnail: string;
+  /** Data frame katalog (renderer prosedural). */
+  catalog?: CatalogFrameData;
+  /** Frame warna custom (user pilih warna sendiri). */
+  customColor?: string;
+  /** Latar gelap (untuk auto-contrast watermark). */
+  isDark?: boolean;
+}
+
+/** Data satu frame dari katalog prosedural. */
+export interface CatalogFrameData {
+  category: number;
+  name: string;
+  c1: string;
+  c2: string;
+  pattern: string;
+  patternColor: string;
+  shape: string;
+  slots: number;
+  borderColor: string;
+  textColor: string;
+  title: string;
+  decorations: string;
+  font: 'h' | 's' | 'm';
 }
 
 export type LayoutType = '1-photo' | '2-photo' | '3-photo' | '4-photo' | '6-photo-strip' | 'grid-2x2' | 'grid-2x3' | 'grid-3x2' | 'wide-strip-3';

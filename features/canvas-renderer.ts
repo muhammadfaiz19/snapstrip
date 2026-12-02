@@ -1,5 +1,6 @@
 import { ImageItem, TextItem, StickerItem, FrameItem, LayoutType } from '@/types';
 import { FILTERS } from '@/lib/constants';
+import { drawCatalogBackground } from '@/features/catalog-frame';
 
 export const getLayoutDimensions = (layout: LayoutType) => {
   const paddingX = 40;
@@ -49,6 +50,63 @@ const loadImage = (src: string): Promise<HTMLImageElement> => {
   });
 };
 
+// Bentuk path slot sesuai gaya frame katalog (fallback rounded rect).
+const buildSlotPath = (
+  ctx: CanvasRenderingContext2D,
+  shape: string | undefined,
+  x: number,
+  y: number,
+  w: number,
+  h: number
+) => {
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  const radius = 12;
+  ctx.beginPath();
+  // Bentuk non-persegi hanya dipakai untuk slot yang cukup "kotak"
+  // agar foto pada layout lebar tidak terpotong berlebihan.
+  const compact = w / h < 1.2;
+  if (compact && shape === 'circle') {
+    ctx.arc(cx, cy, Math.min(w, h) / 2, 0, Math.PI * 2);
+  } else if (compact && shape === 'oval') {
+    ctx.ellipse(cx, cy, w / 2, h / 2, 0, 0, Math.PI * 2);
+  } else if (compact && shape === 'arch') {
+    ctx.moveTo(x, y + h);
+    ctx.lineTo(x, y + w / 2);
+    ctx.arc(cx, y + w / 2, w / 2, Math.PI, 0);
+    ctx.lineTo(x + w, y + h);
+    ctx.closePath();
+  } else if (compact && (shape === 'cut' || shape === 'torn')) {
+    const c = Math.min(24, w / 6);
+    ctx.moveTo(x + c, y);
+    ctx.lineTo(x + w - c, y);
+    ctx.lineTo(x + w, y + c);
+    ctx.lineTo(x + w, y + h - c);
+    ctx.lineTo(x + w - c, y + h);
+    ctx.lineTo(x + c, y + h);
+    ctx.lineTo(x, y + h - c);
+    ctx.lineTo(x, y + c);
+    ctx.closePath();
+  } else if (compact && shape === 'heart') {
+    const s = Math.min(w, h * 1.15);
+    const hx = cx - s / 2;
+    const hy = cy - s * 0.43;
+    const hw = s;
+    const hh = s * 0.86;
+    ctx.moveTo(cx, hy + hh);
+    ctx.bezierCurveTo(hx - hw * 0.1, hy + hh * 0.55, hx + hw * 0.02, hy - hh * 0.05, cx, hy + hh * 0.28);
+    ctx.bezierCurveTo(hx + hw * 0.98, hy - hh * 0.05, hx + hw * 1.1, hy + hh * 0.55, cx, hy + hh);
+    ctx.closePath();
+  } else if (shape === 'round') {
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, Math.min(28, w / 6));
+    else ctx.rect(x, y, w, h);
+  } else if (ctx.roundRect) {
+    ctx.roundRect(x, y, w, h, radius);
+  } else {
+    ctx.rect(x, y, w, h);
+  }
+};
+
 export const renderPhotoStrip = async (
   canvas: HTMLCanvasElement,
   images: ImageItem[],
@@ -66,6 +124,8 @@ export const renderPhotoStrip = async (
   const dims = getLayoutDimensions(layout);
   canvas.width = dims.width;
   canvas.height = dims.height;
+  const photoBottom = dims.paddingTop + Math.ceil(dims.slotsCount / dims.cols) * dims.slotHeight + (Math.ceil(dims.slotsCount / dims.cols) - 1) * dims.slotGap;
+  const catalogArea = { top: dims.paddingTop, photoBottom };
 
   // Clear & Draw BG
   ctx.clearRect(0, 0, dims.width, dims.height);
@@ -110,6 +170,18 @@ export const renderPhotoStrip = async (
         ctx.fillRect(0, y, w, thickness);
       }
     };
+
+    // Frame katalog prosedural (latar bertema) atau warna custom.
+    if (frame?.catalog) {
+      drawCatalogBackground(ctx, frame.catalog, w, h, catalogArea);
+      ctx.restore();
+      return;
+    }
+    if (frame?.id === 'custom-color') {
+      solid(frame.customColor || '#f5f0ff');
+      ctx.restore();
+      return;
+    }
 
     switch(frame?.id) {
       // === MINIMAL ===
@@ -259,15 +331,13 @@ export const renderPhotoStrip = async (
     const y = dims.paddingTop + (row * (dims.slotHeight + dims.slotGap));
     
     ctx.fillStyle = 'rgba(0,0,0,0.05)';
-    ctx.fillRect(x, y, dims.slotWidth, dims.slotHeight);
+    if (!frame?.catalog) ctx.fillRect(x, y, dims.slotWidth, dims.slotHeight);
 
     if (images[i]) {
       try {
         const img = await loadImage(images[i].src);
         ctx.save();
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(x, y, dims.slotWidth, dims.slotHeight, 8);
-        else ctx.rect(x, y, dims.slotWidth, dims.slotHeight);
+        buildSlotPath(ctx, frame?.catalog?.shape, x, y, dims.slotWidth, dims.slotHeight);
         ctx.clip();
         ctx.filter = filterString;
 
@@ -367,6 +437,23 @@ export const renderPhotoStrip = async (
     }
   }
 
+  // 2b. Border slot mengikuti warna bingkai katalog
+  if (frame?.catalog) {
+    ctx.save();
+    ctx.filter = 'none';
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = frame.catalog.borderColor;
+    for (let i = 0; i < dims.slotsCount; i++) {
+      const col = i % dims.cols;
+      const row = Math.floor(i / dims.cols);
+      const x = dims.paddingX + col * (dims.slotWidth + dims.slotGap);
+      const y = dims.paddingTop + row * (dims.slotHeight + dims.slotGap);
+      buildSlotPath(ctx, frame.catalog.shape, x, y, dims.slotWidth, dims.slotHeight);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   // 3. Draw Stickers (isolated from filters)
   ctx.save();
   ctx.filter = 'none';
@@ -426,7 +513,7 @@ export const renderPhotoStrip = async (
       'crimson-edge', 'smoke-black', 'electric-blue', 'neon-party',
       'retro-grid', 'film-strip', 'berry-crush', 'cosmic-purple'
     ];
-    const isDarkFrame = darkFrames.includes(frame?.id || '');
+    const isDarkFrame = frame?.isDark ?? darkFrames.includes(frame?.id || '');
     
     // Watermark Text (Subtle Domain)
     ctx.font = '500 18px Inter, sans-serif';

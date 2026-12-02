@@ -1,4 +1,5 @@
-import { FilterName, FrameItem } from '@/types';
+import { FilterName, FrameItem, FrameCategory } from '@/types';
+import { CATALOG_FRAMES, isCatalogDark } from '@/lib/frame-catalog';
 
 export const FILTERS: { name: FilterName; label: string; filter: string }[] = [
   // === NATURAL / BASIC ===
@@ -78,24 +79,13 @@ export const FILTERS: { name: FilterName; label: string; filter: string }[] = [
 ];
 
 export const FRAMES: FrameItem[] = [
-  // === MINIMAL ===
-  { id: 'minimal-white', name: 'Putih Polos', category: 'minimal', src: '', thumbnail: 'bg-white border-neutral-200' },
-  { id: 'minimal-black', name: 'Hitam Pekat', category: 'minimal', src: '', thumbnail: 'bg-neutral-900 border-black' },
-  { id: 'soft-gray', name: 'Abu Lembut', category: 'minimal', src: '', thumbnail: 'bg-neutral-100 border-neutral-300' },
-  { id: 'warm-cream', name: 'Krim Hangat', category: 'minimal', src: '', thumbnail: 'bg-[#faf5ee] border-[#e8dece]' },
-  { id: 'slate-modern', name: 'Abu Modern', category: 'minimal', src: '', thumbnail: 'bg-slate-200 border-slate-300' },
+  // === CUSTOM (warna bebas) ===
+  { id: 'custom-color', name: 'Warna Custom', category: 'minimal', src: '', thumbnail: '', customColor: '#f5f0ff' },
 
   // === CUTE / KAWAII 💖 ===
-  { id: 'cute-pink', name: 'Sakura Pink', category: 'cute', src: '', thumbnail: 'bg-pink-100 border-pink-200' },
   { id: 'dotted-pink', name: 'Polkadot Pink', category: 'cute', src: '', thumbnail: 'bg-pink-50 border-pink-100 bg-[radial-gradient(#fbcfe8_4px,transparent_4px)] [background-size:20px_20px]' },
-  { id: 'pastel-blue', name: 'Biru Langit', category: 'cute', src: '', thumbnail: 'bg-blue-100 border-blue-200' },
   { id: 'checkered-blue', name: 'Kotak Biru', category: 'cute', src: '', thumbnail: 'bg-blue-50 [background-image:linear-gradient(45deg,#dbeafe_25%,transparent_25%,transparent_75%,#dbeafe_75%,#dbeafe),linear-gradient(45deg,#dbeafe_25%,transparent_25%,transparent_75%,#dbeafe_75%,#dbeafe)] [background-size:20px_20px] [background-position:0_0,10px_10px]' },
-  { id: 'lavender', name: 'Lavender', category: 'cute', src: '', thumbnail: 'bg-purple-100 border-purple-200' },
   { id: 'dotted-lavender', name: 'Polkadot Ungu', category: 'cute', src: '', thumbnail: 'bg-purple-50 border-purple-100 bg-[radial-gradient(#c4b5fd_4px,transparent_4px)] [background-size:20px_20px]' },
-  { id: 'peach-cream', name: 'Peach Cream', category: 'cute', src: '', thumbnail: 'bg-orange-50 border-orange-200' },
-  { id: 'mint-candy', name: 'Mint Candy', category: 'cute', src: '', thumbnail: 'bg-emerald-50 border-emerald-200' },
-  { id: 'strawberry-milk', name: 'Strawberry Milk', category: 'cute', src: '', thumbnail: 'bg-rose-50 border-rose-200' },
-  { id: 'baby-yellow', name: 'Baby Yellow', category: 'cute', src: '', thumbnail: 'bg-yellow-50 border-yellow-200' },
   { id: 'checkered-pink', name: 'Kotak Pink', category: 'cute', src: '', thumbnail: 'bg-pink-50 [background-image:linear-gradient(45deg,#fce7f3_25%,transparent_25%,transparent_75%,#fce7f3_75%,#fce7f3),linear-gradient(45deg,#fce7f3_25%,transparent_25%,transparent_75%,#fce7f3_75%,#fce7f3)] [background-size:20px_20px] [background-position:0_0,10px_10px]' },
   { id: 'striped-candy', name: 'Garis Candy', category: 'cute', src: '', thumbnail: 'bg-pink-50 [background-image:repeating-linear-gradient(0deg,#fbcfe8_0px,#fbcfe8_2px,transparent_2px,transparent_20px)]' },
 
@@ -103,7 +93,6 @@ export const FRAMES: FrameItem[] = [
   { id: 'rose-gold', name: 'Rose Gold', category: 'couple', src: '', thumbnail: 'bg-gradient-to-br from-rose-200 to-amber-200' },
   { id: 'blush-love', name: 'Blush Love', category: 'couple', src: '', thumbnail: 'bg-gradient-to-br from-pink-200 to-rose-300' },
   { id: 'champagne-dream', name: 'Champagne', category: 'couple', src: '', thumbnail: 'bg-gradient-to-br from-amber-100 to-yellow-200' },
-  { id: 'valentine-red', name: 'Valentine', category: 'couple', src: '', thumbnail: 'bg-red-50 border-red-200' },
   { id: 'dotted-heart', name: 'Polkadot Cinta', category: 'couple', src: '', thumbnail: 'bg-red-50 border-red-100 bg-[radial-gradient(#fca5a5_4px,transparent_4px)] [background-size:20px_20px]' },
   { id: 'twilight-romance', name: 'Twilight', category: 'couple', src: '', thumbnail: 'bg-gradient-to-br from-purple-300 to-pink-300' },
   { id: 'golden-love', name: 'Golden Love', category: 'couple', src: '', thumbnail: 'bg-gradient-to-br from-yellow-200 to-amber-300' },
@@ -111,8 +100,6 @@ export const FRAMES: FrameItem[] = [
   // === MASCULINE / BOLD 🔥 ===
   { id: 'dark-steel', name: 'Dark Steel', category: 'masculine', src: '', thumbnail: 'bg-gradient-to-br from-gray-800 to-gray-900' },
   { id: 'carbon-fiber', name: 'Carbon Fiber', category: 'masculine', src: '', thumbnail: 'bg-neutral-800 border-neutral-700' },
-  { id: 'navy-commander', name: 'Navy', category: 'masculine', src: '', thumbnail: 'bg-blue-950 border-blue-900' },
-  { id: 'forest-dark', name: 'Forest Dark', category: 'masculine', src: '', thumbnail: 'bg-emerald-950 border-emerald-900' },
   { id: 'crimson-edge', name: 'Crimson Edge', category: 'masculine', src: '', thumbnail: 'bg-gradient-to-br from-red-900 to-red-950' },
   { id: 'smoke-black', name: 'Smoke Black', category: 'masculine', src: '', thumbnail: 'bg-gradient-to-br from-neutral-700 to-neutral-900' },
   { id: 'electric-blue', name: 'Electric Blue', category: 'masculine', src: '', thumbnail: 'bg-gradient-to-br from-blue-800 to-cyan-600' },
@@ -131,28 +118,33 @@ export const FRAMES: FrameItem[] = [
   { id: 'peachy-sunset', name: 'Peach Sunset', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-orange-200 via-rose-200 to-pink-300' },
   { id: 'cosmic-purple', name: 'Cosmic', category: 'gradient', src: '', thumbnail: 'bg-gradient-to-br from-violet-600 via-purple-500 to-fuchsia-400' },
 
-  // === NATURE 🌿 ===
-  { id: 'sage-green', name: 'Sage Green', category: 'nature', src: '', thumbnail: 'bg-[#e8ede5] border-[#c5d1be]' },
-  { id: 'earth-tone', name: 'Earth Tone', category: 'nature', src: '', thumbnail: 'bg-[#e8ddd0] border-[#c4b5a0]' },
-  { id: 'sky-blue', name: 'Sky Blue', category: 'nature', src: '', thumbnail: 'bg-sky-100 border-sky-200' },
-  { id: 'sand-beach', name: 'Pantai Pasir', category: 'nature', src: '', thumbnail: 'bg-[#f5e6d3] border-[#d4c4a8]' },
-  { id: 'forest-green', name: 'Hutan Hijau', category: 'nature', src: '', thumbnail: 'bg-green-100 border-green-200' },
-
   // === PARTY / FUN 🎉 ===
   { id: 'neon-party', name: 'Neon Party', category: 'party', src: '', thumbnail: 'bg-black border-[#39ff14]' },
   { id: 'disco-vibes', name: 'Disco', category: 'party', src: '', thumbnail: 'bg-gradient-to-br from-fuchsia-400 via-yellow-300 to-cyan-400' },
   { id: 'confetti-white', name: 'Confetti', category: 'party', src: '', thumbnail: 'bg-white border-neutral-200' },
   { id: 'birthday-splash', name: 'Birthday', category: 'party', src: '', thumbnail: 'bg-gradient-to-br from-pink-300 via-yellow-200 to-blue-300' },
 
-  // === VINTAGE / RETRO 📷 ===
-  { id: 'vintage-paper', name: 'Kertas Tua', category: 'vintage', src: '', thumbnail: 'bg-[#fffaf0] border-[#efe5d1]' },
-  { id: 'sepia-board', name: 'Klasik Kartu', category: 'vintage', src: '', thumbnail: 'bg-[#dcd0c0] border-[#c19a6b]' },
+  // === RETRO / VINTAGE 📷 ===
   { id: 'retro-grid', name: '80s Grid', category: 'retro', src: '', thumbnail: 'bg-[#ff00ff]/10 border-[#ff00ff]' },
   { id: 'retro-orange', name: '70s Retro', category: 'retro', src: '', thumbnail: 'bg-gradient-to-br from-orange-200 to-amber-300' },
   { id: 'film-strip', name: 'Film Strip', category: 'vintage', src: '', thumbnail: 'bg-neutral-800 border-neutral-600' },
 
-  // === POLAROID / MODERN ===
+  // === POLAROID ===
   { id: 'polaroid', name: 'Polaroid Klasik', category: 'polaroid', src: '', thumbnail: 'bg-white shadow-inner flex items-center justify-center after:content-[""] after:w-4 after:h-4 after:bg-neutral-100' },
+
+  // === KATALOG PROSEDURAL (50 frame) ===
+  ...CATALOG_FRAMES.map((f, i): FrameItem => {
+    const catMap: FrameCategory[] = ['masculine', 'modern', 'cute', 'retro', 'modern', 'seasonal'];
+    return {
+      id: `cat-${i}`,
+      name: f.name,
+      category: catMap[f.category],
+      src: '',
+      thumbnail: '',
+      catalog: f,
+      isDark: isCatalogDark(f),
+    };
+  }),
 ];
 
 export const LAYOUTS = [
