@@ -516,9 +516,13 @@ export const renderPhotoStrip = async (
     const isDarkFrame = frame?.isDark ?? darkFrames.includes(frame?.id || '');
     
     // Watermark Text (Subtle Domain)
-    ctx.font = '500 18px Inter, sans-serif';
+    // Watermark Text (Subtle Domain) — naikkan pada frame katalog agar tidak menabrak judul
+    const watermarkY = frame?.catalog
+      ? dims.height - Math.min(30, (dims.height - photoBottom) * 0.18)
+      : dims.height - 45;
+    ctx.font = frame?.catalog ? '500 16px Inter, sans-serif' : '500 18px Inter, sans-serif';
     ctx.fillStyle = isDarkFrame ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.25)';
-    ctx.fillText('snapstrip.empaiss.my.id', dims.width / 2, dims.height - 45);
+    ctx.fillText('snapstrip.empaiss.my.id', dims.width / 2, watermarkY);
     
     ctx.restore();
   }

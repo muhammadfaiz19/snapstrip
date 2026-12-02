@@ -185,16 +185,23 @@ export const drawCatalogBackground = (
   const topItems = deco.slice(0, 4);
   if (topItems.length) drawDecorations(g, topItems, w, topBand / 2 + 4, topScale);
 
-  // 5. Judul di tengah band bawah (antara foto terakhir & tepi bawah)
+  // 5. Judul di band bawah (antara foto terakhir & tepi bawah),
+  //    dengan area bawah disisihkan untuk watermark.
   const bandTop = photoBottom;
   const bandH = h - bandTop;
-  const titleY = bandTop + bandH * 0.58;
+  const watermarkReserve = Math.min(64, bandH * 0.45);
+  const titleAreaTop = bandTop + bandH * 0.12;
+  const titleAreaH = Math.max(bandH - watermarkReserve - bandH * 0.12, 20);
+  const titleY = titleAreaTop + titleAreaH / 2;
+
   g.fillStyle = f.textColor;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.shadowColor = 'rgba(0,0,0,.4)';
   g.shadowBlur = 6;
   let size = (f.font === 'm' ? 22 : 44) * scale;
+  // Batasi ukuran agar tidak melebihi lebar maupun tinggi band judul.
+  size = Math.min(size, titleAreaH * 0.92);
   do {
     g.font = `${size}px ${FONT_FAMILY[f.font]}`;
     size -= 2;
