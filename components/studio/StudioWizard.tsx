@@ -1,16 +1,17 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FiArrowLeft, FiArrowRight, FiCheck, FiX, FiZoomIn, FiZoomOut,
+  FiArrowLeft, FiArrowRight, FiCheck, FiX, FiZoomIn, FiZoomOut, FiMaximize,
 } from 'react-icons/fi';
 import { useEditorStore } from '@/store/useEditorStore';
 import { useCameraContext } from '@/context/CameraContext';
 import { LAYOUTS, STUDIO_STEPS, STUDIO_STEP_COUNT } from '@/lib/constants';
+import { getLayoutDimensions } from '@/features/canvas-renderer';
 import { Button } from '@/components/ui/Button';
 import { PhotoStripCanvas } from '@/components/studio/PhotoStripCanvas';
 import { CameraCapture } from '@/components/studio/CameraCapture';
@@ -21,6 +22,11 @@ import { StepReview } from '@/components/studio/steps/StepReview';
 import { StepStyle } from '@/components/studio/steps/StepStyle';
 
 const STEP_COMPONENTS = [StepLayout, StepSource, StepCapture, StepReview, StepStyle];
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 3;
+const STAGE_PADDING = 24;
+
+type PanelState = 'peek' | 'open';
 
 export const StudioWizard = () => {
   const router = useRouter();
@@ -30,10 +36,72 @@ export const StudioWizard = () => {
     layoutType, selectedImages,
   } = useEditorStore();
 
-  const [zoom, setZoom] = useState(1);
+  const stageRef = useRef<HTMLElement>(null);
+  const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
+  const [zoom, setZoom] = useState(1); // 1 = pas layar
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [panel, setPanel] = useState<PanelState>('peek');
+
   const slotsCount = LAYOUTS.find((l) => l.id === layoutType)?.slots || 4;
   const isCameraStep = currentStep === 2 && captureSource === 'camera';
   const ActiveStep = STEP_COMPONENTS[currentStep];
+
+  // Ukur stage (ResizeObserver) untuk menghitung ukuran pas.
+  useLayoutEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const update = () => setStageSize({ w: el.clientWidth, h: el.clientHeight });
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Ukuran canvas yang pas di stage (contain).
+  const dims = getLayoutDimensions(layoutType);
+  const fitScale = Math.min(
+    (stageSize.w - STAGE_PADDING * 2) / dims.width,
+    (stageSize.h - STAGE_PADDING * 2) / dims.height
+  );
+  const baseW = dims.width * (fitScale > 0 ? fitScale : 0.1);
+  const baseH = dims.height * (fitScale > 0 ? fitScale : 0.1);
+
+  // Batas geser (pan) supaya kanvas tidak lepas dari area.
+  const clampPan = useCallback(
+    (x: number, y: number, z: number) => {
+      const maxX = Math.max((baseW * z - stageSize.w) / 2 + STAGE_PADDING, 0);
+      const maxY = Math.max((baseH * z - stageSize.h) / 2 + STAGE_PADDING, 0);
+      return {
+        x: Math.min(Math.max(x, -maxX), maxX),
+        y: Math.min(Math.max(y, -maxY), maxY),
+      };
+    },
+    [baseW, baseH, stageSize.w, stageSize.h]
+  );
+
+  const applyZoom = useCallback(
+    (next: number) => {
+      const z = Math.min(Math.max(next, MIN_ZOOM), MAX_ZOOM);
+      setZoom(z);
+      setPan((p) => (z <= 1 ? { x: 0, y: 0 } : clampPan(p.x, p.y, z)));
+    },
+    [clampPan]
+  );
+
+  const resetView = useCallback(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, []);
+
+  // Reset tampilan saat layout berubah.
+  useEffect(() => {
+    resetView();
+  }, [layoutType, resetView]);
+
+  // Panel kembali ke peek tiap ganti step.
+  useEffect(() => {
+    setPanel('peek');
+  }, [currentStep]);
 
   // Nyalakan kamera otomatis saat masuk step kamera, matikan saat keluar.
   useEffect(() => {
@@ -107,6 +175,64 @@ export const StudioWizard = () => {
     </AnimatePresence>
   );
 
+  // ===== Gesture: pan (1 pointer) & pinch (2 pointer) =====
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const panStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
+  const pinchStart = useRef({ dist: 0, zoom: 1 });
+  const lastTap = useRef(0);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (isCameraStep) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+
+    if (pointers.current.size === 1) {
+      panStart.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y };
+    } else if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()];
+      pinchStart.current = { dist: Math.hypot(a.x - b.x, a.y - b.y), zoom };
+    }
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (isCameraStep || !pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchStart.current.dist > 0) {
+        applyZoom(pinchStart.current.zoom * (dist / pinchStart.current.dist));
+      }
+      return;
+    }
+
+    if (zoom > 1) {
+      const dx = e.clientX - panStart.current.x;
+      const dy = e.clientY - panStart.current.y;
+      setPan(clampPan(panStart.current.panX + dx, panStart.current.panY + dy, zoom));
+    }
+  };
+
+  const onPointerUp = (e: React.PointerEvent) => {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size < 2) pinchStart.current.dist = 0;
+  };
+
+  const onDoubleClick = () => resetView();
+
+  const onStageClick = (e: React.MouseEvent) => {
+    // Double-tap untuk "Pas" di perangkat sentuh.
+    const now = Date.now();
+    if (now - lastTap.current < 300) {
+      resetView();
+      lastTap.current = 0;
+      return;
+    }
+    lastTap.current = now;
+    e.stopPropagation();
+  };
+
   return (
     <div className="h-[100dvh] bg-neutral-50 flex flex-col overflow-hidden font-jakarta">
       {/* ===== Top Header ===== */}
@@ -174,16 +300,53 @@ export const StudioWizard = () => {
       {/* ===== Body ===== */}
       <div className="flex-1 min-h-0 flex flex-col lg:flex-row">
         {/* Stage */}
-        <main className="flex-1 relative overflow-hidden bg-[#f0f0f0] mb-[46vh] lg:mb-0">
+        <main
+          ref={stageRef}
+          className="flex-1 relative overflow-hidden bg-[#f0f0f0] mb-[136px] lg:mb-0"
+          style={{ touchAction: isCameraStep ? 'auto' : 'none' }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onDoubleClick={onDoubleClick}
+          onClick={onStageClick}
+        >
           <div
             className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
             style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }}
           />
 
+          {/* Zoom controls */}
           {!isCameraStep && (
-            <div className="absolute right-3 lg:right-6 top-3 lg:top-6 z-30 flex flex-col gap-2">
-              <ZoomButton onClick={() => setZoom((z) => Math.min(z + 0.2, 2))}><FiZoomIn className="w-5 h-5" /></ZoomButton>
-              <ZoomButton onClick={() => setZoom((z) => Math.max(z - 0.2, 0.6))}><FiZoomOut className="w-5 h-5" /></ZoomButton>
+            <div className="absolute right-3 lg:right-6 top-3 lg:top-6 z-30 flex items-center gap-1 bg-white/90 backdrop-blur rounded-2xl shadow-lg border border-neutral-200 p-1">
+              <button
+                onClick={() => applyZoom(zoom - 0.25)}
+                aria-label="Zoom out"
+                className="p-2 text-neutral-600 hover:text-primary transition-all active:scale-90"
+              >
+                <FiZoomOut className="w-4 h-4" />
+              </button>
+              <button
+                onClick={resetView}
+                title="Pas layar"
+                className="px-2 py-1 text-[10px] font-black text-primary tabular-nums min-w-[44px]"
+              >
+                {Math.round(zoom * 100)}%
+              </button>
+              <button
+                onClick={() => applyZoom(zoom + 0.25)}
+                aria-label="Zoom in"
+                className="p-2 text-neutral-600 hover:text-primary transition-all active:scale-90"
+              >
+                <FiZoomIn className="w-4 h-4" />
+              </button>
+              <button
+                onClick={resetView}
+                aria-label="Pas layar"
+                className="p-2 text-neutral-600 hover:text-primary transition-all active:scale-90 border-l border-neutral-200 ml-0.5"
+              >
+                <FiMaximize className="w-4 h-4" />
+              </button>
             </div>
           )}
 
@@ -194,11 +357,16 @@ export const StudioWizard = () => {
               </div>
             </div>
           ) : (
-            <div
-              className="absolute inset-0 flex items-center justify-center p-4 transition-transform duration-300 ease-out"
-              style={{ transform: `scale(${zoom})` }}
-            >
-              <div className="shadow-2xl shadow-black/10">
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div
+                className="shadow-2xl shadow-black/10"
+                style={{
+                  width: baseW,
+                  height: baseH,
+                  transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+                  transition: pointers.current.size ? 'none' : 'transform 200ms ease-out',
+                }}
+              >
                 <PhotoStripCanvas />
               </div>
             </div>
@@ -212,23 +380,43 @@ export const StudioWizard = () => {
         </aside>
       </div>
 
-      {/* ===== Mobile Bottom Panel ===== */}
-      <section className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-neutral-100 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.08)] flex flex-col max-h-[46vh]">
-        <div className="flex justify-center pt-2.5 pb-1 shrink-0">
+      {/* ===== Mobile Bottom Panel (peek / open) ===== */}
+      <section
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-neutral-100 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.08)] flex flex-col"
+        style={{ maxHeight: panel === 'open' ? '52vh' : 'auto' }}
+      >
+        <button
+          onClick={() => setPanel((p) => (p === 'open' ? 'peek' : 'open'))}
+          className="shrink-0 pt-2.5 pb-1 flex flex-col items-center gap-1"
+          aria-label={panel === 'open' ? 'Tutup panel' : 'Buka panel'}
+        >
           <div className="w-10 h-1 bg-neutral-300 rounded-full" />
+          <span className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+            {STUDIO_STEPS[currentStep].title}
+          </span>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {panel === 'open' && (
+            <motion.div
+              key="content"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="overflow-hidden"
+            >
+              <div className="overflow-y-auto no-scrollbar px-5 pb-3" style={{ maxHeight: 'calc(52vh - 140px)' }}>
+                {renderStepContent()}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="p-4 border-t border-neutral-100 bg-white shrink-0 safe-area-bottom">
+          {renderNav()}
         </div>
-        <div className="flex-1 overflow-y-auto no-scrollbar px-5 pb-3 min-h-0">{renderStepContent()}</div>
-        <div className="p-4 border-t border-neutral-100 bg-white shrink-0 safe-area-bottom">{renderNav()}</div>
       </section>
     </div>
   );
 };
-
-const ZoomButton = ({ onClick, children }: { onClick: () => void; children: React.ReactNode }) => (
-  <button
-    onClick={onClick}
-    className="p-3 bg-white shadow-xl border border-neutral-200 rounded-2xl text-neutral-600 hover:text-primary transition-all active:scale-95"
-  >
-    {children}
-  </button>
-);
