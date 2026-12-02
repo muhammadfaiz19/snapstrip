@@ -5,6 +5,7 @@ import { HeroSection } from '@/components/landing/HeroSection';
 import { FeatureCards } from '@/components/landing/FeatureCards';
 import { HowItWorks } from '@/components/landing/HowItWorks';
 import { CTASection } from '@/components/landing/CTASection';
+import { TreatSection } from '@/components/landing/TreatSection';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 import Image from 'next/image';
@@ -19,6 +20,7 @@ export default function Home() {
   const navLinks = [
     { name: 'Fitur', href: '#features' },
     { name: 'Cara Kerja', href: '#how-it-works' },
+    { name: 'Traktir', href: '#traktir' },
   ];
 
   return (
@@ -141,6 +143,8 @@ export default function Home() {
       </div>
 
       <CTASection />
+
+      <TreatSection />
 
       <footer className="py-16 bg-neutral-50 px-6">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">

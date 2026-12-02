@@ -8,11 +8,13 @@ import { SiTiktok } from 'react-icons/si';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ResultPreview } from '@/components/result/ResultPreview';
+import { TreatPrompt } from '@/components/treat/TreatPrompt';
 import Image from 'next/image';
 
 export default function ResultPage() {
   const { finalImage } = useEditorStore();
   const [showCelebration, setShowCelebration] = useState(false);
+  const [showTreat, setShowTreat] = useState(false);
 
   useEffect(() => {
     // Show celebration effect after a short delay
@@ -26,6 +28,8 @@ export default function ResultPage() {
       link.download = `SnapStrip-${new Date().getTime()}.png`;
       link.href = finalImage;
       link.click();
+      // Peak moment: strip baru ke-save -> tawarin traktir
+      setShowTreat(true);
     }
   };
 
@@ -43,6 +47,8 @@ export default function ResultPage() {
           text: 'Aku baru saja membuat foto strip aesthetic dengan SnapStrip!',
           files: [file],
         });
+        // Peak moment: strip baru dibagikan -> tawarin traktir
+        setShowTreat(true);
       } else {
         alert('Berbagi tidak didukung di browser ini. Silakan unduh dan bagikan secara manual!');
       }
@@ -153,6 +159,9 @@ export default function ResultPage() {
                     </Button>
                   </motion.div>
                 </div>
+
+                {/* Peak-moment ask: muncul setelah download/share */}
+                <TreatPrompt isOpen={showTreat} />
 
                 <motion.div 
                   initial={{ opacity: 0 }} 
