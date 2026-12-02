@@ -22,12 +22,22 @@ export const CTASection = () => {
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-40 -mt-40 blur-3xl" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/20 rounded-full -ml-40 -mb-40 blur-3xl" />
 
-          {/* Logo Ornament */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10 pointer-events-none z-0">
-             <Image src="/logo.png" alt="" width={600} height={600} className="scale-150 rotate-12" unoptimized />
+          {/* Logo Ornament — logo resmi, bg transparan biar menyatu sama gradient */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0" aria-hidden="true">
+            <Image src="/logo-transparent.png" alt="" width={640} height={640} className="rotate-12 opacity-[0.18]" unoptimized />
           </div>
 
           <div className="relative z-10 font-jakarta max-w-3xl mx-auto">
+             <motion.div
+               initial={{ opacity: 0, y: 20 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               transition={{ delay: 0.1 }}
+               className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 backdrop-blur-md shadow-lg shadow-black/10"
+             >
+               <Image src="/logo-transparent.png" alt="" width={28} height={28} unoptimized />
+               <span className="text-sm font-extrabold tracking-[0.18em] text-white uppercase">SnapStrip</span>
+             </motion.div>
+
              <motion.h2 
                initial={{ opacity: 0, y: 20 }}
                whileInView={{ opacity: 1, y: 0 }}
