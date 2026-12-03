@@ -15,6 +15,9 @@ export const useCamera = () => {
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [activeDeviceId, setActiveDeviceId] = useState<string>('');
   const [stream, setStream] = useState<MediaStream | null>(null);
+  // Status sesi jepret otomatis — dibagikan ke StudioWizard agar panel bawah tidak
+  // tertutup/bergeser selama sesi "Mulai Sesi" berjalan di mobile.
+  const [isSessionRunning, setIsSessionRunning] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -34,6 +37,7 @@ export const useCamera = () => {
     stopTracks();
     setStream(null);
     setStatus('idle');
+    setIsSessionRunning(false);
   }, [stopTracks]);
 
   const getDevices = useCallback(async () => {
@@ -159,7 +163,8 @@ export const useCamera = () => {
     await startCamera(deviceId);
   }, [startCamera]);
 
-  const [selectedCountdown, setSelectedCountdown] = useState<number>(0);
+  // Default hitung mundur 3 detik — user bisa ubah ke 0/5/10 dari panel step kamera.
+  const [selectedCountdown, setSelectedCountdown] = useState<number>(3);
   const [currentCountdown, setCurrentCountdown] = useState<number>(0);
   const [isCounting, setIsCounting] = useState(false);
   const [showFlash, setShowFlash] = useState(false);
@@ -271,6 +276,6 @@ export const useCamera = () => {
     requestPermission, startCamera, stopCamera, switchCamera, 
     capturePhoto: performCapture, retryCamera, getDevices,
     selectedCountdown, setSelectedCountdown, currentCountdown, isCounting, handleCaptureClick,
-    showFlash, showSuccess, isMirrored
+    showFlash, showSuccess, isMirrored, isSessionRunning, setIsSessionRunning
   };
 };

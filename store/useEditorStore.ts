@@ -1,12 +1,20 @@
 import { create } from 'zustand';
 import { ImageItem, TextItem, StickerItem, FrameItem, LayoutType, CaptureSource } from '@/types';
 
+/** State panel bawah mobile: 'peek' (handle saja) | 'open' (konten tampil). */
+export type MobilePanelState = 'peek' | 'open';
+
 interface EditorState {
   // Wizard flow
   currentStep: number;
   setCurrentStep: (step: number) => void;
   captureSource: CaptureSource;
   setCaptureSource: (source: CaptureSource) => void;
+
+  // Mobile bottom panel — dibagikan agar step kamera bisa menutup panel
+  // saat sesi dimulai (sebelum countdown) tanpa prop drilling.
+  mobilePanel: MobilePanelState;
+  setMobilePanel: (panel: MobilePanelState) => void;
 
   // Images
   images: ImageItem[];
@@ -58,6 +66,7 @@ interface EditorState {
 export const useEditorStore = create<EditorState>((set) => ({
   currentStep: 0,
   captureSource: 'upload',
+  mobilePanel: 'open',
   images: [],
   selectedImages: [],
   selectedFilter: 'none',
@@ -131,10 +140,12 @@ export const useEditorStore = create<EditorState>((set) => ({
 
   setCurrentStep: (step) => set({ currentStep: step }),
   setCaptureSource: (source) => set({ captureSource: source }),
+  setMobilePanel: (panel) => set({ mobilePanel: panel }),
 
   resetEditor: () => set({
     currentStep: 0,
     captureSource: 'upload',
+    mobilePanel: 'open',
     images: [],
     selectedImages: [],
     selectedFilter: 'none',

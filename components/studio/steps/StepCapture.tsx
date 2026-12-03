@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { FiCheckCircle, FiCamera, FiClock, FiPower, FiX } from 'react-icons/fi';
 import { useEditorStore } from '@/store/useEditorStore';
 import { useCameraContext } from '@/context/CameraContext';
@@ -56,9 +56,10 @@ export const StepCapture = () => {
 /** Kontrol sesi kamera: pilih durasi → mulai → auto-jepret sampai slot penuh. */
 const CameraSession = ({ slotsCount }: { slotsCount: number }) => {
   const camera = useCameraContext();
-  const { selectedImages, addImage, toggleImageSelection } = useEditorStore();
+  const { selectedImages, addImage, toggleImageSelection, setMobilePanel } = useEditorStore();
 
-  const [running, setRunning] = useState(false);
+  const running = camera.isSessionRunning;
+  const setRunning = camera.setIsSessionRunning;
   const targetRef = useRef(0);
   const capturedRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -77,7 +78,7 @@ const CameraSession = ({ slotsCount }: { slotsCount: number }) => {
     setRunning(false);
     targetRef.current = 0;
     clearTimer();
-  }, []);
+  }, [setRunning]);
 
   useEffect(() => () => clearTimer(), []);
 
@@ -92,6 +93,8 @@ const CameraSession = ({ slotsCount }: { slotsCount: number }) => {
       if (capturedRef.current < targetRef.current) {
         timerRef.current = setTimeout(() => loopRef.current(), 800);
       } else {
+        // Sesi selesai → buka lagi panel agar user bisa cek hasil & tekan Lanjut.
+        setMobilePanel('open');
         setRunning(false);
       }
     });
@@ -101,6 +104,9 @@ const CameraSession = ({ slotsCount }: { slotsCount: number }) => {
     if (remaining <= 0 || running) return;
     targetRef.current = remaining;
     capturedRef.current = 0;
+    // Tutup panel bawah dulu — sebelum countdown pertama berjalan — supaya
+    // layar kamera bersih saat sesi otomatis berjalan.
+    setMobilePanel('peek');
     setRunning(true);
     loopRef.current();
   };

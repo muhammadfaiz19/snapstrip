@@ -26,21 +26,22 @@ const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 3;
 const STAGE_PADDING = 24;
 
-type PanelState = 'peek' | 'open';
-
 export const StudioWizard = () => {
   const router = useRouter();
   const camera = useCameraContext();
   const {
     currentStep, setCurrentStep, captureSource,
     layoutType, selectedImages, isAdjusting,
+    mobilePanel: panel, setMobilePanel: setPanel,
   } = useEditorStore();
 
   const stageRef = useRef<HTMLElement>(null);
   const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
   const [zoom, setZoom] = useState(1); // 1 = pas layar
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [panel, setPanel] = useState<PanelState>('peek');
+  // Panel dibuka secara default saat studio dimulai (mobile step 1) supaya user
+  // langsung tahu ada kontrol di bawah. Saat sesi kamera mulai, step kamera
+  // menutupnya via setMobilePanel('peek') sebelum countdown berjalan.
 
   const slotsCount = LAYOUTS.find((l) => l.id === layoutType)?.slots || 4;
   const isCameraStep = currentStep === 2 && captureSource === 'camera';
@@ -382,10 +383,10 @@ export const StudioWizard = () => {
         className={`lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-neutral-100 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.08)] flex flex-col transition-transform duration-300 ease-out ${
           isAdjusting ? 'translate-y-full pointer-events-none' : 'translate-y-0'
         }`}
-        style={{ maxHeight: panel === 'open' ? '52vh' : 'auto' }}
+        style={{ maxHeight: panel === 'open' ? '52dvh' : 'auto' }}
       >
         <button
-          onClick={() => setPanel((p) => (p === 'open' ? 'peek' : 'open'))}
+          onClick={() => setPanel(panel === 'open' ? 'peek' : 'open')}
           className="shrink-0 pt-2.5 pb-1 flex flex-col items-center gap-1"
           aria-label={panel === 'open' ? 'Tutup panel' : 'Buka panel'}
         >
@@ -409,7 +410,7 @@ export const StudioWizard = () => {
         >
           <div
             className="overflow-y-auto no-scrollbar px-5 pb-3"
-            style={{ maxHeight: 'calc(52vh - 140px)', pointerEvents: panel === 'open' ? 'auto' : 'none' }}
+            style={{ maxHeight: 'calc(52dvh - 140px)', pointerEvents: panel === 'open' ? 'auto' : 'none' }}
           >
             {renderStepContent()}
           </div>
