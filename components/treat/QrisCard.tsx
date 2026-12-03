@@ -100,7 +100,7 @@ export const QrisCard = ({
       draggable={false}
     />
   ) : (
-    <div className="w-full aspect-square rounded-2xl bg-linear-to-br from-primary/10 to-accent/10 animate-pulse" />
+    <div className="w-full aspect-square rounded-2xl bg-neutral-100 animate-pulse" />
   );
 
   if (variant === 'thumb') {
@@ -272,7 +272,7 @@ const QrisLightbox = ({
               </span>
             </div>
 
-            <div className="rounded-3xl bg-linear-to-br from-primary/8 to-accent/8 p-3 ring-1 ring-neutral-200">
+            <div className="rounded-3xl bg-neutral-50 p-3 ring-1 ring-neutral-200">
               {qrUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

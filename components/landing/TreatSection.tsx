@@ -72,9 +72,9 @@ export const TreatSection = () => {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   onClick={() => setThanked(true)}
-                  className="h-14 px-8 rounded-2xl bg-neutral-900 text-white font-bold text-sm hover:bg-primary shadow-lg shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                  className="w-full sm:w-auto h-14 px-8 rounded-2xl bg-primary text-white font-bold text-sm sm:text-base shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all"
                 >
-                  Udah Traktir, Kasih Tau Gue! 🎉
+                  Udah Traktir, Kasih Tau Gue!
                 </motion.button>
               ) : (
                 <motion.div
@@ -82,12 +82,12 @@ export const TreatSection = () => {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ type: 'spring', damping: 18, stiffness: 260 }}
-                  className="inline-flex items-center gap-2.5 rounded-2xl bg-primary/5 border border-primary/15 px-5 py-3.5"
+                  className="w-full sm:w-auto inline-flex items-center gap-2.5 rounded-2xl bg-primary/5 border border-primary/15 px-5 py-3.5"
                 >
                   <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center">
                     <FiCheck className="w-3.5 h-3.5" />
                   </span>
-                  <p className="text-sm font-medium text-neutral-700">Makasih banyak! 🥹</p>
+                  <p className="text-sm font-medium text-neutral-700">Makasih banyak!</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -103,8 +103,8 @@ export const TreatSection = () => {
           whileHover={{ rotate: 0, scale: 1.02 }}
           className="relative mx-auto w-full max-w-[320px]"
         >
-          {/* Halo gradien lembut */}
-          <div className="absolute -inset-4 bg-linear-to-br from-primary/20 to-accent/20 rounded-[36px] blur-2xl opacity-60" />
+          {/* Halo lembut (solid, tanpa gradasi) */}
+          <div className="absolute -inset-4 bg-primary/10 rounded-[36px] blur-2xl opacity-60" />
 
           <motion.div
             animate={{ y: [0, -8, 0] }}

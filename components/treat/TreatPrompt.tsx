@@ -28,7 +28,7 @@ export const TreatPrompt = ({ isOpen }: TreatPromptProps) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ type: 'spring', damping: 20, stiffness: 220 }}
-            className="mt-6 rounded-3xl border border-primary/15 bg-linear-to-br from-primary/5 to-accent/5 p-4 sm:p-5 text-left"
+            className="mt-6 rounded-3xl border border-primary/15 bg-primary/5 p-4 sm:p-5 text-left"
           >
             <div className="flex items-start gap-4">
               {/* Thumbnail QRIS — klik untuk buka lightbox (perbesar + unduh + nominal) */}
@@ -45,7 +45,7 @@ export const TreatPrompt = ({ isOpen }: TreatPromptProps) => {
                   <FiCoffee className="w-3 h-3" /> Traktir creator
                 </span>
                 <p className="mt-1.5 text-sm font-medium text-neutral-600 leading-relaxed">
-                  Strip kamu jadi? ☕ Kalau suka, traktir kopi gue — bantu server tetap
+                  Strip kamu jadi? Kalau suka, traktir kopi gue — bantu server tetap
                   nyala &amp; fitur baru terus rilis.
                 </p>
                 <p className="mt-1 text-[11px] font-bold text-neutral-400">
@@ -60,7 +60,7 @@ export const TreatPrompt = ({ isOpen }: TreatPromptProps) => {
                 <button
                   type="button"
                   onClick={() => setShowQR(true)}
-                  className="h-11 px-5 rounded-xl bg-neutral-900 text-white text-sm font-bold hover:bg-primary transition-colors shadow-lg shadow-primary/20"
+                  className="h-11 px-5 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/25"
                 >
                   Scan QRIS
                 </button>
@@ -69,7 +69,7 @@ export const TreatPrompt = ({ isOpen }: TreatPromptProps) => {
                   onClick={() => setThanked(true)}
                   className="h-11 px-5 rounded-xl bg-white text-neutral-600 text-sm font-bold ring-1 ring-neutral-200 hover:text-primary hover:ring-primary/30 transition-colors"
                 >
-                  Udah Traktir! 🎉
+                  Udah Traktir!
                 </button>
               </div>
             ) : (
@@ -83,7 +83,7 @@ export const TreatPrompt = ({ isOpen }: TreatPromptProps) => {
                   <FiCheck className="w-3.5 h-3.5" />
                 </span>
                 <p className="text-sm font-medium text-neutral-600">
-                  Makasih banyak! 🥹 Duitnya gue buat ngopi.
+                  Makasih banyak! Duitnya gue buat ngopi.
                 </p>
               </motion.div>
             )}

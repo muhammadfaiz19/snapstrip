@@ -18,9 +18,10 @@ export const QRIS_ALT = 'QRIS SnapStrip — scan untuk traktir creator';
 
 /** Preset nominal (nilai numerik) — dipakai TreatSection & TreatPrompt. */
 export const TREAT_AMOUNTS = [
-  { value: 5000, label: 'Rp5.000', treat: '1 kopi ☕' },
-  { value: 10000, label: 'Rp10.000', treat: 'bakso semangkok 🍲' },
-  { value: 25000, label: 'Rp25.000', treat: 'nasi padang komplit 🍜' },
+  { value: 5000, label: 'Rp5.000', treat: '1 kopi' },
+  { value: 10000, label: 'Rp10.000', treat: 'bakso semangkok' },
+  { value: 15000, label: 'Rp15.000', treat: 'nasi goreng spesial' },
+  { value: 25000, label: 'Rp25.000', treat: 'nasi padang komplit' },
 ] as const;
 
 /** Batas input custom (QRIS merchant umumnya mentok di Rp10 juta per transaksi). */
