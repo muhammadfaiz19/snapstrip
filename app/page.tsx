@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { HeroSection } from '@/components/landing/HeroSection';
+import { MarqueeTicker } from '@/components/landing/MarqueeTicker';
 import { FeatureCards } from '@/components/landing/FeatureCards';
 import { HowItWorks } from '@/components/landing/HowItWorks';
 import { CTASection } from '@/components/landing/CTASection';
@@ -135,7 +136,9 @@ export default function Home() {
       </AnimatePresence>
 
       <HeroSection />
-      
+
+      <MarqueeTicker />
+
       <div id="features">
         <FeatureCards />
       </div>

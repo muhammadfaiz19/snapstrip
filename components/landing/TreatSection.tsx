@@ -9,8 +9,38 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiCheck, FiCoffee, FiHeart } from 'react-icons/fi';
 import { QrisCard } from '@/components/treat/QrisCard';
 import { TreatAmountPicker } from '@/components/treat/TreatAmountPicker';
+import { MarqueeTicker, type MarqueeItem } from '@/components/landing/MarqueeTicker';
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+/** Ikon kecil untuk band traktir - dipakai berulang di items marquee. */
+const treatIcon = (icon: React.ReactNode, key: string): MarqueeItem => ({
+  type: 'icon',
+  icon: <span className="text-white/70 [&>svg]:h-4 [&>svg]:w-4 sm:[&>svg]:h-5 sm:[&>svg]:w-5">{icon}</span>,
+  key,
+});
+
+const TREAT_ITEMS: readonly MarqueeItem[] = [
+  { type: 'text', text: 'Traktir Creator' },
+  treatIcon(<FiCoffee />, 'coffee-1'),
+  { type: 'text', text: 'Server Tetap Nyala' },
+  treatIcon(<FiHeart />, 'heart-1'),
+  { type: 'text', text: 'Fitur Baru Terus Rilis' },
+  treatIcon(<FiCoffee />, 'coffee-2'),
+  { type: 'text', text: 'Gratis Selamanya' },
+  treatIcon(<FiHeart />, 'heart-2'),
+];
+
+const TREAT_ITEMS_ALT: readonly MarqueeItem[] = [
+  { type: 'text', text: 'Bikin Strip Aesthetic' },
+  treatIcon(<FiHeart />, 'alt-heart-1'),
+  { type: 'text', text: 'Kopi Dulu, Foto Kemudian' },
+  treatIcon(<FiCoffee />, 'alt-coffee-1'),
+  { type: 'text', text: 'Dari Browser Langsung Jadi' },
+  treatIcon(<FiHeart />, 'alt-heart-2'),
+  { type: 'text', text: 'SnapStrip Selalu Gratis' },
+  treatIcon(<FiCoffee />, 'alt-coffee-2'),
+];
 
 export const TreatSection = () => {
   const [thanked, setThanked] = useState(false);
@@ -18,6 +48,37 @@ export const TreatSection = () => {
 
   return (
     <section id="traktir" className="relative py-32 px-6 bg-neutral-50 overflow-hidden">
+      {/* Dua band marquee miring saling silang - full-bleed, animasi berlawanan arah */}
+      <div className="relative left-1/2 right-1/2 -mx-[50vw] w-screen mb-24 py-16 overflow-hidden">
+        {/* Band atas: miring +deg, gerak ke kiri, pink */}
+        <div className="rotate-[2.5deg] scale-[1.04]">
+          <MarqueeTicker
+            items={TREAT_ITEMS}
+            direction="left"
+            speed={56}
+            gap={28}
+            paddingY={15}
+            backgroundColor="var(--color-accent, #EC4899)"
+            hoverSpeed={0.15}
+            aria-label="Traktir creator SnapStrip"
+          />
+        </div>
+
+        {/* Band bawah: miring -deg (silang), gerak ke kanan, ungu primary */}
+        <div className="-mt-3 -rotate-[2.5deg] scale-[1.04]">
+          <MarqueeTicker
+            items={TREAT_ITEMS_ALT}
+            direction="right"
+            speed={48}
+            gap={28}
+            paddingY={15}
+            backgroundColor="var(--color-primary, #7C3AED)"
+            hoverSpeed={0.15}
+            aria-label="SnapStrip photobooth gratis"
+          />
+        </div>
+      </div>
+
       <div className="relative max-w-4xl mx-auto grid md:grid-cols-[1.05fr_0.95fr] gap-12 md:gap-16 items-center">
         {/* Kolom kiri: copy + nominal */}
         <div>
