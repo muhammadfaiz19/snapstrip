@@ -4,8 +4,10 @@ import React, { useState } from 'react';
 import { HeroSection } from '@/components/landing/HeroSection';
 import { MarqueeTicker } from '@/components/landing/MarqueeTicker';
 import { FeatureCards } from '@/components/landing/FeatureCards';
+import { Testimonials } from '@/components/landing/Testimonials';
 import { HowItWorks } from '@/components/landing/HowItWorks';
 import { CTASection } from '@/components/landing/CTASection';
+import { FAQ } from '@/components/landing/FAQ';
 import { TreatSection } from '@/components/landing/TreatSection';
 import { NudgeFooter } from '@/components/landing/NudgeFooter';
 import { DotGrid } from '@/components/landing/DotGrid';
@@ -23,6 +25,7 @@ export default function Home() {
   const navLinks = [
     { name: 'Fitur', href: '#features' },
     { name: 'Cara Kerja', href: '#how-it-works' },
+    { name: 'FAQ', href: '#faq' },
     { name: 'Traktir', href: '#traktir' },
   ];
 
@@ -143,6 +146,8 @@ export default function Home() {
         <FeatureCards />
       </div>
 
+      <Testimonials />
+
       <div className="relative -mt-10 rounded-t-[60px] overflow-hidden bg-neutral-50">
         {/* Tint gradien brand (ungu→pink) halus biar nyambung sama section lain */}
         <div className="absolute inset-0 z-0 bg-linear-to-b from-primary/5 via-transparent to-accent/5 pointer-events-none" />
@@ -166,6 +171,8 @@ export default function Home() {
           <CTASection />
         </div>
       </div>
+
+      <FAQ />
 
       <TreatSection />
 
