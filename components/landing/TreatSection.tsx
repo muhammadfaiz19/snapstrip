@@ -1,109 +1,70 @@
 // language: TSX · file: components/landing/TreatSection.tsx · runtime: Next.js App Router (React 19), browser
-// *Section "traktir creator" - clean & simpel tapi ada motion + layout kreatif:
-//   2 kolom asimetris, QRIS melayang lembut dengan halo gradien, reveal stagger saat scroll.
+// *Section "traktir creator" - se-tipe dgn section lain (Testimonials / FAQ / CTA):
+//   header centered (h2 + span primary italic + subtitle), papan felt #F3EFFF
+//   berbintik, dua note terpin (copy+nominal & QRIS), tag clay di sekitarnya.
 // *QRIS via QrisCard (variant card) - nominal (field 54) langsung kebawa saat scan.
+// *Motion dihormati kalau user minta prefers-reduced-motion (pola `calm`).
 "use client";
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiCheck, FiCoffee, FiHeart } from 'react-icons/fi';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { FiCheck, FiCoffee } from 'react-icons/fi';
 import { QrisCard } from '@/components/treat/QrisCard';
 import { TreatAmountPicker } from '@/components/treat/TreatAmountPicker';
-import { MarqueeTicker, type MarqueeItem } from '@/components/landing/MarqueeTicker';
+import { ClayTag, PushPin, type ClayTagSpec } from '@/components/landing/CTASection';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Ikon kecil untuk band traktir - dipakai berulang di items marquee. */
-const treatIcon = (icon: React.ReactNode, key: string): MarqueeItem => ({
-  type: 'icon',
-  icon: <span className="text-white/70 [&>svg]:h-4 [&>svg]:w-4 sm:[&>svg]:h-5 sm:[&>svg]:w-5">{icon}</span>,
-  key,
-});
-
-const TREAT_ITEMS: readonly MarqueeItem[] = [
-  { type: 'text', text: 'Traktir Creator' },
-  treatIcon(<FiCoffee />, 'coffee-1'),
-  { type: 'text', text: 'Server Tetap Nyala' },
-  treatIcon(<FiHeart />, 'heart-1'),
-  { type: 'text', text: 'Fitur Baru Terus Rilis' },
-  treatIcon(<FiCoffee />, 'coffee-2'),
-  { type: 'text', text: 'Gratis Selamanya' },
-  treatIcon(<FiHeart />, 'heart-2'),
+/** Tag clay - palet sama dgn CTA (brand ungu/pink + kuning playful). */
+const TAGS: readonly ClayTagSpec[] = [
+  { text: 'Gratis selamanya', color: '#7C3AED', rotate: -6 },
+  { text: 'Nominal bebas', color: '#EC4899', rotate: 5 },
+  { text: 'Kopi dulu, foto kemudian', color: '#F2C230', rotate: -4 },
 ];
 
-const TREAT_ITEMS_ALT: readonly MarqueeItem[] = [
-  { type: 'text', text: 'Bikin Strip Aesthetic' },
-  treatIcon(<FiHeart />, 'alt-heart-1'),
-  { type: 'text', text: 'Kopi Dulu, Foto Kemudian' },
-  treatIcon(<FiCoffee />, 'alt-coffee-1'),
-  { type: 'text', text: 'Dari Browser Langsung Jadi' },
-  treatIcon(<FiHeart />, 'alt-heart-2'),
-  { type: 'text', text: 'SnapStrip Selalu Gratis' },
-  treatIcon(<FiCoffee />, 'alt-coffee-2'),
-];
+/** Posisi tag absolut di papan - hanya xl+ (di bawah xl: baris statis di bawah note). */
+const TAG_SLOTS = [
+  { left: '5%', top: '13%' },
+  // Zona kosong di atas QR card (card mulai y≈100 dari atas papan) - jangan
+  // dipasang di kanan-tengah: QR-nya ke-scan dari layar, tag boleh dekat
+  // tepi tapi tidak boleh menutup sel QR.
+  { right: '5%', top: '5%' },
+  { left: '9%', bottom: '11%' },
+] as const;
+
+/** Permukaan note kertas - gradien & bayangan identik dgn note CTA (DRY visual). */
+const PAPER_STYLE: React.CSSProperties = {
+  background: 'linear-gradient(165deg, #FFFFFF 0%, #FCFBFF 58%, #F4F2FB 100%)',
+  boxShadow:
+    'inset 0 0 0 0.5px rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,0.85), 0 20px 40px rgba(50,45,70,0.16), 0 6px 14px rgba(50,45,70,0.1), inset 0 -14px 20px -16px rgba(0,0,0,0.12)',
+};
 
 export const TreatSection = () => {
+  const reduced = useReducedMotion();
+  const calm = !!reduced;
   const [thanked, setThanked] = useState(false);
   const [amount, setAmount] = useState<number | null>(null);
 
   return (
-    <section id="traktir" className="relative py-32 px-6 bg-neutral-50 overflow-hidden">
-      {/* Dua band marquee miring saling silang - full-bleed, animasi berlawanan arah */}
-      <div className="relative left-1/2 right-1/2 -mx-[50vw] w-screen mb-24 py-16 overflow-hidden">
-        {/* Band atas: miring +deg, gerak ke kiri, pink */}
-        <div className="rotate-[2.5deg] scale-[1.04]">
-          <MarqueeTicker
-            items={TREAT_ITEMS}
-            direction="left"
-            speed={56}
-            gap={28}
-            paddingY={15}
-            backgroundColor="var(--color-accent, #EC4899)"
-            hoverSpeed={0.15}
-            aria-label="Traktir creator SnapStrip"
-          />
-        </div>
+    <section id="traktir" className="py-24 sm:py-32 px-6 bg-white relative overflow-hidden">
+      {/* Ambient glow - nyambungin warna brand dr section FAQ sebelumnya */}
+      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 -right-32 w-96 h-96 bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
 
-        {/* Band bawah: miring -deg (silang), gerak ke kanan, ungu primary */}
-        <div className="-mt-3 -rotate-[2.5deg] scale-[1.04]">
-          <MarqueeTicker
-            items={TREAT_ITEMS_ALT}
-            direction="right"
-            speed={48}
-            gap={28}
-            paddingY={15}
-            backgroundColor="var(--color-primary, #7C3AED)"
-            hoverSpeed={0.15}
-            aria-label="SnapStrip photobooth gratis"
-          />
-        </div>
-      </div>
-
-      <div className="relative max-w-4xl mx-auto grid md:grid-cols-[1.05fr_0.95fr] gap-12 md:gap-16 items-center">
-        {/* Kolom kiri: copy + nominal */}
-        <div>
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease }}
-            className="inline-flex items-center gap-2 rounded-full bg-primary/10 text-primary px-4 py-2 text-[11px] font-black uppercase tracking-[0.18em] border border-primary/15"
-          >
-            <FiCoffee className="w-4 h-4" /> Support the creator
-          </motion.span>
-
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* Header - pola sama dgn section Testimonials, FAQ & CTA */}
+        <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 16 }}
+            initial={calm ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.55, ease, delay: 0.05 }}
-            className="mt-5 text-3xl sm:text-5xl font-black font-jakarta text-neutral-900 leading-[1.08] tracking-tight"
+            transition={{ duration: 0.55, ease }}
+            className="text-4xl sm:text-5xl font-black font-jakarta text-neutral-900 leading-[1.1] tracking-tight"
           >
             Traktir, <span className="text-primary italic">Yuk!</span>
           </motion.h2>
-
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={calm ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, ease, delay: 0.1 }}
@@ -112,76 +73,140 @@ export const TreatSection = () => {
             SnapStrip gratis selamanya. Kalau strip kamu makin aesthetic, kasih kopi gue
             biar server tetap nyala &amp; fitur baru terus rilis.
           </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, ease, delay: 0.15 }}
-            className="mt-7"
-          >
-            <TreatAmountPicker amount={amount} onChange={setAmount} />
-          </motion.div>
-
-          <div className="mt-7 min-h-[56px]">
-            <AnimatePresence mode="wait">
-              {!thanked ? (
-                <motion.button
-                  key="cta"
-                  type="button"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  onClick={() => setThanked(true)}
-                  className="w-full sm:w-auto h-14 px-8 rounded-2xl bg-primary text-white font-bold text-sm sm:text-base shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all"
-                >
-                  Udah Traktir, Kasih Tau Gue!
-                </motion.button>
-              ) : (
-                <motion.div
-                  key="thanks"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ type: 'spring', damping: 18, stiffness: 260 }}
-                  className="w-full sm:w-auto inline-flex items-center gap-2.5 rounded-2xl bg-primary/5 border border-primary/15 px-5 py-3.5"
-                >
-                  <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center">
-                    <FiCheck className="w-3.5 h-3.5" />
-                  </span>
-                  <p className="text-sm font-medium text-neutral-700">Makasih banyak!</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
         </div>
 
-        {/* Kolom kanan: QRIS melayang + halo gradien */}
+        {/* Papan felt - tekstur titik ungu + inset shadow (konsisten dgn testimoni/CTA) */}
         <motion.div
-          initial={{ opacity: 0, y: 24, rotate: 6 }}
-          whileInView={{ opacity: 1, y: 0, rotate: 3 }}
-          viewport={{ once: true }}
-          transition={{ type: 'spring', damping: 16, stiffness: 170, delay: 0.15 }}
-          whileHover={{ rotate: 0, scale: 1.02 }}
-          className="relative mx-auto w-full max-w-[320px]"
+          initial={calm ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease }}
+          className="relative overflow-hidden rounded-[28px] sm:rounded-[44px]"
+          style={{
+            boxSizing: 'border-box',
+            border: '1px solid rgba(124,58,237,0.14)',
+            backgroundColor: '#F3EFFF',
+            backgroundImage: 'radial-gradient(rgba(124,58,237,0.16) 1px, transparent 1.3px)',
+            backgroundSize: '13px 13px',
+            boxShadow:
+              'inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -40px 70px -60px rgba(91,33,182,0.6), 0 30px 60px -45px rgba(91,33,182,0.4)',
+          }}
         >
-          {/* Halo lembut (solid, tanpa gradasi) */}
-          <div className="absolute -inset-4 bg-primary/10 rounded-[36px] blur-2xl opacity-60" />
+          <div className="relative px-5 py-14 sm:px-10 sm:py-20">
+            {/* Tag clay absolut - hanya layar lebar (di bawah itu: baris statis) */}
+            {TAGS.map((spec, i) => (
+              <motion.div
+                key={spec.text}
+                aria-hidden
+                initial={calm ? false : { opacity: 0, scale: 0.75, y: 12 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ type: 'spring', stiffness: 150, damping: 14, delay: 0.35 + i * 0.12 }}
+                whileHover={calm ? undefined : { y: -4, rotate: spec.rotate * 0.4 }}
+                className="absolute z-10 hidden xl:block"
+                style={TAG_SLOTS[i]}
+              >
+                <ClayTag spec={spec} />
+              </motion.div>
+            ))}
 
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative rounded-[32px] bg-white p-4 ring-1 ring-neutral-200 shadow-xl"
-          >
-            <div className="absolute -top-3 -right-3 rotate-6 bg-neutral-900 text-white text-[10px] font-black uppercase tracking-[0.18em] px-3 py-2 rounded-xl shadow-lg z-10 inline-flex items-center gap-1.5">
-              <FiHeart className="w-3 h-3 text-accent" /> Scan Me
+            <div className="grid gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-14 items-center">
+              {/* Note kiri: copy + nominal + CTA */}
+              <motion.div
+                initial={calm ? false : { opacity: 0, y: 26, scale: 1.05 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ type: 'spring', stiffness: 140, damping: 16 }}
+                whileHover={calm ? undefined : { y: -4 }}
+                className="relative w-full"
+              >
+                <div className="relative" style={{ transform: 'rotate(-1.5deg)' }}>
+                  <PushPin color="#7C3AED" />
+
+                  <div
+                    className="relative rounded-[22px] px-6 pt-10 pb-8 sm:px-8 sm:pt-12 sm:pb-10"
+                    style={PAPER_STYLE}
+                  >
+                    {/* Chip eyebrow - pola chip CTA */}
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/[0.07] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-primary sm:text-[11px]">
+                      <FiCoffee className="h-3.5 w-3.5" aria-hidden />
+                      Support the creator
+                    </span>
+
+                    <h3 className="mt-4 text-xl font-black font-jakarta leading-tight tracking-tight text-neutral-900 sm:text-2xl">
+                      Server Nyala, Fitur Terus Rilis.
+                    </h3>
+                    <p className="mt-3 text-sm font-medium leading-relaxed text-neutral-500">
+                      Pilih nominal di bawah - QRIS-nya ikut ke-update real-time, jadi
+                      tinggal scan. Atau skip dulu, gue tetep seneng kamu mampir.
+                    </p>
+
+                    <div className="mt-6">
+                      <TreatAmountPicker amount={amount} onChange={setAmount} />
+                    </div>
+
+                    <div className="mt-6 min-h-[56px]">
+                      <AnimatePresence mode="wait">
+                        {!thanked ? (
+                          <motion.button
+                            key="cta"
+                            type="button"
+                            initial={calm ? false : { opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={calm ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                            onClick={() => setThanked(true)}
+                            className="w-full h-14 rounded-full bg-primary text-white font-bold text-sm sm:text-base shadow-xl shadow-primary/30 hover:bg-primary-dark hover:shadow-primary/40 active:scale-[0.98] transition-all"
+                          >
+                            Udah Traktir, Kasih Tau Gue!
+                          </motion.button>
+                        ) : (
+                          <motion.div
+                            key="thanks"
+                            initial={calm ? false : { opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ type: 'spring', damping: 18, stiffness: 260 }}
+                            className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-primary/5 border border-primary/15 px-5 py-3.5"
+                          >
+                            <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center">
+                              <FiCheck className="w-3.5 h-3.5" />
+                            </span>
+                            <p className="text-sm font-medium text-neutral-700">Makasih banyak!</p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Note kanan: QRIS terpin di papan */}
+              <motion.div
+                initial={calm ? false : { opacity: 0, y: 24, scale: 1.05 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ type: 'spring', stiffness: 140, damping: 16, delay: 0.12 }}
+                whileHover={calm ? undefined : { y: -4 }}
+                className="relative mx-auto w-full max-w-[340px]"
+              >
+                <div className="relative" style={{ transform: 'rotate(2deg)' }}>
+                  <PushPin color="#EC4899" />
+
+                  <QrisCard amount={amount} onAmountChange={setAmount} variant="card" />
+
+                  <p className="mt-3 text-center text-xs font-medium text-neutral-500">
+                    GoPay · OVO · DANA · ShopeePay · m-banking
+                  </p>
+                </div>
+              </motion.div>
             </div>
 
-            <QrisCard amount={amount} onAmountChange={setAmount} variant="card" />
-
-            <p className="mt-3 text-center text-xs font-medium text-neutral-500">
-              GoPay · OVO · DANA · ShopeePay · m-banking
-            </p>
-          </motion.div>
+            {/* Tag clay versi layar kecil - baris di bawah note */}
+            <div className="relative mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-7 xl:hidden">
+              {TAGS.map((spec) => (
+                <ClayTag key={spec.text} spec={spec} />
+              ))}
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

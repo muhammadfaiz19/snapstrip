@@ -49,10 +49,14 @@ const TAG_SLOTS = [
 /* Ornamen clay                                                        */
 /* ------------------------------------------------------------------ */
 
-/** Push pin - kepala clay gradasi + jarum baja masuk ke kertas. */
-const PushPin: React.FC<{ color: string }> = ({ color }) => {
+/** Push pin - kepala clay gradasi + jarum baja masuk ke kertas.
+ *  Exported: dipakai juga oleh TreatSection. id gradient di-suffix warna karena
+ *  dua pin di halaman yang sama = dua <defs>; id sama bikin pin kedua "mewarisi"
+ *  gradient pin pertama (browser ambil match pertama). */
+export const PushPin: React.FC<{ color: string }> = ({ color }) => {
   const dark = shade(color, -34);
   const light = shade(color, 42);
+  const gid = `ssPin${color.replace('#', '')}`;
   return (
     <span
       aria-hidden
@@ -61,23 +65,23 @@ const PushPin: React.FC<{ color: string }> = ({ color }) => {
     >
       <svg width={34} height={46} viewBox="0 0 34 46" fill="none">
         <defs>
-          <linearGradient id="ssCtaPinHead" x1="7" y1="1" x2="27" y2="24" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`${gid}Head`} x1="7" y1="1" x2="27" y2="24" gradientUnits="userSpaceOnUse">
             <stop stopColor={light} />
             <stop offset="0.55" stopColor={color} />
             <stop offset="1" stopColor={dark} />
           </linearGradient>
-          <linearGradient id="ssCtaPinNeedle" x1="17" y1="22" x2="17" y2="45" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`${gid}Needle`} x1="17" y1="22" x2="17" y2="45" gradientUnits="userSpaceOnUse">
             <stop stopColor="#FFFFFF" />
             <stop offset="0.5" stopColor="#B5B9C0" />
             <stop offset="1" stopColor="#6A6E75" />
           </linearGradient>
         </defs>
         {/* jarum - menembus permukaan kertas */}
-        <path d="M17 23 L17 44" stroke="url(#ssCtaPinNeedle)" strokeWidth={2.4} strokeLinecap="round" />
+        <path d="M17 23 L17 44" stroke={`url(#${gid}Needle)`} strokeWidth={2.4} strokeLinecap="round" />
         {/* leher */}
         <rect x={14.6} y={19} width={4.8} height={6} rx={2.2} fill={dark} />
         {/* kepala */}
-        <circle cx={17} cy={12} r={9.5} fill="url(#ssCtaPinHead)" />
+        <circle cx={17} cy={12} r={9.5} fill={`url(#${gid}Head)`} />
         <circle cx={13.6} cy={8.6} r={3.1} fill="#FFFFFF" fillOpacity={0.55} />
       </svg>
     </span>
