@@ -2,6 +2,8 @@
 // *Preloader full-screen: strip utuh di tengah + 4 foto mengelilingi, terbang masuk staggered (rotate),
 //   judul italic serif di bawah, lalu exit blur(8px) + overlay slide ke atas.
 // *Port mekanik dari Framer "Pre Loader": enter 1.8s ease [.8,.2,.2,.8], exit 1s [.96,-.02,.38,1.01].
+// *Judul = wordmark brand (font-jakarta 800 + titik ungu) + tagline uppercase,
+//   biar branding kelihatan sejak layar pertama.
 // *Aset WebP (ringan): strip.webp (utuh) + frame-{1..4}.webp (crop) dari hasil-download-gambar-snapstrip.
 // *Preloader di-render sejak SSR (visible awal true) → overlay menutupi halaman di paint pertama, tanpa blink.
 // *Jalan tiap full page load (SPA navigation tidak reload → tidak mengganggu), hormati reduced-motion.
@@ -130,7 +132,7 @@ export function PreLoader() {
           </div>
         ))}
 
-        {/* Judul italic serif di bawah strip */}
+        {/* Wordmark brand + tagline (font sistem — sama persis kayak navbar) di bawah strip */}
         <div
           style={{
             position: 'absolute',
@@ -144,10 +146,14 @@ export function PreLoader() {
             initial={{ y: 600, opacity: 0.001 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 1.8, ease: ENTER_EASE, delay: 1.3 }}
-            style={{ whiteSpace: 'pre' }}
-            className="select-none text-neutral-900"
+            className="select-none text-neutral-900 text-center"
           >
-            SnapStrip
+            <span className="block whitespace-nowrap">
+              SnapStrip<span className="text-primary">.</span>
+            </span>
+            <span data-preloader-tagline="" className="block whitespace-nowrap">
+              Photobooth Online · Gratis
+            </span>
           </motion.p>
         </div>
       </motion.div>
@@ -180,17 +186,32 @@ export function PreLoader() {
           user-select: none;
         }
         [data-preloader] [data-preloader-title] {
-          font-family: "Instrument Serif", Georgia, serif;
-          font-style: italic;
-          font-size: 44px;
+          /* Font brand sendiri (Plus Jakarta Sans via --font-jakarta) — branding
+             konsisten sama navbar & OG, bukan serif warisan template. */
+          font-family: var(--font-jakarta), system-ui, sans-serif;
+          font-weight: 800;
+          font-style: normal;
+          font-size: 40px;
+          letter-spacing: -0.03em;
           line-height: 1;
           z-index: 3;
+        }
+        [data-preloader] [data-preloader-tagline] {
+          font-family: var(--font-jakarta), system-ui, sans-serif;
+          font-weight: 700;
+          font-size: 11px;
+          letter-spacing: 0.3em;
+          text-transform: uppercase;
+          text-indent: 0.3em; /* kompensasi tracking supaya optically center */
+          color: #A1A1AA;
+          margin-top: 12px;
         }
         @media (max-width: 640px) {
           [data-preloader] [data-preloader-strip] { height: 44vh; }
           [data-preloader] [data-preloader-frame] { width: 112px; height: 75px; }
           [data-preloader] [data-preloader-frame] img { border-radius: 8px; }
-          [data-preloader] [data-preloader-title] { font-size: 30px; }
+          [data-preloader] [data-preloader-title] { font-size: 28px; }
+          [data-preloader] [data-preloader-tagline] { font-size: 9px; margin-top: 8px; }
         }
       `}</style>
     </motion.div>
