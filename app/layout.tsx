@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 const SITE_URL = "https://snapstrip.empaiss.my.id";
 
-/** Structured data — rich result eligibility (WebApplication / WebSite / Organization). */
+/** Structured data - rich result eligibility (WebApplication / WebSite / Organization). */
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -65,11 +65,11 @@ const JSON_LD = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "SnapStrip — Bikin Foto Strip Aesthetic Online Gratis",
+    default: "SnapStrip - Bikin Foto Strip Aesthetic Online Gratis",
     template: "%s | SnapStrip",
   },
   description:
-    "Photobooth online gratis untuk bikin foto strip aesthetic langsung dari browser — pilih layout, ambil foto, tambah filter, langsung unduh. Tanpa aplikasi, tanpa ribet.",
+    "Photobooth online gratis untuk bikin foto strip aesthetic langsung dari browser - pilih layout, ambil foto, tambah filter, langsung unduh. Tanpa aplikasi, tanpa ribet.",
   applicationName: "SnapStrip",
   authors: [{ name: "Muhammad Faiz", url: "https://empaiss.my.id/" }],
   keywords: [
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "SnapStrip — Bikin Foto Strip Aesthetic Online Gratis",
+    title: "SnapStrip - Bikin Foto Strip Aesthetic Online Gratis",
     description:
       "Photobooth online gratis: foto bareng, pilih layout & filter, langsung jadi photostrip aesthetic. Tanpa aplikasi, tanpa ribet.",
     url: SITE_URL,
@@ -112,7 +112,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "SnapStrip — bikin foto strip aesthetic online gratis",
+        alt: "SnapStrip - bikin foto strip aesthetic online gratis",
       },
     ],
     locale: "id_ID",
@@ -120,7 +120,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SnapStrip — Bikin Foto Strip Aesthetic Online Gratis",
+    title: "SnapStrip - Bikin Foto Strip Aesthetic Online Gratis",
     description:
       "Photobooth online gratis: foto bareng, pilih layout & filter, langsung jadi photostrip aesthetic.",
     images: ["/og-image.png"],

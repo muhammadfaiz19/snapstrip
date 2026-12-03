@@ -4,7 +4,7 @@
 // *Mekanisme nominal dinamis: isi /qris.png adalah QR statis berisi payload EMVCo TLV
 // *(tag 2 digit + len 2 digit + value). Nominal disisipkan sebagai field 54
 // *(Transaction Amount) tepat SEBELUM field 58 (currency), lalu CRC field 63 dihitung
-// *ulang (CRC16-CCITT-FALSE, poly 0x1021 init 0xFFFF) — format integer karena field 53
+// *ulang (CRC16-CCITT-FALSE, poly 0x1021 init 0xFFFF) - format integer karena field 53
 // *base hanya "360" (IDR tanpa decimal indicator → ISO 4217 IDR punya 0 desimal).
 // *GoPay · OVO · DANA · ShopeePay · m-banking membaca field 54 → langsung segitu nominalnya.
 
@@ -14,9 +14,9 @@ export const QRIS_BASE_PAYLOAD =
 
 export const QRIS_SRC = '/qris.png';
 
-export const QRIS_ALT = 'QRIS SnapStrip — scan untuk traktir creator';
+export const QRIS_ALT = 'QRIS SnapStrip - scan untuk traktir creator';
 
-/** Preset nominal (nilai numerik) — dipakai TreatSection & TreatPrompt. */
+/** Preset nominal (nilai numerik) - dipakai TreatSection & TreatPrompt. */
 export const TREAT_AMOUNTS = [
   { value: 5000, label: 'Rp5.000', treat: '1 kopi' },
   { value: 10000, label: 'Rp10.000', treat: 'bakso semangkok' },
@@ -79,7 +79,7 @@ export const buildQrisPayload = (amount?: number | null): string => {
   let rebuilt = '';
   let inserted = false;
   for (const field of fields) {
-    // Buang 54 lama (jika ada) & 63 (CRC lama) — CRC selalu dihitung ulang di akhir
+    // Buang 54 lama (jika ada) & 63 (CRC lama) - CRC selalu dihitung ulang di akhir
     if (field.tag === '54' || field.tag === '63') continue;
     if (amountValue && !inserted && field.tag === '58') {
       rebuilt += `54${String(amountValue.length).padStart(2, '0')}${amountValue}`;

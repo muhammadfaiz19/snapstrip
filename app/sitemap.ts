@@ -1,5 +1,5 @@
 // language: TS · file: app/sitemap.ts · runtime: Next.js App Router metadata route
-// *sitemap.xml — 2 URL yang diindek (halaman umum /result disengkalikan:
+// *sitemap.xml - 2 URL yang diindek (halaman umum /result disengkalikan:
 // *isinya butuh sesi studio, kosong saat diakses langsung).
 import type { MetadataRoute } from "next";
 

@@ -25,7 +25,7 @@
   --foreground: var(--color-neutral-900);
 }
 
-/* Navigasi anchor navbar (Fitur · Cara Kerja · Traktir) merangkak halus — bukan lompat */
+/* Navigasi anchor navbar (Fitur · Cara Kerja · Traktir) merangkak halus - bukan lompat */
 html {
   scroll-behavior: smooth;
 }

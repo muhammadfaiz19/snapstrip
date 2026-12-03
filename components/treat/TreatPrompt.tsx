@@ -1,5 +1,5 @@
 // language: TSX · file: components/treat/TreatPrompt.tsx · runtime: Next.js App Router (React 19), browser
-// *Prompt traktir compact untuk halaman result — muncul setelah user download/share strip.
+// *Prompt traktir compact untuk halaman result - muncul setelah user download/share strip.
 // *Thumbnail QRIS (variant thumb) → lightbox QrisCard: diperbesar, pilih nominal (field 54,
 // *langsung segitu saat scan), unduh PNG. Esc + backdrop untuk tutup (dihandle QrisCard).
 // *Posisi dikontrol parent via `isOpen`; state thanked & amount dipegang komponen ini.
@@ -31,7 +31,7 @@ export const TreatPrompt = ({ isOpen }: TreatPromptProps) => {
             className="mt-6 rounded-3xl border border-primary/15 bg-primary/5 p-4 sm:p-5 text-left"
           >
             <div className="flex items-start gap-4">
-              {/* Thumbnail QRIS — klik untuk buka lightbox (perbesar + unduh + nominal) */}
+              {/* Thumbnail QRIS - klik untuk buka lightbox (perbesar + unduh + nominal) */}
               <QrisCard
                 amount={amount}
                 onAmountChange={setAmount}
@@ -45,7 +45,7 @@ export const TreatPrompt = ({ isOpen }: TreatPromptProps) => {
                   <FiCoffee className="w-3 h-3" /> Traktir creator
                 </span>
                 <p className="mt-1.5 text-sm font-medium text-neutral-600 leading-relaxed">
-                  Strip kamu jadi? Kalau suka, traktir kopi gue — bantu server tetap
+                  Strip kamu jadi? Kalau suka, traktir kopi gue - bantu server tetap
                   nyala &amp; fitur baru terus rilis.
                 </p>
                 <p className="mt-1 text-[11px] font-bold text-neutral-400">

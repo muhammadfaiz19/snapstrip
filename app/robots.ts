@@ -1,5 +1,5 @@
 // language: TS · file: app/robots.ts · runtime: Next.js App Router metadata route
-// *robots.txt dinamis — index semuanya kecuali /result (halaman state-dependent,
+// *robots.txt dinamis - index semuanya kecuali /result (halaman state-dependent,
 // *kosong tanpa sesi studio jadi tidak ada nilai bagi crawler).
 import type { MetadataRoute } from "next";
 

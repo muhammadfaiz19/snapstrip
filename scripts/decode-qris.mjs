@@ -1,6 +1,6 @@
 // language: Node ESM · file: scripts/decode-qris.mjs · runtime: Node 20+
 // *One-off: ambil payload EMVCo (base64 TLV) dari QR statis public/qris.png.
-// *Jalankan: node scripts/decode-qris.mjs — hasil ditempel ke lib/treat.ts (QRIS_BASE_PAYLOAD).
+// *Jalankan: node scripts/decode-qris.mjs - hasil ditempel ke lib/treat.ts (QRIS_BASE_PAYLOAD).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';

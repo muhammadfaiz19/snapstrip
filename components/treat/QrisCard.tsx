@@ -159,7 +159,7 @@ export const QrisCard = ({
           </div>
           {qrImage}
           <div className="mt-3 flex items-end justify-between gap-2">
-            {/* Helper sinkron state — wallet list sudah ada di caption bawah kartu (DRY) */}
+            {/* Helper sinkron state - wallet list sudah ada di caption bawah kartu (DRY) */}
             <p className="text-[11px] font-semibold text-neutral-500 leading-tight">
               {amount === null ? (
                 'Nominal bebas saat scan'
@@ -197,7 +197,7 @@ interface QrisLightboxProps {
   onDownload: () => void;
 }
 
-/** Lightbox besar — portal ke body biar di atas stack apa pun (nav z-50 dsb). */
+/** Lightbox besar - portal ke body biar di atas stack apa pun (nav z-50 dsb). */
 const QrisLightbox = ({
   isOpen,
   onClose,
@@ -242,7 +242,7 @@ const QrisLightbox = ({
                 transition={{ type: 'spring', damping: 24, stiffness: 300 }}
                 role="dialog"
                 aria-modal="true"
-                aria-label="QRIS SnapStrip — diperbesar"
+                aria-label="QRIS SnapStrip - diperbesar"
                 className="w-[min(92vw,440px)] rounded-[32px] bg-white p-5 sm:p-6 shadow-2xl"
               >
             <div className="flex items-center justify-between mb-4">
@@ -286,7 +286,7 @@ const QrisLightbox = ({
               )}
             </div>
 
-            {/* Pilih nominal langsung di lightbox — QR ikut update real-time */}
+            {/* Pilih nominal langsung di lightbox - QR ikut update real-time */}
             {onAmountChange && (
               <div className="mt-4">
                 <TreatAmountPicker amount={amount} onChange={onAmountChange} compact />
@@ -303,7 +303,7 @@ const QrisLightbox = ({
             </button>
 
             <p className="mt-3 text-center text-[11px] font-medium text-neutral-400 leading-relaxed">
-              Simpen gambarnya, scan dari kamera HP mana aja — nominalnya udah kebawa.
+              Simpen gambarnya, scan dari kamera HP mana aja - nominalnya udah kebawa.
             </p>
               </motion.div>
             </div>

@@ -167,7 +167,7 @@ export default function Home() {
       <TreatSection />
 
       <footer className="bg-neutral-50 pt-8 pb-10 px-6 overflow-hidden">
-        {/* Interactive wordmark — decorations nudge away from the cursor */}
+        {/* Interactive wordmark - decorations nudge away from the cursor */}
         <div className="max-w-6xl mx-auto">
           <NudgeFooter wordmark="SnapStrip" color="#7C3AED" />
         </div>

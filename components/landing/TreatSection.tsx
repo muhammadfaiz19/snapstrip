@@ -1,7 +1,7 @@
 // language: TSX · file: components/landing/TreatSection.tsx · runtime: Next.js App Router (React 19), browser
-// *Section "traktir creator" — clean & simpel tapi ada motion + layout kreatif:
+// *Section "traktir creator" - clean & simpel tapi ada motion + layout kreatif:
 //   2 kolom asimetris, QRIS melayang lembut dengan halo gradien, reveal stagger saat scroll.
-// *QRIS via QrisCard (variant card) — nominal (field 54) langsung kebawa saat scan.
+// *QRIS via QrisCard (variant card) - nominal (field 54) langsung kebawa saat scan.
 "use client";
 
 import React, { useState } from 'react';

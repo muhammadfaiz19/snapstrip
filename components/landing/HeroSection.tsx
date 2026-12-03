@@ -103,7 +103,7 @@ export const HeroSection = () => {
              </div>
           </motion.div>
 
-          {/* Floating Mini Strip Card — bawa produk photostrip tetap kelihatan */}
+          {/* Floating Mini Strip Card - bawa produk photostrip tetap kelihatan */}
           <motion.div 
             animate={{ y: [0, -12, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -150,7 +150,7 @@ export const HeroSection = () => {
                   <div className="w-12 h-6 bg-primary/10 rounded-full" />
                </div>
 
-               {/* Studio Interface Mockup — demo otomatis: ganti langkah sendiri
+               {/* Studio Interface Mockup - demo otomatis: ganti langkah sendiri
                    dari Layout sampai Style (lihat HeroStudioPreview di bawah) */}
                <HeroStudioPreview />
             </div>
@@ -172,7 +172,7 @@ const PREVIEW_STEPS = [
 
 type StripVariant = 'empty' | 'photos' | 'styled';
 
-/** Photostrip mini — tinggi mengikuti stage agar tidak terpotong. */
+/** Photostrip mini - tinggi mengikuti stage agar tidak terpotong. */
 const MiniStrip = ({ variant }: { variant: StripVariant }) => (
   <motion.div
     animate={{ rotate: [-1, 1, -1] }}
@@ -222,7 +222,7 @@ const PanelLabel = ({ icon, children }: { icon: React.ReactNode; children: React
 );
 
 /**
- * Mockup studio di hero — berjalan otomatis dari langkah pertama sampai selesai
+ * Mockup studio di hero - berjalan otomatis dari langkah pertama sampai selesai
  * (Layout → Sumber → Isi Foto → Review → Style → loop), lengkap dengan stepper,
  * isi stage, isi panel, dan hitung mundur kamera 3 → 2 → 1.
  */
@@ -248,7 +248,7 @@ const HeroStudioPreview = () => {
 
   const isLast = step === PREVIEW_STEPS.length - 1;
 
-  /** Isi panel kanan — meniru konten step asli di studio. */
+  /** Isi panel kanan - meniru konten step asli di studio. */
   const renderPanelContent = () => {
     switch (step) {
       case 0:
@@ -383,7 +383,7 @@ const HeroStudioPreview = () => {
       default:
         return (
           <div className="space-y-1.5">
-            {/* Tab Bingkai / Filter / Teks — sama seperti StepStyle asli */}
+            {/* Tab Bingkai / Filter / Teks - sama seperti StepStyle asli */}
             <div className="grid grid-cols-3 gap-1">
               {[
                 { id: 'frame', label: 'Bingkai', icon: <FiImage className="w-2.5 h-2.5" /> },
@@ -404,7 +404,7 @@ const HeroStudioPreview = () => {
               ))}
             </div>
 
-            {/* Konten tab — mengikuti panel asli */}
+            {/* Konten tab - mengikuti panel asli */}
             {styleTab === 0 && (
               <>
                 <div className="flex gap-1 overflow-hidden">
@@ -573,7 +573,7 @@ const HeroStudioPreview = () => {
             <span className="text-[9px] font-bold text-neutral-400">+</span>
           </div>
 
-          {/* Konten stage — ganti per langkah */}
+          {/* Konten stage - ganti per langkah */}
           <AnimatePresence mode="wait">
             <motion.div
               key={step}
@@ -670,7 +670,7 @@ const HeroStudioPreview = () => {
           </AnimatePresence>
         </div>
 
-        {/* Panel kontrol kanan — desktop: kolom; mobile: bottom sheet (mirror studio) */}
+        {/* Panel kontrol kanan - desktop: kolom; mobile: bottom sheet (mirror studio) */}
         <div className="hidden sm:flex w-[38%] max-w-[170px] sm:max-w-[240px] bg-white border-l border-neutral-100 flex-col shrink-0">
           <div className="flex-1 min-h-0 p-2.5 sm:p-4 overflow-hidden">
             <AnimatePresence mode="wait">

@@ -6,7 +6,7 @@ import * as React from 'react';
  * NudgeFooter
  *
  * A giant wordmark with playful sticker / cutout decorations that spring away
- * from the cursor. Ported & themed for SnapStrip — no Framer dependency.
+ * from the cursor. Ported & themed for SnapStrip - no Framer dependency.
  *
  * The wordmark auto-sizes to fill the container width. Decorations are
  * positioned in % of the artwork so the composition scales cleanly.
@@ -519,7 +519,7 @@ export function NudgeFooter({
           '--nms': `${numeric(item.mobileSize ?? item.size, 12)}%`,
           '--nbf': `${size * 0.14}cqw`,
           '--nmbf': `${numeric(item.mobileSize ?? item.size, 12) * 0.14}cqw`,
-          // Idle float — durasi & delay beda tiap item biar nggak barengan
+          // Idle float - durasi & delay beda tiap item biar nggak barengan
           '--fd': `${(4 + (i % 5) * 0.6).toFixed(2)}s`,
           '--fdel': `${(-(i * 0.7)).toFixed(2)}s`,
         } as React.CSSProperties;

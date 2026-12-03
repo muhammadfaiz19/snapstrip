@@ -393,7 +393,7 @@ export const renderPhotoStrip = async (
         let dx = x - maxShiftX;
         let dy = y - maxShiftY;
 
-        // Pan offset — clamp ke [-1, 1] supaya tepi gambar tidak pernah
+        // Pan offset - clamp ke [-1, 1] supaya tepi gambar tidak pernah
         // melewati slot (offset > 100 akan bikin celah kosong = bug kepotong)
         const offsetX = clampCropOffset(images[i].cropOffsetX ?? 0) / 100;
         const offsetY = clampCropOffset(images[i].cropOffsetY ?? 0) / 100;
@@ -542,7 +542,7 @@ export const renderPhotoStrip = async (
     const isDarkFrame = frame?.isDark ?? darkFrames.includes(frame?.id || '');
     
     // Watermark Text (Subtle Domain)
-    // Watermark Text (Subtle Domain) — naikkan pada frame katalog agar tidak menabrak judul
+    // Watermark Text (Subtle Domain) - naikkan pada frame katalog agar tidak menabrak judul
     const watermarkY = frame?.catalog
       ? dims.height - Math.min(30, (dims.height - photoBottom) * 0.18)
       : dims.height - 45;

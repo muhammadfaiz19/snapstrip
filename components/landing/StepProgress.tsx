@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
  *
  * An animated process indicator: a connecting line that fills up while each
  * node "completes" (icon → check). Loops by default. Switches to a vertical
- * layout below `mobileAt` px. Ported & themed for SnapStrip — no Framer.
+ * layout below `mobileAt` px. Ported & themed for SnapStrip - no Framer.
  */
 
 export interface StepProgressItem {

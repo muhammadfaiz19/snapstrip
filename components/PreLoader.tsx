@@ -84,7 +84,7 @@ export function PreLoader() {
         animate={exiting ? { filter: 'blur(8px)', opacity: 0 } : { filter: 'blur(0px)', opacity: 1 }}
         transition={{ duration: 1, ease: EXIT_EASE }}
       >
-        {/* Strip utuh di tengah — terbang dari bawah */}
+        {/* Strip utuh di tengah - terbang dari bawah */}
         <div
           data-preloader-strip=""
           style={{
@@ -107,7 +107,7 @@ export function PreLoader() {
           />
         </div>
 
-        {/* 4 foto mengelilingi — terbang dari bawah, staggered */}
+        {/* 4 foto mengelilingi - terbang dari bawah, staggered */}
         {FRAMES.map((frame, i) => (
           <div
             key={i}
@@ -132,7 +132,7 @@ export function PreLoader() {
           </div>
         ))}
 
-        {/* Wordmark brand + tagline (font sistem — sama persis kayak navbar) di bawah strip */}
+        {/* Wordmark brand + tagline (font sistem - sama persis kayak navbar) di bawah strip */}
         <div
           style={{
             position: 'absolute',
@@ -186,7 +186,7 @@ export function PreLoader() {
           user-select: none;
         }
         [data-preloader] [data-preloader-title] {
-          /* Font brand sendiri (Plus Jakarta Sans via --font-jakarta) — branding
+          /* Font brand sendiri (Plus Jakarta Sans via --font-jakarta) - branding
              konsisten sama navbar & OG, bukan serif warisan template. */
           font-family: var(--font-jakarta), system-ui, sans-serif;
           font-weight: 800;

@@ -22,10 +22,10 @@ export const CTASection = () => {
           viewport={{ once: true }}
           className="relative rounded-[48px] px-6 py-20 sm:px-16 sm:py-24 md:px-24 md:py-28 text-center text-white overflow-hidden group shadow-2xl shadow-primary/30"
         >
-          {/* Vibrant brand gradient — satu momen berani biar eye-catching */}
+          {/* Vibrant brand gradient - satu momen berani biar eye-catching */}
           <div className="absolute inset-0 z-0 bg-linear-to-br from-primary via-purple-600 to-accent group-hover:scale-105 transition-transform duration-700" />
 
-          {/* Interactive dot grid (putih) — brightens near the cursor */}
+          {/* Interactive dot grid (putih) - brightens near the cursor */}
           <DotGrid dotColor="#FFFFFF" backgroundOpacity={0.12} maxOpacity={0.6} spacing={44} proximityRadius={150} className="z-0" />
 
           {/* Ornaments */}
@@ -67,7 +67,7 @@ export const CTASection = () => {
               Proses kilat, hasil memuaskan!
             </motion.p>
 
-            {/* Mini step recap — nyambungin ke section "3 Langkah Mudah" */}
+            {/* Mini step recap - nyambungin ke section "3 Langkah Mudah" */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

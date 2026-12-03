@@ -1,5 +1,5 @@
 // language: TSX · file: app/result/layout.tsx · runtime: Next.js App Router (server component)
-// *Metadata khusus /result — noindex: isinya hanya ada setelah sesi studio
+// *Metadata khusus /result - noindex: isinya hanya ada setelah sesi studio
 // *selesai (state di browser), jadi halaman kosong bagi crawler.
 import type { Metadata } from "next";
 

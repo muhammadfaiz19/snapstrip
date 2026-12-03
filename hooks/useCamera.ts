@@ -15,7 +15,7 @@ export const useCamera = () => {
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [activeDeviceId, setActiveDeviceId] = useState<string>('');
   const [stream, setStream] = useState<MediaStream | null>(null);
-  // Status sesi jepret otomatis — dibagikan ke StudioWizard agar panel bawah tidak
+  // Status sesi jepret otomatis - dibagikan ke StudioWizard agar panel bawah tidak
   // tertutup/bergeser selama sesi "Mulai Sesi" berjalan di mobile.
   const [isSessionRunning, setIsSessionRunning] = useState(false);
 
@@ -163,7 +163,7 @@ export const useCamera = () => {
     await startCamera(deviceId);
   }, [startCamera]);
 
-  // Default hitung mundur 3 detik — user bisa ubah ke 0/5/10 dari panel step kamera.
+  // Default hitung mundur 3 detik - user bisa ubah ke 0/5/10 dari panel step kamera.
   const [selectedCountdown, setSelectedCountdown] = useState<number>(3);
   const [currentCountdown, setCurrentCountdown] = useState<number>(0);
   const [isCounting, setIsCounting] = useState(false);

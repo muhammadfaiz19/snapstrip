@@ -1,9 +1,9 @@
 // language: TSX · file: components/studio/CanvasImageAdjuster.tsx · runtime: Next.js App Router (React 19), browser
 // *Overlay adjust per slot dengan UX presisi:
-// *  - drag 1:1 sadar skala layar & zoom (computeImageCover) — tidak ada overshoot
+// *  - drag 1:1 sadar skala layar & zoom (computeImageCover) - tidak ada overshoot
 // *  - offset di-clamp [-100, 100] = tepi foto tidak pernah melewati slot (bug kepotong)
 // *  - zoom punya smoothing rAF (lerp karet): pinch, tombol +/-, wheel, dan slider
-// *    semua lewat satu animateZoomTo() — tidak ada lompatan mendadak
+// *    semua lewat satu animateZoomTo() - tidak ada lompatan mendadak
 // *  - toolbar mobile dipin ke bottom layar (inset-x-4 bottom-5) sehingga tombol
 // *    Selesai SELALU terlihat; desktop tetap mendingin di atas/bawah slot
 import React, { useState, useRef, useEffect } from 'react';
@@ -21,7 +21,7 @@ import type { ImageItem } from '@/types';
 const ZOOM_MIN = 1;
 const ZOOM_MAX = 5;
 const ZOOM_STEP = 0.1;
-/** Faktor lerp per frame — kecil = lembut, besar = responsif. 0.28 terasa karet tapi nggak nge-lag. */
+/** Faktor lerp per frame - kecil = lembut, besar = responsif. 0.28 terasa karet tapi nggak nge-lag. */
 const ZOOM_EASE = 0.28;
 /** Konvergensi sebelum animasi zoom dihentikan. */
 const ZOOM_EPSILON = 0.004;
@@ -118,7 +118,7 @@ export const CanvasImageAdjuster = () => {
   // Bersihkan rAF saat komponen lepas
   useEffect(() => () => stopZoomAnim(false), []);
 
-  // Esc untuk menutup adjust — backdrop sengaja pointer-events-none (lihat catatan portal),
+  // Esc untuk menutup adjust - backdrop sengaja pointer-events-none (lihat catatan portal),
   // jadi tap-outside tidak dipakai; jalur tutup = Esc · Selesai · klik slot lain (pindah slot)
   useEffect(() => {
     if (activeSlotIndex === null) return;
@@ -130,7 +130,7 @@ export const CanvasImageAdjuster = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeSlotIndex]);
 
-  // Zoom pakai scroll wheel di slot aktif (desktop) — ikut smoothing yang sama
+  // Zoom pakai scroll wheel di slot aktif (desktop) - ikut smoothing yang sama
   useEffect(() => {
     const el = surfaceRef.current;
     const imageId = activeImageId;
@@ -144,7 +144,7 @@ export const CanvasImageAdjuster = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeImageId]);
 
-  /** Skala canvas px per layar px — kunci supaya drag 1:1 dengan kursor. */
+  /** Skala canvas px per layar px - kunci supaya drag 1:1 dengan kursor. */
   const getCanvasScale = () => {
     const clientWidth = containerRef.current?.clientWidth ?? dims.width;
     return clientWidth > 0 ? dims.width / clientWidth : 1;
@@ -191,7 +191,7 @@ export const CanvasImageAdjuster = () => {
 
     if (activePointers.current.size === 1 && dragInfo.current) {
       const d = dragInfo.current;
-      // maxShift dihitung ulang dari zoom terkini — drag tetap akurat walau zoom berubah
+      // maxShift dihitung ulang dari zoom terkini - drag tetap akurat walau zoom berubah
       const currentZoom = imagesRef.current.find(img => img.id === imageId)?.cropZoom ?? 1;
       const { maxShiftX, maxShiftY } = computeImageCover(
         d.natW,
@@ -244,7 +244,7 @@ export const CanvasImageAdjuster = () => {
     updateImageCrop(imageId, { cropOffsetX: 0, cropOffsetY: 0, cropZoom: 1 });
   };
 
-  /** Slider zoom: input kontinu, tulis langsung (tanpa lerp — thumb ikut jari). */
+  /** Slider zoom: input kontinu, tulis langsung (tanpa lerp - thumb ikut jari). */
   const handleSliderZoom = (imageId: string, value: number) => {
     stopZoomAnim(false);
     updateImageCrop(imageId, { cropZoom: value });
@@ -383,7 +383,7 @@ export const CanvasImageAdjuster = () => {
 
                 <div className="hidden sm:block w-px h-10 bg-neutral-100" />
 
-                {/* Aksi: reset + Selesai — selalu tampil di bar baris kedua mobile */}
+                {/* Aksi: reset + Selesai - selalu tampil di bar baris kedua mobile */}
                 <div className="flex items-center gap-3 w-full sm:w-auto">
                   <button
                     type="button"

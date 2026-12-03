@@ -1,7 +1,7 @@
 // language: TSX · file: components/treat/TreatAmountPicker.tsx · runtime: Next.js App Router (React 19), browser
 // *Pilih nominal traktir: preset Rp5rb/10rb/25rb (klik langsung aktif) + input custom
 // *("Rp lain", commit saat blur/Enter biar ngetik nggak ke-clamp tiap ketikan).
-// *Nilai dikontrol parent — dipakai TreatSection (kolom kiri) & lightbox QrisCard.
+// *Nilai dikontrol parent - dipakai TreatSection (kolom kiri) & lightbox QrisCard.
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -16,7 +16,7 @@ import {
 interface TreatAmountPickerProps {
   amount: number | null;
   onChange: (amount: number | null) => void;
-  /** Mode kecil untuk lightbox — chip & input lebih padat. */
+  /** Mode kecil untuk lightbox - chip & input lebih padat. */
   compact?: boolean;
 }
 
@@ -128,7 +128,7 @@ export const TreatAmountPicker = ({ amount, onChange, compact = false }: TreatAm
 
       <p className={`text-neutral-400 font-medium ${compact ? 'text-[11px]' : 'text-xs'}`}>
         {amount === null
-          ? 'Belum ada nominal — pas discan, bebas mau berapa aja.'
+          ? 'Belum ada nominal - pas discan, bebas mau berapa aja.'
           : `Nominal ${formatRupiah(amount)} otomatis kebawa saat discan.`}
       </p>
     </div>

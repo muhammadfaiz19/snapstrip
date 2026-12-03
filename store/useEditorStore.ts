@@ -11,7 +11,7 @@ interface EditorState {
   captureSource: CaptureSource;
   setCaptureSource: (source: CaptureSource) => void;
 
-  // Mobile bottom panel — dibagikan agar step kamera bisa menutup panel
+  // Mobile bottom panel - dibagikan agar step kamera bisa menutup panel
   // saat sesi dimulai (sebelum countdown) tanpa prop drilling.
   mobilePanel: MobilePanelState;
   setMobilePanel: (panel: MobilePanelState) => void;

@@ -1,10 +1,10 @@
 // language: TS · file: app/manifest.ts · runtime: Next.js App Router metadata route
-// *Web app manifest — instalable feel (standalone) + theme warna brand.
+// *Web app manifest - instalable feel (standalone) + theme warna brand.
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SnapStrip — Bikin Foto Strip Aesthetic Online",
+    name: "SnapStrip - Bikin Foto Strip Aesthetic Online",
     short_name: "SnapStrip",
     description:
       "Photobooth online gratis: bikin foto strip aesthetic langsung dari browser.",

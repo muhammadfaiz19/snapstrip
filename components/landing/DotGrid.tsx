@@ -6,8 +6,8 @@ import * as React from 'react';
  * DotGrid
  *
  * A subtle background grid of dots that brighten in proximity to the cursor.
- * Purely decorative (pointer-events: none) — place it behind content inside a
- * `relative` container. Ported & themed for SnapStrip — no Framer.
+ * Purely decorative (pointer-events: none) - place it behind content inside a
+ * `relative` container. Ported & themed for SnapStrip - no Framer.
  */
 
 export interface DotGridProps {

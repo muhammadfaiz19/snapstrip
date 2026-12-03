@@ -104,7 +104,7 @@ const CameraSession = ({ slotsCount }: { slotsCount: number }) => {
     if (remaining <= 0 || running) return;
     targetRef.current = remaining;
     capturedRef.current = 0;
-    // Tutup panel bawah dulu — sebelum countdown pertama berjalan — supaya
+    // Tutup panel bawah dulu - sebelum countdown pertama berjalan - supaya
     // layar kamera bersih saat sesi otomatis berjalan.
     setMobilePanel('peek');
     setRunning(true);

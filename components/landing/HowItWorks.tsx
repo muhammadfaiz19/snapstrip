@@ -30,7 +30,7 @@ export const HowItWorks = () => {
       id="how-it-works"
       className="py-32 px-6 relative overflow-hidden"
     >
-      {/* Ambient glows lembut — pattern & warna dasar dari wrapper di page */}
+      {/* Ambient glows lembut - pattern & warna dasar dari wrapper di page */}
       <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 -right-32 w-96 h-96 bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
 
