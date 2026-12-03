@@ -6,6 +6,8 @@ import { FeatureCards } from '@/components/landing/FeatureCards';
 import { HowItWorks } from '@/components/landing/HowItWorks';
 import { CTASection } from '@/components/landing/CTASection';
 import { TreatSection } from '@/components/landing/TreatSection';
+import { NudgeFooter } from '@/components/landing/NudgeFooter';
+import { DotGrid } from '@/components/landing/DotGrid';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 import Image from 'next/image';
@@ -138,35 +140,46 @@ export default function Home() {
         <FeatureCards />
       </div>
 
-      <div id="how-it-works">
-        <HowItWorks />
-      </div>
+      <div className="relative -mt-10 rounded-t-[60px] overflow-hidden bg-neutral-50">
+        {/* Tint gradien brand (ungu→pink) halus biar nyambung sama section lain */}
+        <div className="absolute inset-0 z-0 bg-linear-to-b from-primary/5 via-transparent to-accent/5 pointer-events-none" />
 
-      <CTASection />
+        {/* Satu background pattern yang menyambung untuk HowItWorks + CTA */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <DotGrid
+            dotColor="#7C3AED"
+            backgroundOpacity={0.08}
+            maxOpacity={0.35}
+            spacing={48}
+            proximityRadius={170}
+          />
+        </div>
+
+        <div className="relative z-10">
+          <div id="how-it-works">
+            <HowItWorks />
+          </div>
+
+          <CTASection />
+        </div>
+      </div>
 
       <TreatSection />
 
-      <footer className="py-16 bg-neutral-50 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
-          <div className="flex flex-col items-center md:items-start gap-4">
-            <div className="flex items-center gap-2">
-              <Image 
-                src="/logo.png" 
-                alt="SnapStrip Logo" 
-                width={28} 
-                height={28} 
-                unoptimized
-              />
-              <div className="text-2xl font-black font-jakarta text-primary tracking-tighter">
-                 SnapStrip<span className="text-accent">.</span>
-              </div>
-            </div>
-            <p className="text-neutral-400 text-sm font-medium text-center md:text-left max-w-xs">
-              Platform bikin photostrip aesthetic paling gampang. Built by <a href="https://empaiss.my.id/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline hover:text-primary-dark transition-all">Muhammad Faiz</a>.
-            </p>
-          </div>
+      <footer className="bg-neutral-50 pt-8 pb-10 px-6 overflow-hidden">
+        {/* Interactive wordmark — decorations nudge away from the cursor */}
+        <div className="max-w-6xl mx-auto">
+          <NudgeFooter wordmark="SnapStrip" color="#7C3AED" />
+        </div>
 
-          <div className="flex flex-col items-center md:items-end gap-6">
+        {/* Bottom bar */}
+        <div className="max-w-6xl mx-auto mt-10 pt-8 border-t border-neutral-200/70 flex flex-col md:flex-row items-center justify-between gap-8">
+          <p className="text-neutral-400 text-sm font-medium text-center md:text-left max-w-sm">
+            Platform bikin photostrip aesthetic paling gampang. Built by{' '}
+            <a href="https://empaiss.my.id/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline hover:text-primary-dark transition-all">Muhammad Faiz</a>.
+          </p>
+
+          <div className="flex flex-col items-center md:items-end gap-5">
              <div className="flex items-center gap-4">
                 <a href="https://www.instagram.com/empaiss_" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white shadow-sm border border-neutral-100 flex items-center justify-center text-neutral-400 hover:text-primary transition-all hover:scale-110">
                    <FiInstagram className="w-5 h-5" />

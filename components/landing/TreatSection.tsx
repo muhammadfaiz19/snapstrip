@@ -1,60 +1,68 @@
 // language: TSX · file: components/landing/TreatSection.tsx · runtime: Next.js App Router (React 19), browser
-// *Section "traktir creator": kartu 2 kolom (copy + saran nominal | QRIS tilt), micro-interaction thank-you.
-// *QRIS src: /qris.png (kartu cetak resmi 1136×1600, dipasang unoptimized biar QR tetap tajam).
+// *Section "traktir creator" — clean & simpel tapi ada motion + layout kreatif:
+//   2 kolom asimetris, QRIS melayang lembut dengan halo gradien, reveal stagger saat scroll.
+// *QRIS via QrisCard (variant card) — nominal (field 54) langsung kebawa saat scan.
 "use client";
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiCheck, FiCoffee } from 'react-icons/fi';
+import { FiCheck, FiCoffee, FiHeart } from 'react-icons/fi';
 import { QrisCard } from '@/components/treat/QrisCard';
 import { TreatAmountPicker } from '@/components/treat/TreatAmountPicker';
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export const TreatSection = () => {
   const [thanked, setThanked] = useState(false);
-  // Nominal dipilih user → QRIS diregenerasi dengan field 54 (langsung segitu saat scan)
   const [amount, setAmount] = useState<number | null>(null);
 
   return (
-    <section id="traktir" className="relative py-24 sm:py-32 px-6 bg-neutral-50 overflow-hidden">
-      {/* Soft orbs biar bg neutral-50 tidak datar */}
-      <div className="absolute top-16 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 -right-40 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="relative max-w-5xl mx-auto rounded-[40px] bg-white border border-neutral-100 shadow-[0_24px_60px_rgba(124,58,237,0.08)] p-8 sm:p-12 md:p-16 grid md:grid-cols-[1.1fr_0.9fr] gap-12 md:gap-14 items-center"
-      >
-        {/* Kolom kiri: narasi + saran nominal */}
+    <section id="traktir" className="relative py-32 px-6 bg-neutral-50 overflow-hidden">
+      <div className="relative max-w-4xl mx-auto grid md:grid-cols-[1.05fr_0.95fr] gap-12 md:gap-16 items-center">
+        {/* Kolom kiri: copy + nominal */}
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 text-primary px-4 py-2 text-xs font-black uppercase tracking-[0.16em]">
+          <motion.span
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease }}
+            className="inline-flex items-center gap-2 rounded-full bg-primary/10 text-primary px-4 py-2 text-[11px] font-black uppercase tracking-[0.18em] border border-primary/15"
+          >
             <FiCoffee className="w-4 h-4" /> Support the creator
-          </span>
+          </motion.span>
 
-          <h2 className="mt-6 text-3xl sm:text-4xl md:text-5xl font-black font-jakarta text-neutral-900 leading-[1.1] tracking-tight">
-            Gratis Selamanya, Tapi Kopi Gue Abis —{' '}
-            <span className="text-primary">Traktir, Yuk!</span> ☕
-          </h2>
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, ease, delay: 0.05 }}
+            className="mt-5 text-3xl sm:text-5xl font-black font-jakarta text-neutral-900 leading-[1.08] tracking-tight"
+          >
+            Traktir, <span className="text-primary italic">Yuk!</span>
+          </motion.h2>
 
-          <p className="mt-5 text-neutral-600 leading-relaxed font-medium">
-            SnapStrip tidak pernah dipungut biaya. Kalau strip kamu bikin feed makin
-            aesthetic, scan QRIS di sebelah — sekecil apapun nominalnya, itu bantu gue
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, ease, delay: 0.1 }}
+            className="mt-4 text-neutral-500 leading-relaxed font-medium text-sm sm:text-base"
+          >
+            SnapStrip gratis selamanya. Kalau strip kamu makin aesthetic, kasih kopi gue
             biar server tetap nyala &amp; fitur baru terus rilis.
-          </p>
+          </motion.p>
 
-          {/* Nominal interaktif — preset/custom langsung mengubah QRIS di sebelah */}
-          <div className="mt-7">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, ease, delay: 0.15 }}
+            className="mt-7"
+          >
             <TreatAmountPicker amount={amount} onChange={setAmount} />
-          </div>
+          </motion.div>
 
-          <p className="mt-4 text-xs text-neutral-400 font-medium">
-            Klik nominalnya, pas discan langsung segitu. Mau beda? Ketik di "Rp lain". 🙂
-          </p>
-
-          {/* Micro-interaction: feedback thank-you */}
-          <div className="mt-8 min-h-[92px]">
+          <div className="mt-7 min-h-[56px]">
             <AnimatePresence mode="wait">
               {!thanked ? (
                 <motion.button
@@ -64,7 +72,7 @@ export const TreatSection = () => {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   onClick={() => setThanked(true)}
-                  className="h-13 px-7 py-3.5 rounded-2xl bg-neutral-900 text-white font-bold text-sm hover:bg-primary shadow-lg shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                  className="h-14 px-8 rounded-2xl bg-neutral-900 text-white font-bold text-sm hover:bg-primary shadow-lg shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
                 >
                   Udah Traktir, Kasih Tau Gue! 🎉
                 </motion.button>
@@ -74,45 +82,47 @@ export const TreatSection = () => {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ type: 'spring', damping: 18, stiffness: 260 }}
-                  className="flex items-start gap-3 rounded-2xl bg-primary/5 border border-primary/15 px-4 py-3.5"
+                  className="inline-flex items-center gap-2.5 rounded-2xl bg-primary/5 border border-primary/15 px-5 py-3.5"
                 >
-                  <span className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center">
+                  <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center">
                     <FiCheck className="w-3.5 h-3.5" />
                   </span>
-                  <p className="text-sm font-medium text-neutral-700 leading-relaxed">
-                    Wah, makasih banyak! 🥹 Duitnya gue buat ngopi biar fitur berikutnya
-                    cepet rilis.
-                  </p>
+                  <p className="text-sm font-medium text-neutral-700">Makasih banyak! 🥹</p>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
         </div>
 
-        {/* Kolom kanan: QRIS tilt, lurus pas hover */}
-        <div className="flex flex-col items-center md:items-end gap-4">
+        {/* Kolom kanan: QRIS melayang + halo gradien */}
+        <motion.div
+          initial={{ opacity: 0, y: 24, rotate: 6 }}
+          whileInView={{ opacity: 1, y: 0, rotate: 3 }}
+          viewport={{ once: true }}
+          transition={{ type: 'spring', damping: 16, stiffness: 170, delay: 0.15 }}
+          whileHover={{ rotate: 0, scale: 1.02 }}
+          className="relative mx-auto w-full max-w-[320px]"
+        >
+          {/* Halo gradien lembut */}
+          <div className="absolute -inset-4 bg-linear-to-br from-primary/20 to-accent/20 rounded-[36px] blur-2xl opacity-60" />
+
           <motion.div
-            initial={{ opacity: 0, rotate: 8, y: 16 }}
-            whileInView={{ opacity: 1, rotate: 4, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15, type: 'spring', damping: 16, stiffness: 180 }}
-            whileHover={{ rotate: 0, scale: 1.03 }}
-            className="group relative w-full max-w-[340px] rounded-[32px] bg-linear-to-br from-primary/8 to-accent/8 p-4 sm:p-5 ring-1 ring-neutral-200 shadow-xl"
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            className="relative rounded-[32px] bg-white p-4 ring-1 ring-neutral-200 shadow-xl"
           >
-            {/* Badge "kartu kasir" */}
-            <div className="absolute -top-3 -right-3 rotate-6 bg-neutral-900 text-white text-[10px] font-black uppercase tracking-[0.18em] px-3 py-2 rounded-xl shadow-lg z-10">
-              Scan Me
+            <div className="absolute -top-3 -right-3 rotate-6 bg-neutral-900 text-white text-[10px] font-black uppercase tracking-[0.18em] px-3 py-2 rounded-xl shadow-lg z-10 inline-flex items-center gap-1.5">
+              <FiHeart className="w-3 h-3 text-accent" /> Scan Me
             </div>
 
-            {/* QRIS dinamis: klik → diperbesar + unduh, nominal ikut state section */}
             <QrisCard amount={amount} onAmountChange={setAmount} variant="card" />
-          </motion.div>
 
-          <p className="text-center md:text-right text-xs font-medium text-neutral-500">
-            Scan pakai GoPay · OVO · DANA · ShopeePay · m-banking apa aja
-          </p>
-        </div>
-      </motion.div>
+            <p className="mt-3 text-center text-xs font-medium text-neutral-500">
+              GoPay · OVO · DANA · ShopeePay · m-banking
+            </p>
+          </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 };
