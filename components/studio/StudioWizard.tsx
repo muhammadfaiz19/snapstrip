@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FiArrowLeft, FiArrowRight, FiCheck, FiX, FiZoomIn, FiZoomOut, FiMaximize,
+  FiArrowLeft, FiArrowRight, FiCheck, FiX, FiZoomIn, FiZoomOut, FiMaximize, FiShield,
 } from 'react-icons/fi';
 import { useEditorStore } from '@/store/useEditorStore';
 import { useCameraContext } from '@/context/CameraContext';
@@ -39,6 +39,7 @@ export const StudioWizard = () => {
   const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
   const [zoom, setZoom] = useState(1); // 1 = pas layar
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [isInteracting, setIsInteracting] = useState(false); // gesture aktif -> matikan transisi
   // Panel dibuka secara default saat studio dimulai (mobile step 1) supaya user
   // langsung tahu ada kontrol di bawah. Saat sesi kamera mulai, step kamera
   // menutupnya via setMobilePanel('peek') sebelum countdown berjalan.
@@ -94,10 +95,14 @@ export const StudioWizard = () => {
     setPan({ x: 0, y: 0 });
   }, []);
 
-  // Reset tampilan saat layout berubah.
-  useEffect(() => {
-    resetView();
-  }, [layoutType, resetView]);
+  // Reset tampilan saat layout berubah - pola derived-state (setState saat render
+  // yang dikondisikan), bukan effect, agar tidak memicu render berantai.
+  const [prevLayoutType, setPrevLayoutType] = useState(layoutType);
+  if (layoutType !== prevLayoutType) {
+    setPrevLayoutType(layoutType);
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }
 
   // Nyalakan kamera otomatis saat masuk step kamera, matikan saat keluar.
   useEffect(() => {
@@ -179,6 +184,7 @@ export const StudioWizard = () => {
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (isCameraStep) return;
+    setIsInteracting(true);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
 
@@ -213,6 +219,7 @@ export const StudioWizard = () => {
   const onPointerUp = (e: React.PointerEvent) => {
     pointers.current.delete(e.pointerId);
     if (pointers.current.size < 2) pinchStart.current.dist = 0;
+    if (pointers.current.size === 0) setIsInteracting(false);
   };
 
   const onDoubleClick = () => resetView();
@@ -293,6 +300,14 @@ export const StudioWizard = () => {
         </div>
       </header>
 
+      {/* Privacy reassurance - foto diproses lokal, tidak diupload */}
+      <div className="shrink-0 bg-primary/5 border-b border-primary/10 z-20">
+        <p className="flex items-center justify-center gap-1.5 px-4 py-1.5 text-[10px] sm:text-[11px] font-bold text-primary/80 text-center">
+          <FiShield className="w-3.5 h-3.5 shrink-0" />
+          <span>Foto diproses di browser kamu — tidak diupload ke server.</span>
+        </p>
+      </div>
+
       {/* ===== Body ===== */}
       <div className="flex-1 min-h-0 flex flex-col lg:flex-row">
         {/* Stage */}
@@ -360,7 +375,7 @@ export const StudioWizard = () => {
                   width: baseW,
                   height: baseH,
                   transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-                  transition: pointers.current.size ? 'none' : 'transform 200ms ease-out',
+                  transition: isInteracting ? 'none' : 'transform 200ms ease-out',
                 }}
               >
                 <PhotoStripCanvas />
