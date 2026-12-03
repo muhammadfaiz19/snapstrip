@@ -297,7 +297,7 @@ const QrisLightbox = ({
               type="button"
               onClick={onDownload}
               disabled={!qrUrl}
-              className="mt-4 w-full h-13 py-3.5 rounded-2xl bg-neutral-900 text-white text-sm font-black inline-flex items-center justify-center gap-2 hover:bg-primary disabled:opacity-50 transition-colors shadow-lg shadow-primary/20"
+              className="mt-4 w-full h-13 py-3.5 rounded-2xl bg-primary text-white text-sm font-black inline-flex items-center justify-center gap-2 hover:bg-primary-dark disabled:opacity-50 transition-colors shadow-lg shadow-primary/30"
             >
               <FiDownload className="w-4 h-4" /> Unduh QRIS PNG
             </button>

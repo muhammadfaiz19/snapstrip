@@ -143,7 +143,7 @@ export default function ResultPage() {
                   <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
                     <Button 
                        onClick={handleDownload}
-                       className="w-full h-16 bg-neutral-900 text-white hover:bg-neutral-800 font-bold rounded-2xl shadow-2xl shadow-black/10 flex items-center justify-center gap-3 text-lg"
+                       className="w-full h-16 bg-primary text-white hover:bg-primary-dark font-bold rounded-2xl shadow-2xl shadow-primary/30 hover:shadow-primary/40 transition-all flex items-center justify-center gap-3 text-lg"
                     >
                        <FiDownload className="w-5 h-5" /> Simpan Ke Galeri
                     </Button>
