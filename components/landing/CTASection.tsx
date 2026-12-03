@@ -24,7 +24,7 @@ const CHIPS = [
   { label: 'Unduh', Icon: FiDownload },
 ] as const;
 
-interface ClayTagSpec {
+export interface ClayTagSpec {
   text: string;
   color: string;
   rotate: number;
@@ -85,7 +85,7 @@ const PushPin: React.FC<{ color: string }> = ({ color }) => {
 };
 
 /** Tag clay: punggung blob berekor (ala BubbleBack FAQ) + wajah putih. */
-const ClayTag: React.FC<{ spec: ClayTagSpec }> = ({ spec }) => {
+export const ClayTag: React.FC<{ spec: ClayTagSpec }> = ({ spec }) => {
   const dark = shade(spec.color, -18);
   const light = shade(spec.color, 16);
   return (

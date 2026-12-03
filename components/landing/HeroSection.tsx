@@ -1,60 +1,61 @@
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
 import { 
   FiArrowRight, FiArrowLeft, FiSmile, FiCamera, FiCheck, 
   FiClock, FiX, FiImage, FiUpload, FiGrid, FiEdit3, FiType
 } from 'react-icons/fi';
-import { HiSparkles } from 'react-icons/hi2';
+import { ClayTag } from './CTASection';
+import { PAPER, liftedCorner, paperEdges, paperSurface, pinAnchor, pushPinParts } from './stickynote';
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+/** Papan felt - sama dgn section Testimonials & CTA (#F3EFFF + titik ungu). */
+const FELT_BOARD: React.CSSProperties = {
+  boxSizing: 'border-box',
+  border: '1px solid rgba(124,58,237,0.14)',
+  backgroundColor: '#F3EFFF',
+  backgroundImage: 'radial-gradient(rgba(124,58,237,0.16) 1px, transparent 1.3px)',
+  backgroundSize: '13px 13px',
+  boxShadow:
+    'inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -40px 70px -60px rgba(91,33,182,0.6), 0 30px 60px -45px rgba(91,33,182,0.4)',
+};
 
 export const HeroSection = () => {
+  const reduced = useReducedMotion();
+  const calm = !!reduced;
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-36 pb-20 px-6">
       {/* Dynamic Background */}
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(124,58,237,0.05),transparent_50%)]" />
       <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-neutral-100 to-transparent" />
       
-      {/* Animated Orbs */}
-      <motion.div 
-        animate={{ 
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3],
-          x: [0, 50, 0]
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[10%] left-[15%] w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none" 
-      />
-      <motion.div 
-        animate={{ 
-          scale: [1.2, 1, 1.2],
-          opacity: [0.2, 0.4, 0.2],
-          x: [0, -50, 0]
-        }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" 
-      />
+      {/* Ambient glow - pola sama dgn section FeatureCards/CTA (statis, blur besar) */}
+      <div className="absolute top-[10%] left-[15%] w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto text-center relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={calm ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.7, ease }}
         >
-          <motion.div 
-            initial={{ scale: 0.9, opacity: 0 }}
+          <motion.div
+            initial={calm ? false : { scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 mb-8 text-[11px] font-black uppercase tracking-[0.2em] text-primary bg-primary/5 rounded-full border border-primary/10 shadow-sm backdrop-blur-sm"
+            transition={{ delay: 0.2, ease }}
+            className="mb-8"
           >
-            <HiSparkles className="w-3.5 h-3.5" />
-            Online Photobooth Web App
+            {/* Tag clay - pola sama dgn tag section CTA */}
+            <ClayTag spec={{ text: 'Online Photobooth Web App', color: '#7C3AED', rotate: -2 }} />
           </motion.div>
 
           <h1 className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight mb-8 leading-[1.05] font-jakarta">
             <span className="block text-neutral-900">Bikin Foto Strip</span>
-            <span className="block bg-clip-text text-transparent bg-linear-to-r from-primary via-purple-600 to-accent animate-gradient">
+            <span className="block italic bg-clip-text text-transparent bg-linear-to-r from-primary via-purple-600 to-accent animate-gradient">
                Aesthetic Sekejap<span className="text-accent">.</span>
             </span>
           </h1>
@@ -79,80 +80,190 @@ export const HeroSection = () => {
         </motion.div>
 
         {/* Hero Illustration / Preview */}
+        {/* Preview - mockup studio dipin di papan felt, bahasa visual sama dgn CTA/testimoni */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={calm ? false : { opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.4 }}
+          transition={{ duration: 0.8, ease, delay: 0.4 }}
           className="mt-24 relative max-w-5xl mx-auto"
         >
-          {/* Floating UI Elements */}
-          <motion.div 
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-12 -left-4 sm:left-4 z-30 bg-white p-4 rounded-3xl shadow-2xl border border-neutral-100 hidden sm:block"
+          {/* Note Status - sticky note dipin di sudut papan */}
+          <motion.div
+            initial={calm ? false : { opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ type: 'spring', stiffness: 220, damping: 16, delay: 0.55 }}
+            className="absolute -top-12 -left-4 sm:left-4 z-30 hidden sm:block"
+            style={{ width: 176 }}
           >
-             <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-accent/10 flex items-center justify-center text-accent">
-                   <FiSmile className="w-6 h-6" />
-                </div>
-                <div className="text-left">
-                   <p className="text-[10px] font-black uppercase text-neutral-400">Status</p>
-                   <p className="text-xs font-bold text-neutral-800">Cakep Parah! ✨</p>
-                </div>
-             </div>
-          </motion.div>
-
-          {/* Floating Mini Strip Card - bawa produk photostrip tetap kelihatan */}
-          <motion.div 
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-10 -left-3 sm:-left-8 z-30 bg-white p-3 rounded-3xl shadow-2xl border border-neutral-100 hidden sm:block"
-          >
-            <div className="flex items-center gap-3">
-              <div className="bg-white ring-1 ring-black/5 shadow-md p-1 flex flex-col gap-1">
-                {[1,2,3,4].map(i => (
-                  <div key={i} className="relative w-9 h-5 rounded-[2px] overflow-hidden bg-neutral-100">
-                    <Image
-                      src={`/preloader/frame-${i}.webp`}
-                      alt=""
-                      fill
-                      sizes="36px"
-                      className="object-cover"
-                      unoptimized
-                    />
+            <div style={{ position: 'relative', transform: 'rotate(-5deg)' }}>
+              <span aria-hidden style={liftedCorner('left', 55, false)} />
+              <span aria-hidden style={liftedCorner('right', 55, false)} />
+              <div
+                style={{
+                  borderRadius: 16,
+                  padding: '20px 14px 14px',
+                  ...paperSurface('#FFE98A', PAPER),
+                  boxShadow: paperEdges(55, false),
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 flex items-center justify-center text-neutral-900"
+                    style={{
+                      borderRadius: '42% 58% 55% 45% / 52% 44% 56% 48%',
+                      background:
+                        'radial-gradient(circle at 34% 28%, rgba(255,255,255,0.85) 0%, transparent 55%), rgba(255,255,255,0.4)',
+                      boxShadow:
+                        '0 6px 12px rgba(0,0,0,0.14), inset 0 2px 4px rgba(255,255,255,0.6), inset 0 -3px 6px rgba(0,0,0,0.1)',
+                    }}
+                  >
+                    <FiSmile className="w-6 h-6" />
                   </div>
+                  <div className="text-left">
+                    <p className="text-[10px] font-black uppercase text-neutral-500/70">Status</p>
+                    <p className="text-xs font-bold text-neutral-900">Cakep Parah! ✨</p>
+                  </div>
+                </div>
+              </div>
+              <span
+                aria-hidden
+                style={{
+                  position: 'absolute',
+                  left: '50%',
+                  top: pinAnchor(),
+                  width: 0,
+                  height: 0,
+                  pointerEvents: 'none',
+                }}
+              >
+                {pushPinParts('#EC4899').map((part, k) => (
+                  <span key={k} style={part} />
                 ))}
-                <div className="w-5 h-1 bg-neutral-100 rounded-full mx-auto mt-0.5" />
-              </div>
-              <div className="text-left">
-                <p className="text-[10px] font-black uppercase text-neutral-400">Hasil Akhir</p>
-                <p className="text-xs font-bold text-neutral-800">Strip siap! 📸</p>
-              </div>
+              </span>
             </div>
           </motion.div>
 
-          <div className="relative group">
-            {/* Glow */}
-            <div className="absolute inset-0 bg-linear-to-r from-primary/20 to-accent/20 rounded-[40px] blur-3xl opacity-20 group-hover:opacity-40 transition-opacity" />
-            
-            {/* Main Window */}
-            <div className="relative glass-premium border-[8px] sm:border-[12px] border-white/80 rounded-[32px] sm:rounded-[48px] shadow-2xl overflow-hidden aspect-[4/5] sm:aspect-video bg-neutral-900/5">
-               
-               {/* Browser UI Top Bar */}
-               <div className="absolute top-0 inset-x-0 h-12 bg-white/80 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between px-6 z-20">
-                  <div className="flex gap-2">
-                     <div className="w-3 h-3 rounded-full bg-red-400/40" />
-                     <div className="w-3 h-3 rounded-full bg-yellow-400/40" />
-                     <div className="w-3 h-3 rounded-full bg-green-400/40" />
+          {/* Note mini strip - produk photostrip tetap kelihatan */}
+          <motion.div
+            initial={calm ? false : { opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ type: 'spring', stiffness: 220, damping: 16, delay: 0.68 }}
+            className="absolute -bottom-10 -left-3 sm:-left-8 z-30 hidden sm:block"
+            style={{ width: 194 }}
+          >
+            <div style={{ position: 'relative', transform: 'rotate(4deg)' }}>
+              <span aria-hidden style={liftedCorner('left', 55, false)} />
+              <span aria-hidden style={liftedCorner('right', 55, false)} />
+              <div
+                style={{
+                  borderRadius: 16,
+                  padding: '20px 14px 14px',
+                  ...paperSurface('#BFF0D9', PAPER),
+                  boxShadow: paperEdges(55, false),
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="bg-white ring-1 ring-black/5 shadow-md p-1 flex flex-col gap-1 shrink-0">
+                    {[1, 2, 3, 4].map((i) => (
+                      <div key={i} className="relative w-9 h-5 rounded-[2px] overflow-hidden bg-neutral-100">
+                        <Image
+                          src={`/preloader/frame-${i}.webp`}
+                          alt=""
+                          fill
+                          sizes="36px"
+                          className="object-cover"
+                          unoptimized
+                        />
+                      </div>
+                    ))}
+                    <div className="w-5 h-1 bg-neutral-100 rounded-full mx-auto mt-0.5" />
                   </div>
-                  <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest hidden sm:block">snapstrip.studio/studio</div>
-                  <div className="w-12 h-6 bg-primary/10 rounded-full" />
-               </div>
+                  <div className="text-left">
+                    <p className="text-[10px] font-black uppercase text-neutral-500/70">Hasil Akhir</p>
+                    <p className="text-xs font-bold text-neutral-900">Strip siap! 📸</p>
+                  </div>
+                </div>
+              </div>
+              <span
+                aria-hidden
+                style={{
+                  position: 'absolute',
+                  left: '50%',
+                  top: pinAnchor(),
+                  width: 0,
+                  height: 0,
+                  pointerEvents: 'none',
+                }}
+              >
+                {pushPinParts('#7C3AED').map((part, k) => (
+                  <span key={k} style={part} />
+                ))}
+              </span>
+            </div>
+          </motion.div>
 
-               {/* Studio Interface Mockup - demo otomatis: ganti langkah sendiri
-                   dari Layout sampai Style (lihat HeroStudioPreview di bawah) */}
-               <HeroStudioPreview />
+          {/* Papan felt - tekstur titik ungu + inset shadow (konsisten dgn testimoni/CTA) */}
+          <div
+            className="relative rounded-[28px] sm:rounded-[44px] px-4 py-8 sm:px-12 sm:py-14"
+            style={FELT_BOARD}
+          >
+            {/* Push pin besar di puncak mockup - menembus kertas ke papan */}
+            <span
+              aria-hidden
+              style={{
+                position: 'absolute',
+                left: '50%',
+                top: 14,
+                width: 0,
+                height: 0,
+                pointerEvents: 'none',
+                zIndex: 40,
+              }}
+            >
+              {pushPinParts('#F2C230').map((part, k) => (
+                <span key={k} style={part} />
+              ))}
+            </span>
+
+            <div className="relative" style={{ transform: 'rotate(-0.8deg)' }}>
+              {/* Bingkai kertas putih - photo print dipin di papan (ganti glass-premium) */}
+              <div
+                style={{
+                  borderRadius: 24,
+                  padding: '10px 10px 34px',
+                  ...paperSurface('#FFFFFF', PAPER),
+                  boxShadow: paperEdges(70, false),
+                }}
+              >
+                <div className="relative overflow-hidden aspect-[4/5] sm:aspect-video bg-neutral-900/5 rounded-[14px] border border-black/5">
+
+                   {/* Browser UI Top Bar */}
+                   <div className="absolute top-0 inset-x-0 h-12 bg-white/80 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between px-6 z-20">
+                      <div className="flex gap-2">
+                         <div className="w-3 h-3 rounded-full bg-red-400/40" />
+                         <div className="w-3 h-3 rounded-full bg-yellow-400/40" />
+                         <div className="w-3 h-3 rounded-full bg-green-400/40" />
+                      </div>
+                      <div className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest hidden sm:block">snapstrip.studio/studio</div>
+                      <div className="w-12 h-6 bg-primary/10 rounded-full" />
+                   </div>
+
+                   {/* Studio Interface Mockup - demo otomatis: ganti langkah sendiri
+                       dari Layout sampai Style (lihat HeroStudioPreview di bawah) */}
+                   <HeroStudioPreview />
+                </div>
+
+                {/* Caption tulis tangan di bingkai photo print */}
+                <div className="absolute left-0 right-0 bottom-2.5 flex items-center justify-center gap-2 pointer-events-none">
+                  <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-neutral-400">
+                    Live Studio Preview
+                  </span>
+                  <span className="text-[10px] sm:text-xs text-accent/60">✦</span>
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>
