@@ -43,3 +43,5 @@ next-env.d.ts
 # file issue
 issue*.md
 *issue*.md
+# Artefak screenshot Playwright (verifikasi lokal, bukan bagian repo)
+.playwright-mcp/
